@@ -1,0 +1,982 @@
+[
+  {
+    "state_id": "CT-NAV-001-S01",
+    "screen_id": "CT-NAV-001",
+    "name": "Nền",
+    "meaning": "Thanh trái, vùng dữ liệu sáng, dải nút dưới và nút Start.",
+    "image": "assets/embedded/R01/xref-00043.png",
+    "xref": 43,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-NAV-001-S02",
+    "screen_id": "CT-NAV-001",
+    "name": "Menu ngữ cảnh mở",
+    "meaning": "Nền tối hơn; các mục menu ở phía dưới bên trái.",
+    "image": "assets/embedded/R01/xref-00045.png",
+    "xref": 45,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-INPUT-001-S01",
+    "screen_id": "CT-INPUT-001",
+    "name": "Numeric keypad",
+    "meaning": "Chữ số, dấu, thập phân, xóa, hủy, xác nhận; có nút Reset và Copy to all ở trường phù hợp.",
+    "image": "assets/embedded/R01/xref-00392.png",
+    "xref": 392,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-INPUT-001-S02",
+    "screen_id": "CT-INPUT-001",
+    "name": "Bộ lọc Copy to all",
+    "meaning": "Các tiêu chí theo góc, punch, die, length thay đổi theo ngữ cảnh.",
+    "image": "assets/embedded/R01/xref-00393.png",
+    "xref": 393,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-INPUT-001-S03",
+    "screen_id": "CT-INPUT-001",
+    "name": "Danh sách chiều dày định trước",
+    "meaning": "Chọn giá trị có sẵn hoặc mở nhập tay.",
+    "image": "assets/embedded/R01/xref-00328.png",
+    "xref": 328,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-STATUS-001-S01",
+    "screen_id": "CT-STATUS-001",
+    "name": "Machine Status",
+    "meaning": "Các cột digital input/output; vị trí trục; analog input/output; nút Stop.",
+    "image": "assets/embedded/R01/xref-00064.png",
+    "xref": 64,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-STATUS-001-S02",
+    "screen_id": "CT-STATUS-001",
+    "name": "Trạng thái có Beam trace",
+    "meaning": "Nút ghi trace xuất hiện khi preference tương ứng bật.",
+    "image": "assets/embedded/R01/xref-00113.png",
+    "xref": 113,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-STATUS-001-S03",
+    "screen_id": "CT-STATUS-001",
+    "name": "Beam trace mở",
+    "meaning": "Đồ thị nhiều tín hiệu và thông tin pha chu trình.",
+    "image": "assets/embedded/R01/xref-00114.png",
+    "xref": 114,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PREF-001-S01",
+    "screen_id": "CT-PREF-001",
+    "name": "Các trang preference",
+    "meaning": "Nguồn chỉ có ảnh montage nhiều trang, một phần bị che; không đủ layout đầy đủ từng trang.",
+    "image": "assets/embedded/R01/xref-00080.png",
+    "xref": 80,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PREF-001-S02",
+    "screen_id": "CT-PREF-001",
+    "name": "Set clock",
+    "meaning": "Chọn trường giờ/ngày rồi dùng nút tăng/giảm.",
+    "image": "assets/embedded/R01/xref-00131.png",
+    "xref": 131,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PREF-001-S03",
+    "screen_id": "CT-PREF-001",
+    "name": "Cấu hình cột bend list",
+    "meaning": "Selected/Available columns và sắp xếp; nguồn loại khỏi CybTouch.",
+    "image": "assets/embedded/R01/xref-00146.png",
+    "xref": 146,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PREF-001-S04",
+    "screen_id": "CT-PREF-001",
+    "name": "Cấu hình nút bending pages",
+    "meaning": "Các bộ nút theo Numerical/Graphical; nguồn loại khỏi CybTouch.",
+    "image": "assets/embedded/R01/xref-00155.png",
+    "xref": 155,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-MAT-001-S01",
+    "screen_id": "CT-MAT-001",
+    "name": "Danh sách vật liệu",
+    "meaning": "Hàng vật liệu, hệ số K, sigma, chiều dày, min/max và nút thêm/xóa.",
+    "image": "assets/embedded/R01/xref-00094.png",
+    "xref": 94,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-MAT-001-S02",
+    "screen_id": "CT-MAT-001",
+    "name": "Custom configuration",
+    "meaning": "Chiều dày định trước, springback correction và thickness compensation factor.",
+    "image": "assets/embedded/R01/xref-00105.png",
+    "xref": 105,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-MANUAL-001-S01",
+    "screen_id": "CT-MANUAL-001",
+    "name": "Trục liên kết / độc lập",
+    "meaning": "Khóa đóng/mở cạnh Y1-Y2; chọn trục phụ; nút +/- và Stop.",
+    "image": "assets/embedded/R01/xref-00161.png",
+    "xref": 161,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-SERVICE-001-S01",
+    "screen_id": "CT-SERVICE-001",
+    "name": "Information",
+    "meaning": "Tên hệ, phiên bản các thành phần, data folder và trạng thái hệ thống.",
+    "image": "assets/embedded/R01/xref-00182.png",
+    "xref": 182,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-SERVICE-001-S02",
+    "screen_id": "CT-SERVICE-001",
+    "name": "Service / Parameter map",
+    "meaning": "Chỉ có sơ đồ thu nhỏ; chưa đủ layout và danh sách tham số.",
+    "image": "assets/embedded/R01/xref-00036.png",
+    "xref": 36,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-TRANSFER-001-S01",
+    "screen_id": "CT-TRANSFER-001",
+    "name": "Trang chọn gói và loại dữ liệu",
+    "meaning": "Direction, danh mục dữ liệu, folder/package và mũi tên chuyển.",
+    "image": "assets/embedded/R01/xref-00189.png",
+    "xref": 189,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-TRANSFER-001-S02",
+    "screen_id": "CT-TRANSFER-001",
+    "name": "Package list",
+    "meaning": "Tên gói, dung lượng và ngày.",
+    "image": "assets/embedded/R01/xref-00223.png",
+    "xref": 223,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-TRANSFER-001-S03",
+    "screen_id": "CT-TRANSFER-001",
+    "name": "Package content",
+    "meaning": "Xem thông tin bên trong gói để chọn loại dữ liệu.",
+    "image": "assets/embedded/R01/xref-00224.png",
+    "xref": 224,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-STATS-001-S01",
+    "screen_id": "CT-STATS-001",
+    "name": "Counters",
+    "meaning": "Giờ tổng, giờ pump, bends, giờ manual/program/auto/running/alarm.",
+    "image": "assets/embedded/R01/xref-00229.png",
+    "xref": 229,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-BACKUP-001-S01",
+    "screen_id": "CT-BACKUP-001",
+    "name": "Danh sách Backup",
+    "meaning": "Danh sách file, metadata bản chọn, create/restore và delete.",
+    "image": "assets/embedded/R01/xref-00235.png",
+    "xref": 235,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-NUM-001-S01",
+    "screen_id": "CT-NUM-001",
+    "name": "Numerical nền",
+    "meaning": "Tên part, bước hiện tại/tổng bước, góc, cữ, tooling, optional axes, corrections và nút vận hành.",
+    "image": "assets/embedded/R01/xref-00246.png",
+    "xref": 246,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-NUM-001-S02",
+    "screen_id": "CT-NUM-001",
+    "name": "Menu bước",
+    "meaning": "Insert/Delete/Go to/Skip và hủy.",
+    "image": "assets/embedded/R01/xref-00249.png",
+    "xref": 249,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-NUM-001-S03",
+    "screen_id": "CT-NUM-001",
+    "name": "Quick access",
+    "meaning": "Các tham số của bend trong dải All in One; vuốt để xem thêm trục.",
+    "image": "assets/embedded/R01/xref-00285.png",
+    "xref": 285,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-NUM-001-S04",
+    "screen_id": "CT-NUM-001",
+    "name": "Numerical part",
+    "meaning": "Ví dụ dữ liệu nhập dạng số; không phải thông số mặc định.",
+    "image": "assets/embedded/R01/xref-00689.png",
+    "xref": 689,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-ATTR-001-S01",
+    "screen_id": "CT-ATTR-001",
+    "name": "Chiều dày định trước",
+    "meaning": "Danh sách preset và nhập tay.",
+    "image": "assets/embedded/R01/xref-00328.png",
+    "xref": 328,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-ATTR-001-S02",
+    "screen_id": "CT-ATTR-001",
+    "name": "Advanced step bending",
+    "meaning": "Radius, correction, số step, phân bố và chiều cao segment.",
+    "image": "assets/embedded/R01/xref-00335.png",
+    "xref": 335,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-ATTR-001-S03",
+    "screen_id": "CT-ATTR-001",
+    "name": "Goto step bending",
+    "meaning": "Popup nhập chỉ số step khi nhấn giữ >1 s.",
+    "image": "assets/embedded/R01/xref-00338.png",
+    "xref": 338,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-ATTR-001-S04",
+    "screen_id": "CT-ATTR-001",
+    "name": "Quantity reached",
+    "meaning": "Popup vàng khi đạt số lượng.",
+    "image": "assets/embedded/R01/xref-00373.png",
+    "xref": 373,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PUNCH-001-S01",
+    "screen_id": "CT-PUNCH-001",
+    "name": "Punch basic",
+    "meaning": "Dữ liệu trái, hình tool phải, mounting orientation và bottoming.",
+    "image": "assets/embedded/R01/xref-00401.png",
+    "xref": 401,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PUNCH-001-S02",
+    "screen_id": "CT-PUNCH-001",
+    "name": "Punch More",
+    "meaning": "Các kích thước L1-Lx và sơ đồ tham chiếu.",
+    "image": "assets/embedded/R01/xref-00402.png",
+    "xref": 402,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PUNCH-001-S03",
+    "screen_id": "CT-PUNCH-001",
+    "name": "Menu operator",
+    "meaning": "Một số thao tác bị mờ khi thiếu level 2.",
+    "image": "assets/embedded/R01/xref-00428.png",
+    "xref": 428,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PUNCH-001-S04",
+    "screen_id": "CT-PUNCH-001",
+    "name": "Menu edit level",
+    "meaning": "Save/Delete/Import hiện cho quyền phù hợp.",
+    "image": "assets/embedded/R01/xref-00433.png",
+    "xref": 433,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PUNCH-001-S05",
+    "screen_id": "CT-PUNCH-001",
+    "name": "Replace filter",
+    "meaning": "Lọc profile trước khi thay tool.",
+    "image": "assets/embedded/R01/xref-00440.png",
+    "xref": 440,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-DIE-001-S01",
+    "screen_id": "CT-DIE-001",
+    "name": "Die basic",
+    "meaning": "Ve, alpha, height, radius, max load theo góc và hình tool.",
+    "image": "assets/embedded/R01/xref-00449.png",
+    "xref": 449,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-DIE-001-S02",
+    "screen_id": "CT-DIE-001",
+    "name": "Die More",
+    "meaning": "Safety XS/RS, retract zone và kích thước L1-Lx.",
+    "image": "assets/embedded/R01/xref-00448.png",
+    "xref": 448,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-DIE-001-S03",
+    "screen_id": "CT-DIE-001",
+    "name": "Menu operator",
+    "meaning": "Edit/save/delete/import theo quyền.",
+    "image": "assets/embedded/R01/xref-00473.png",
+    "xref": 473,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-DIE-001-S04",
+    "screen_id": "CT-DIE-001",
+    "name": "Menu edit",
+    "meaning": "Các lệnh quản lý thư viện.",
+    "image": "assets/embedded/R01/xref-00479.png",
+    "xref": 479,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-DIE-001-S05",
+    "screen_id": "CT-DIE-001",
+    "name": "Load-angle check",
+    "meaning": "Nhập góc để xem tải được tính theo đường đặc tính nguồn.",
+    "image": "assets/embedded/R01/xref-00477.png",
+    "xref": 477,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PROFILE-001-S01",
+    "screen_id": "CT-PROFILE-001",
+    "name": "Profile editor",
+    "meaning": "Bảng length-angle, sketch, tooling, material và unfolded lengths.",
+    "image": "assets/embedded/R01/xref-00511.png",
+    "xref": 511,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PROFILE-001-S02",
+    "screen_id": "CT-PROFILE-001",
+    "name": "More của bend",
+    "meaning": "Special tool, fixed length và step bending.",
+    "image": "assets/embedded/R01/xref-00532.png",
+    "xref": 532,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PROFILE-001-S03",
+    "screen_id": "CT-PROFILE-001",
+    "name": "L-Alpha table",
+    "meaning": "Bend number, flange ngoài, angle và More.",
+    "image": "assets/embedded/R01/xref-00568.png",
+    "xref": 568,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PROFILE-001-S04",
+    "screen_id": "CT-PROFILE-001",
+    "name": "U-W",
+    "meaning": "Tham chiếu segment có điểm vàng; U/W xác định segment tiếp.",
+    "image": "assets/embedded/R01/xref-00575.png",
+    "xref": 575,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PROFILE-001-S05",
+    "screen_id": "CT-PROFILE-001",
+    "name": "Section 1 / section tiếp",
+    "meaning": "Nhiều profile trong cùng program; mỗi section có hình học riêng.",
+    "image": "assets/embedded/R01/xref-00586.png",
+    "xref": 586,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-SEQUENCE-001-S01",
+    "screen_id": "CT-SEQUENCE-001",
+    "name": "Manual sequence",
+    "meaning": "Chọn từng góc; đoạn đầu màu xanh để nhận biết hướng phôi.",
+    "image": "assets/embedded/R01/xref-00593.png",
+    "xref": 593,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-SEQUENCE-001-S02",
+    "screen_id": "CT-SEQUENCE-001",
+    "name": "Các lời giải tự động",
+    "meaning": "Duyệt các thứ tự, chọn lời giải.",
+    "image": "assets/embedded/R01/xref-00606.png",
+    "xref": 606,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-SEQUENCE-001-S03",
+    "screen_id": "CT-SEQUENCE-001",
+    "name": "Đổi hai bend",
+    "meaning": "Ví dụ đổi bend 1 và 3.",
+    "image": "assets/embedded/R01/xref-00618.png",
+    "xref": 618,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-SEQUENCE-001-S04",
+    "screen_id": "CT-SEQUENCE-001",
+    "name": "Simulation Criteria",
+    "meaning": "Ràng buộc chính/phụ của việc tìm thứ tự.",
+    "image": "assets/embedded/R01/xref-00623.png",
+    "xref": 623,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-BEND2D-001-S01",
+    "screen_id": "CT-BEND2D-001",
+    "name": "Bend 2D",
+    "meaning": "Duyệt bend, swap hướng phôi/cữ, stop/support và navigation.",
+    "image": "assets/embedded/R01/xref-00636.png",
+    "xref": 636,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-BEND2D-001-S02",
+    "screen_id": "CT-BEND2D-001",
+    "name": "Perspective 3D",
+    "meaning": "Biểu diễn phối cảnh từ mô hình 2D, chỉ để quan sát.",
+    "image": "assets/embedded/R01/xref-00649.png",
+    "xref": 649,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-BEND2D-001-S03",
+    "screen_id": "CT-BEND2D-001",
+    "name": "Hemming setup",
+    "meaning": "Góc pre-bend và tool cho hemming.",
+    "image": "assets/embedded/R01/xref-00673.png",
+    "xref": 673,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-BEND2D-001-S04",
+    "screen_id": "CT-BEND2D-001",
+    "name": "Pre-bend setup",
+    "meaning": "Góc và tool cho pre-bend.",
+    "image": "assets/embedded/R01/xref-00684.png",
+    "xref": 684,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-BENDLIST-001-S01",
+    "screen_id": "CT-BENDLIST-001",
+    "name": "Bảng bend",
+    "meaning": "Tổng quan các bước và dữ liệu theo cột.",
+    "image": "assets/embedded/R01/xref-00152.png",
+    "xref": 152,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-BENDLIST-001-S02",
+    "screen_id": "CT-BENDLIST-001",
+    "name": "Cấu hình cột",
+    "meaning": "Selected/Available; riêng VisiTouch theo nguồn.",
+    "image": "assets/embedded/R01/xref-00146.png",
+    "xref": 146,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-BENDLIST-001-S03",
+    "screen_id": "CT-BENDLIST-001",
+    "name": "Extra numerical bend trong graphic part",
+    "meaning": "Bend chèn có biểu tượng riêng; riêng VisiTouch theo nguồn.",
+    "image": "assets/embedded/R01/xref-00660.png",
+    "xref": 660,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-RUN-001-S01",
+    "screen_id": "CT-RUN-001",
+    "name": "Index",
+    "meaning": "PDF 61 mô tả index beam rồi các trục theo thứ tự OEM; không có screenshot riêng ở trang này.",
+    "image": null,
+    "xref": null,
+    "evidence": "text-or-map-only",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-RUN-001-S02",
+    "screen_id": "CT-RUN-001",
+    "name": "Position / Ready",
+    "meaning": "Nút cùng khu vực đổi chức năng theo trạng thái; ảnh nền không đủ chứng minh toàn bộ state machine.",
+    "image": "assets/embedded/R01/xref-00689.png",
+    "xref": 689,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-RUN-001-S03",
+    "screen_id": "CT-RUN-001",
+    "name": "Semi-Automatic",
+    "meaning": "Lặp cùng bước tới khi operator chọn bước kế tiếp.",
+    "image": null,
+    "xref": null,
+    "evidence": "text-or-map-only",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-RUN-001-S04",
+    "screen_id": "CT-RUN-001",
+    "name": "Quantity reached",
+    "meaning": "Thông báo đạt số lượng.",
+    "image": "assets/embedded/R01/xref-00373.png",
+    "xref": 373,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-CORR-001-S01",
+    "screen_id": "CT-CORR-001",
+    "name": "Trang correction",
+    "meaning": "Các mode Y chung, Y1/Y2 riêng và Y1/crowning/Y2; axes corrections ở dưới.",
+    "image": "assets/embedded/R01/xref-00715.png",
+    "xref": 715,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-CORR-001-S02",
+    "screen_id": "CT-CORR-001",
+    "name": "Nhập góc đo",
+    "meaning": "Keypad cho measured angle, không phải nhập delta vào cùng ô.",
+    "image": "assets/embedded/R01/xref-00736.png",
+    "xref": 736,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-CORR-001-S03",
+    "screen_id": "CT-CORR-001",
+    "name": "Correction trên Numerical",
+    "meaning": "Các giá trị bù cữ/Y xuất hiện bên cạnh giá trị lập trình.",
+    "image": "assets/embedded/R01/xref-00749.png",
+    "xref": 749,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PARTS-001-S01",
+    "screen_id": "CT-PARTS-001",
+    "name": "Menu theo tên part",
+    "meaning": "New/Load/Save/Save as/Delete và Group/Batch.",
+    "image": "assets/embedded/R01/xref-00756.png",
+    "xref": 756,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PARTS-001-S02",
+    "screen_id": "CT-PARTS-001",
+    "name": "Save as",
+    "meaning": "Tên và xác nhận.",
+    "image": "assets/embedded/R01/xref-00758.png",
+    "xref": 758,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PARTS-001-S03",
+    "screen_id": "CT-PARTS-001",
+    "name": "New part",
+    "meaning": "Numerical hoặc Graphical 2D.",
+    "image": "assets/embedded/R01/xref-00778.png",
+    "xref": 778,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-PARTS-001-S04",
+    "screen_id": "CT-PARTS-001",
+    "name": "Load part",
+    "meaning": "Danh sách, lọc tên và xác nhận.",
+    "image": "assets/embedded/R01/xref-00777.png",
+    "xref": 777,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-FILES-001-S01",
+    "screen_id": "CT-FILES-001",
+    "name": "File manager",
+    "meaning": "Hai vùng chọn vị trí/file.",
+    "image": "assets/embedded/R01/xref-00787.png",
+    "xref": 787,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-FILES-001-S02",
+    "screen_id": "CT-FILES-001",
+    "name": "Export",
+    "meaning": "NC là nguồn.",
+    "image": "assets/embedded/R01/xref-00801.png",
+    "xref": 801,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-FILES-001-S03",
+    "screen_id": "CT-FILES-001",
+    "name": "Import",
+    "meaning": "NC là đích.",
+    "image": "assets/embedded/R01/xref-00799.png",
+    "xref": 799,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-FILES-001-S04",
+    "screen_id": "CT-FILES-001",
+    "name": "Move",
+    "meaning": "Tổ chức dưới parts/tools.",
+    "image": "assets/embedded/R01/xref-00805.png",
+    "xref": 805,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-GROUP-001-S01",
+    "screen_id": "CT-GROUP-001",
+    "name": "Group editor",
+    "meaning": "Thêm, bỏ khỏi group, đổi thứ tự và chú thích.",
+    "image": "assets/embedded/R01/xref-00808.png",
+    "xref": 808,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-BATCH-001-S01",
+    "screen_id": "CT-BATCH-001",
+    "name": "Batch editor",
+    "meaning": "Thành viên, quantity, mode và nút bắt đầu.",
+    "image": "assets/embedded/R01/xref-00812.png",
+    "xref": 812,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-BATCH-001-S02",
+    "screen_id": "CT-BATCH-001",
+    "name": "Thông báo part/quantity",
+    "meaning": "Popup khi nạp part.",
+    "image": "assets/embedded/R01/xref-00815.png",
+    "xref": 815,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-BATCH-001-S03",
+    "screen_id": "CT-BATCH-001",
+    "name": "Batch trên Numerical",
+    "meaning": "Tên batch và part hiện tại.",
+    "image": "assets/embedded/R01/xref-00817.png",
+    "xref": 817,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-BATCH-001-S04",
+    "screen_id": "CT-BATCH-001",
+    "name": "Chọn lại Batch",
+    "meaning": "Ô vàng đánh dấu batch/part đang dở.",
+    "image": "assets/embedded/R01/xref-00821.png",
+    "xref": 821,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-STATION-001-S01",
+    "screen_id": "CT-STATION-001",
+    "name": "Station table",
+    "meaning": "Bảng và biểu diễn vị trí tool.",
+    "image": "assets/embedded/R01/xref-00825.png",
+    "xref": 825,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-STATION-001-S02",
+    "screen_id": "CT-STATION-001",
+    "name": "Advanced tool setup",
+    "meaning": "Origin/size dao/cối và punch offset.",
+    "image": "assets/embedded/R01/xref-00842.png",
+    "xref": 842,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-AIDS-001-S01",
+    "screen_id": "CT-AIDS-001",
+    "name": "A/H trên Numerical",
+    "meaning": "Enable aid/support.",
+    "image": "assets/embedded/R01/xref-00849.png",
+    "xref": 849,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-AIDS-001-S02",
+    "screen_id": "CT-AIDS-001",
+    "name": "Advanced parameters",
+    "meaning": "Bending/tracking/return/corrections.",
+    "image": "assets/embedded/R01/xref-00858.png",
+    "xref": 858,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-AIDS-001-S03",
+    "screen_id": "CT-AIDS-001",
+    "name": "Return modes",
+    "meaning": "Không theo phôi hoặc theo toàn phần.",
+    "image": "assets/embedded/R01/xref-00867.png",
+    "xref": 867,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-AIDS-001-S04",
+    "screen_id": "CT-AIDS-001",
+    "name": "Partial return",
+    "meaning": "Theo phôi một phần.",
+    "image": "assets/embedded/R01/xref-00884.png",
+    "xref": 884,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-AIDS-001-S05",
+    "screen_id": "CT-AIDS-001",
+    "name": "Pre-bend / H correction",
+    "meaning": "Tình huống đặc biệt.",
+    "image": "assets/embedded/R01/xref-00888.png",
+    "xref": 888,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-HANDWHEEL-001-S01",
+    "screen_id": "CT-HANDWHEEL-001",
+    "name": "Thiết bị và selectors",
+    "meaning": "Ảnh ví dụ, không sơ đồ đấu nối.",
+    "image": "assets/embedded/R01/xref-00904.png",
+    "xref": 904,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-HANDWHEEL-001-S02",
+    "screen_id": "CT-HANDWHEEL-001",
+    "name": "Handwheel states",
+    "meaning": "Unavailable/available/active; text nêu green blinking khi wheel effective.",
+    "image": "assets/embedded/R01/xref-00913.png",
+    "xref": 913,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-HANDWHEEL-001-S03",
+    "screen_id": "CT-HANDWHEEL-001",
+    "name": "Bend No Axis",
+    "meaning": "Cữ xám, cảnh báo; pedal không đưa cữ về target.",
+    "image": "assets/embedded/R01/xref-00923.png",
+    "xref": 923,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-HANDWHEEL-001-S04",
+    "screen_id": "CT-HANDWHEEL-001",
+    "name": "Teach beam",
+    "meaning": "Popup vị trí lưu.",
+    "image": "assets/embedded/R01/xref-00927.png",
+    "xref": 927,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-HANDWHEEL-001-S05",
+    "screen_id": "CT-HANDWHEEL-001",
+    "name": "Teach axes",
+    "meaning": "Popup vị trí cữ lưu.",
+    "image": "assets/embedded/R01/xref-00935.png",
+    "xref": 935,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-SLANT-001-S01",
+    "screen_id": "CT-SLANT-001",
+    "name": "Enable và template",
+    "meaning": "Chọn cấu hình bend.",
+    "image": "assets/embedded/R01/xref-00944.png",
+    "xref": 944,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-SLANT-001-S02",
+    "screen_id": "CT-SLANT-001",
+    "name": "Nhập A-B-C",
+    "meaning": "Các mẫu hình học và kết quả cữ.",
+    "image": "assets/embedded/R01/xref-00949.png",
+    "xref": 949,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-VIEW3D-001-S01",
+    "screen_id": "CT-VIEW3D-001",
+    "name": "MX interactive 3D",
+    "meaning": "Zoom/rotate/ẩn hiện; không sửa hình hay sequence.",
+    "image": "assets/embedded/R01/xref-00962.png",
+    "xref": 962,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-VIEW3D-001-S02",
+    "screen_id": "CT-VIEW3D-001",
+    "name": "AutoPOL 3D optional",
+    "meaning": "Option tùy version; nguồn ghi không có trên CybTouch.",
+    "image": "assets/embedded/R01/xref-00965.png",
+    "xref": 965,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-VIEW3D-001-S03",
+    "screen_id": "CT-VIEW3D-001",
+    "name": "MX image",
+    "meaning": "Ảnh cố định.",
+    "image": "assets/embedded/R01/xref-00966.png",
+    "xref": 966,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-VIEW3D-001-S04",
+    "screen_id": "CT-VIEW3D-001",
+    "name": "AutoPOL image",
+    "meaning": "Ảnh không chứng minh có model tương tác.",
+    "image": "assets/embedded/R01/xref-00967.png",
+    "xref": 967,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-ALARM-001-S01",
+    "screen_id": "CT-ALARM-001",
+    "name": "Indexation-aid popup",
+    "meaning": "Hướng dẫn khi index beam chưa đúng; lời nhắc pedal thuộc máy nguồn.",
+    "image": "assets/embedded/R01/xref-00134.png",
+    "xref": 134,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-ALARM-001-S02",
+    "screen_id": "CT-ALARM-001",
+    "name": "Quantity reached",
+    "meaning": "Thông báo sản lượng.",
+    "image": "assets/embedded/R01/xref-00373.png",
+    "xref": 373,
+    "evidence": "image-and-manual",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-ALARM-001-S03",
+    "screen_id": "CT-ALARM-001",
+    "name": "Controller errors",
+    "meaning": "PDF90-94 là bảng text, chưa có alarm center screenshot.",
+    "image": null,
+    "xref": null,
+    "evidence": "text-or-map-only",
+    "interactive_tested": false
+  },
+  {
+    "state_id": "CT-ALARM-001-S04",
+    "screen_id": "CT-ALARM-001",
+    "name": "Beam errors",
+    "meaning": "PDF95 là danh mục lỗi/từ chối lệnh dầm.",
+    "image": null,
+    "xref": null,
+    "evidence": "text-or-map-only",
+    "interactive_tested": false
+  }
+]

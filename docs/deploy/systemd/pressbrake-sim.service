@@ -1,0 +1,45 @@
+[Unit]
+Description=Pressbrake-Only 3D Simulation Sidecar Engine (Loopback 127.0.0.1, Zero-Grinder)
+Documentation=file:///opt/pressbrake/docs/README.md
+After=network.target
+
+# Strictly decoupled from pressbrake-core.service:
+# Sidecar crash or restart NEVER impacts PLC/SMC606-IEC real-time control loop.
+
+[Service]
+Type=simple
+User=pressbrake-sim
+Group=pressbrake-sim
+UMask=0027
+WorkingDirectory=/opt/pressbrake/sim-engine
+Environment=PYTHONPATH=/opt/pressbrake/sim-engine/backend/src
+Environment=PRESSBRAKE_SIM_MACHINES_DIR=/opt/pressbrake/sim-engine/machines
+Environment=PRESSBRAKE_SIM_PORT=8000
+
+ExecStart=/opt/pressbrake/sim-engine/.venv/bin/uvicorn \
+  machine_sim.pressbrake_sidecar_app:app \
+  --host 127.0.0.1 \
+  --port 8000 \
+  --no-server-header
+
+Restart=on-failure
+RestartSec=3s
+Nice=10
+MemoryMax=512M
+CPUQuota=50%
+
+# Strict OS sandboxing & loopback-only network isolation
+NoNewPrivileges=true
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+ReadWritePaths=/var/lib/pressbrake/sim-engine
+
+[Install]
+WantedBy=multi-user.target

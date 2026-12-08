@@ -1,0 +1,43 @@
+# .NET build & test outputs
+**/bin/
+**/obj/
+**/TestResults/
+*.pdb
+*.snupkg
+*.user
+*.suo
+.vs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Local feeds, build/publish bundles & ephemeral logs/DBs
+/.local-nuget/
+/artifacts/
+/repo-core/artifacts/
+/debug_output/
+/debug.log
+/logchat.md
+*.db
+*.db-shm
+*.db-wal
+*.log
+
+# Heavy historical archives, vendor SDK docs & reference PDFs (kept offline)
+/archives/
+/docs/approved/
+/docs/drafts/
+/docs/references/
+/docs/ui-reference/assets/
+/docs/delemt/
+/docs/step-sheet-metal-papers/01_step_brep_aag/
+/docs/step-sheet-metal-papers/02_unfolding_flat_pattern/
+/docs/step-sheet-metal-papers/03_foil_kinematics_collision/
+/docs/step-sheet-metal-papers/04_bend_sequence_backgauge/
+/docs/step-sheet-metal-papers/05_tooling_segmentation_stations/
+/docs/step-sheet-metal-papers/06_air_bending_mechanics_crowning/
+/docs/step-sheet-metal-papers/07_bump_hemming_ml_dfm/
+/smc606 docs/

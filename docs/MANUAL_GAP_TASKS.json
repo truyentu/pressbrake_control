@@ -1,0 +1,2517 @@
+{
+  "schema_version": 1,
+  "title": "Kế hoạch task bổ sung sau rà soát manual",
+  "date": "2026-11-11",
+  "audit_date": "2026-11-09",
+  "state": "INSPIRE_COMPLETE_C46_READY_FOR_CODE_STRATEGY",
+  "request": "vậy cần lên các task lần lượt để bổ sung các phần thiếu này",
+  "next_task": "CODE_STRATEGY_DISCUSSION",
+  "plan_file": "docs/plan-manual-gap-completion.md",
+  "audit": "docs/drafts/v0.1/APPROVED_MANUAL_AUDIT.json",
+  "approval_authority": "docs/APPROVALS.md",
+  "approval_registry_changed": true,
+  "implementation_started": false,
+  "phases": [
+    {
+      "id": "A",
+      "title": "Dữ liệu và thiết lập nền",
+      "range": "01–06"
+    },
+    {
+      "id": "B",
+      "title": "Hoàn thiện luồng Numerical và file",
+      "range": "07–11"
+    },
+    {
+      "id": "C",
+      "title": "Trang dịch vụ và rà luồng thiết kế",
+      "range": "12–18"
+    },
+    {
+      "id": "D",
+      "title": "Nghiên cứu và kiểm chứng bộ tính",
+      "range": "19–23"
+    },
+    {
+      "id": "E",
+      "title": "Nền tảng, triển khai và kiểm offline",
+      "range": "24–28"
+    },
+    {
+      "id": "F",
+      "title": "Nhánh mở rộng đã để sau",
+      "range": "29–40"
+    },
+    {
+      "id": "G",
+      "title": "Rà đóng gap và chuẩn bị hardware riêng",
+      "range": "41–42"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "PB-GAP-01",
+      "order": 1,
+      "phase": "A",
+      "title": "PB07 — Thêm, sửa, xóa vật liệu",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [],
+      "gap_ids": [
+        "G01"
+      ],
+      "source_group_ids": [
+        "CT-MAT-001",
+        "CT-INPUT-001",
+        "CT-PREF-001"
+      ],
+      "pdf_pages": [
+        15,
+        16,
+        33
+      ],
+      "scope": "Hoàn thiện thư viện vật liệu và liên hệ với part đang mở. Đơn vị mm và sigma N/mm² đã chọn được kế thừa.",
+      "actions": [
+        "Đọc PB07-B01, DATA_SOURCES và ảnh R01 PDF 15–16. Lập delta cho table/add/delete/custom, giữ ID cũ và thêm ID cho editor mới.",
+        "Thiết kế sửa tên/K/sigma/chiều dày/min/max, thêm, tên trùng, hủy, quyền sửa và xác nhận xóa. Chỉ đặt miền dữ liệu có căn cứ, dữ liệu chưa biết giữ trạng thái chưa biết.",
+        "Định nghĩa material ID/revision, thư viện và snapshot của part, xử lý vật liệu còn được tham chiếu và thời điểm kết quả tính hết hiệu lực.",
+        "Dựng mẫu VI/EN, mở ảnh nguồn và ảnh native, đặt cạnh nhau, kiểm thao tác hợp lệ/sai/hủy/quay về caller."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/PB07_MATERIALS_REVIEW.md",
+        "docs/drafts/v0.1/PB07_MATERIALS_REVIEW.json",
+        "docs/drafts/v0.1/PB07-MATERIALS.html",
+        "docs/drafts/v0.1/REVIEW-PB07-MATERIALS.html",
+        "docs/drafts/v0.1/assets/pb07-materials/"
+      ],
+      "acceptance": [
+        "Có thể diễn tập thêm → sửa → hủy/xác nhận → xóa với kết quả dữ liệu quan sát được, xử lý tên trùng và bản ghi còn tham chiếu.",
+        "Chọn/sửa thư viện không tự thay snapshot của part. Hồ sơ thể hiện rõ delta cần duyệt và các rule C20 được kế thừa."
+      ],
+      "condition": "",
+      "authorization": "ok,thực hiện task đầu tiên",
+      "review": "docs/drafts/v0.1/REVIEW-PB07-MATERIALS.html",
+      "evidence": {
+        "model": "docs/drafts/v0.1/assets/pb07-materials/MODEL_VALIDATION.json",
+        "browser": "docs/drafts/v0.1/assets/pb07-materials/BROWSER_VALIDATION.json"
+      },
+      "approval": "C29",
+      "baseline": "PB07-B02",
+      "approved_date": "2026-11-10"
+    },
+    {
+      "id": "PB-GAP-02",
+      "order": 2,
+      "phase": "A",
+      "title": "PB07-CUSTOM — Preset và bảng hệ số vật liệu",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-01"
+      ],
+      "gap_ids": [
+        "G01",
+        "G05"
+      ],
+      "source_group_ids": [
+        "CT-MAT-001",
+        "CT-CORR-001"
+      ],
+      "pdf_pages": [
+        16,
+        33,
+        64
+      ],
+      "scope": "Hoàn thiện editor dữ liệu, Default/fallback và quan hệ với PB08. Công thức bù thuộc task 21.",
+      "actions": [
+        "Đối chiếu từng trường preset, springback và thickness factor với nguồn, ghi đơn vị và ý nghĩa đã xác minh.",
+        "Thiết kế thêm/sửa/xóa hàng, thứ tự hoặc khóa trùng theo trục của bảng, giá trị thiếu, hủy và revision riêng từng vật liệu.",
+        "Đề xuất phạm vi Default/fallback, miền hiệu lực của preset và hành vi khi dữ liệu ngoài miền. Chưa nội suy hoặc kích hoạt tính bù khi chưa có model.",
+        "Dựng các tình huống VI/EN và so ảnh trực tiếp, kiểm Back về đúng hàng Materials."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/PB07_CUSTOM_REVIEW.md",
+        "docs/drafts/v0.1/PB07_CUSTOM_REVIEW.json",
+        "docs/drafts/v0.1/PB07-CUSTOM.html",
+        "docs/drafts/v0.1/REVIEW-PB07-CUSTOM.html",
+        "docs/drafts/v0.1/assets/pb07-custom/"
+      ],
+      "acceptance": [
+        "Bảng có quy tắc nhập, revision và Default/fallback rõ ràng. Thiếu model không được trả về số bù giả.",
+        "Chỉnh một vật liệu không làm đổi preset của vật liệu khác hoặc âm thầm đổi part đang mở."
+      ],
+      "condition": "",
+      "authorization": "duyệt PB-GAP-01 — **PB07 Materials**  ,và bắt đầu gap tiếp theo",
+      "review": "docs/drafts/v0.1/REVIEW-PB07-CUSTOM.html",
+      "evidence": {
+        "model": "docs/drafts/v0.1/assets/pb07-custom/MODEL_VALIDATION.json",
+        "browser": "docs/drafts/v0.1/assets/pb07-custom/BROWSER_VALIDATION.json",
+        "visual": "docs/drafts/v0.1/assets/pb07-custom/VISUAL_REVIEW.md",
+        "final": "docs/drafts/v0.1/assets/pb07-custom/FINAL_VALIDATION.json"
+      },
+      "approval": "C30",
+      "baseline": "PB07-CUSTOM-B02",
+      "approved_date": "2026-11-10"
+    },
+    {
+      "id": "PB-GAP-03",
+      "order": 3,
+      "phase": "A",
+      "title": "PB05 — Bổ sung dữ liệu và thao tác chày",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-01"
+      ],
+      "gap_ids": [
+        "G04"
+      ],
+      "source_group_ids": [
+        "CT-PUNCH-001",
+        "CT-INPUT-001",
+        "CT-FILES-001"
+      ],
+      "pdf_pages": [
+        38,
+        39,
+        40,
+        41,
+        45
+      ],
+      "scope": "Rà H1/H2, reference, tải, type, L, XS/X correction và Replace. File Management/DXF liên kết task 11, công nghệ đặc biệt ở task 40.",
+      "actions": [
+        "Đối chiếu từng trường đang chỉ đọc/để sau với ảnh và text, làm rõ H danh nghĩa so với H1/H2, datum và revision dụng cụ.",
+        "Thiết kế editor và kiểm tra dữ liệu cho các trường đã xác định nghĩa, cùng quyền sửa, lưu/xóa/Replace và part còn tham chiếu.",
+        "Mô tả candidate/Use/return/last-used và hủy/lỗi khi caller hoặc revision đã thay đổi, kế thừa quy tắc C23.",
+        "Cập nhật draft PB05 hiện hành, ảnh native và bảng manual ↔ UI, kiểm các delta mới và hồi quy luồng đã chốt."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/PB05_PUNCHES_REVIEW.md",
+        "docs/drafts/v0.1/PB05_DATA_SOURCES.md",
+        "docs/drafts/v0.1/PB05_MANUAL_AUDIT.json",
+        "docs/drafts/v0.1/REVIEW-PB05-PUNCHES.html"
+      ],
+      "acceptance": [
+        "Mỗi trường được phân loại rõ có editor/có dữ liệu/chưa đủ nguồn, không dùng H danh nghĩa để lấp H1/H2.",
+        "Replace có phạm vi tham chiếu và khả năng hủy/lỗi rõ ràng. C23 và native đã approved giữ bất biến."
+      ],
+      "condition": "",
+      "authorization": "duyệt,PB-GAP-02 — Material Custom..và tiếp tục task fix gap tiếp theo",
+      "approval": "C31",
+      "baseline": "PB05-B03",
+      "approved_date": "2026-11-10",
+      "approval_evidence": "duyệt PB05 PP-GAP-03 và tiến hành fix gap tiếp theo"
+    },
+    {
+      "id": "PB-GAP-04",
+      "order": 4,
+      "phase": "A",
+      "title": "PB06 — Bổ sung dữ liệu và thao tác cối",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-03"
+      ],
+      "gap_ids": [
+        "G04",
+        "G05"
+      ],
+      "source_group_ids": [
+        "CT-DIE-001",
+        "CT-INPUT-001",
+        "CT-FILES-001"
+      ],
+      "pdf_pages": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "scope": "Hoàn thiện semantics V/Ve, tải theo góc, graph, hình học và Replace cho air bending. Engine tra tải thuộc task 22.",
+      "actions": [
+        "Xác minh V/Ve/giá trị ngoặc, hai dòng tải–góc, L1–L9, XS/RS và hình lắp, giữ rõ điểm chưa có bằng chứng.",
+        "Thiết kế editor cần thiết, đơn vị tải/chiều dài, curve data và điều kiện không có kết quả tra. Không suy contour từ hình minh họa.",
+        "Hoàn thiện Replace, reference integrity, caller return và giới hạn retract/clearance ở mức hợp đồng dữ liệu.",
+        "Cập nhật draft R2 hiện hành, so ảnh và kiểm chức năng delta cùng luồng Use/Save/Delete đã duyệt C24."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/PB06_DIES_REVIEW.md",
+        "docs/drafts/v0.1/PB06_DATA_SOURCES.md",
+        "docs/drafts/v0.1/PB06_MANUAL_AUDIT.json",
+        "docs/drafts/v0.1/REVIEW-PB06-DIES.html"
+      ],
+      "acceptance": [
+        "V/Ve, đơn vị và curve có nguồn hoặc target proposal rõ ràng. Không trình bày graph như một engine đã kiểm chứng.",
+        "Các thay đổi hình học làm stale kết quả liên quan, không âm thầm đổi snapshot đang dùng."
+      ],
+      "condition": "",
+      "authorization": "duyệt PB05 PP-GAP-03 và tiến hành fix gap tiếp theo",
+      "review": "docs/drafts/v0.1/REVIEW-PB06-DIES.html",
+      "evidence": {
+        "model": "docs/drafts/v0.1/assets/pb06-gap04/MODEL_VALIDATION.json",
+        "browser": "docs/drafts/v0.1/assets/pb06-gap04/BROWSER_VALIDATION.json",
+        "visual": "docs/drafts/v0.1/assets/pb06-gap04/VISUAL_REVIEW.md",
+        "final": "docs/drafts/v0.1/assets/pb06-gap04/FINAL_VALIDATION.json"
+      },
+      "latest_continuation": {
+        "user_statement": "duyệt B05,tiếp tục gap PB06",
+        "scope": "Continue draft PB06; PB05 already approved C31; no PB06 approval inferred",
+        "model_tests": 26,
+        "browser_groups": 15,
+        "native_images": 74,
+        "changes": [
+          "Reject Delete/Replace commit over dirty buffer",
+          "Separate edited provenance from original reference evidence"
+        ]
+      },
+      "approval": "C32 / PB06-B02",
+      "completion_scope": "Approved task04 design only;74 reviewed native images unchanged; full manual parity=false;60 product acceptance NOT_RUN."
+    },
+    {
+      "id": "PB-GAP-05",
+      "order": 5,
+      "phase": "A",
+      "title": "PB11 P1–P4 / Clock — Policy thiết lập còn mở",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-01",
+        "PB-GAP-02",
+        "PB-GAP-03",
+        "PB-GAP-04"
+      ],
+      "gap_ids": [
+        "G06"
+      ],
+      "source_group_ids": [
+        "CT-PREF-001",
+        "CT-MAT-001",
+        "CT-RUN-001"
+      ],
+      "pdf_pages": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "scope": "Chốt thiết lập cần cho Numerical, đơn vị lực/force-length, BDC, cleaning, re-index, retract/pinch/Up, touch/calibration, USB, Show L first/recalc, counter default, directories và đồng hồ. Trace có task 37 riêng.",
+      "actions": [
+        "Lập ma trận từng gate P1–P4/Clock, phân biệt lựa chọn đã chốt với mục mới. Tìm thêm bằng chứng cho các hàng bị che khi cần, không tự hoàn tất nhãn.",
+        "Đề xuất policy mặc định, phạm vi part/máy/user, quyền sửa, thời điểm có hiệu lực và lưu/hủy. Tách các nghĩa Up và default counter khỏi chế độ counter PB04.",
+        "Thiết kế working-directory alias và clock/calendar/timezone/commit ở mức dữ liệu, chưa trỏ storage vào thư mục project hay sửa OS clock.",
+        "Cập nhật từng child trong draft Preferences, ảnh VI/EN và kiểm Next/Previous/Menu/Back đúng phạm vi."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/PREFERENCES_REVIEW.md",
+        "docs/drafts/v0.1/PREFERENCES_REVIEW.json",
+        "docs/drafts/v0.1/REVIEW-PREFERENCES.html"
+      ],
+      "acceptance": [
+        "Mỗi setting có đơn vị, nguồn, owner, default và hiệu lực rõ hoặc có gate chưa giải quyết được công bố cụ thể.",
+        "Không lấy kN/capability fixture C25 làm quyết định đơn vị toàn máy. Nhãn nguồn bị che không được gọi là đã khớp OEM."
+      ],
+      "condition": "",
+      "readiness": "REVIEW_READY",
+      "review": "docs/drafts/v0.1/REVIEW-PREFERENCES.html",
+      "completion_scope": "Task05 exact reviewed design approved;68 native bytes unchanged; source gaps and technical gates retained.",
+      "approval": "C33 / five child B02 packages"
+    },
+    {
+      "id": "PB-GAP-06",
+      "order": 6,
+      "phase": "A",
+      "title": "PB11 P5/P6 — Cấu hình cột và nút",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-05"
+      ],
+      "gap_ids": [
+        "G06",
+        "G07"
+      ],
+      "source_group_ids": [
+        "CT-PREF-001",
+        "CT-BENDLIST-001",
+        "CT-NAV-001"
+      ],
+      "pdf_pages": [
+        20,
+        21,
+        32
+      ],
+      "scope": "Giải quyết reset/default/capacity, create/delete, lần xem cuối và chế độ Numerical. Kế thừa editor giới hạn C26.",
+      "actions": [
+        "Hòa giải nội dung ba cấu hình mặc định/có thể tạo/tối đa ba. Ghi rõ customization thuộc VisiTouch.",
+        "Đề xuất capacity, reset và default của sản phẩm đích, ID cấu hình, lưu/thay thế/xóa và khôi phục khi cấu hình không còn hợp lệ.",
+        "Đối chiếu từng nút/cột với function map và quyền/capability, không cho chọn control chưa có contract.",
+        "Kiểm đổi cấu hình, trở lại caller và revision giữa Preferences và Bend List, không cascade layout sang PB01/PB09."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/PREFERENCES_REVIEW.md",
+        "docs/drafts/v0.1/PREFERENCES_REVIEW.json",
+        "docs/drafts/v0.1/PB03_BEND_LIST_REVIEW.md"
+      ],
+      "acceptance": [
+        "Mẫu ba slot / tám nút được tách rõ khỏi policy sản phẩm. Reset/default/create/delete có kết quả xác định.",
+        "Mọi control được cung cấp trong Selected/Available có function ID và giới hạn tương ứng."
+      ],
+      "condition": "",
+      "readiness": "REVIEW_READY",
+      "review": "docs/drafts/v0.1/REVIEW-PREFERENCES.html",
+      "completion_scope": "Exact reviewed task06 design approved;68new natives immutable,38C26rules/full original package retained. No PB01/PB09 cascade.",
+      "approval": "C34 / PB11-P5-B02,PB11-P6-B02 and scoped PB03-B02"
+    },
+    {
+      "id": "PB-GAP-07",
+      "order": 7,
+      "phase": "B",
+      "title": "PB01 — Control Numerical và thành phần nhập dùng chung",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-05",
+        "PB-GAP-06"
+      ],
+      "gap_ids": [
+        "G07"
+      ],
+      "source_group_ids": [
+        "CT-NUM-001",
+        "CT-INPUT-001",
+        "CT-NAV-001"
+      ],
+      "pdf_pages": [
+        12,
+        29,
+        30,
+        31,
+        32,
+        60,
+        61
+      ],
+      "scope": "Rà Semi-auto, Up, ngón cữ, Back-gauge setting, F1–F4, Page More, mode Y/X, cleaning/capture và input/Copy.",
+      "actions": [
+        "Lập delta theo A08/A09/A22/A33/A35 và các mục liên quan, dùng active PB01 và quyết định PB12 MS01/C28.",
+        "Xác minh nguồn cho gesture, đặc biệt thời gian giữ Semi-auto PDF 12/32. Chỗ chưa rõ có target proposal và gate, không tự chọn timer máy.",
+        "Đặc tả keypad/buffer/decimal/sign/cancel/Copy cùng điều kiện mode, caller, quyền và capability cho từng field.",
+        "Dựng bản thao tác và so ảnh cho delta ở draft hiện hành, kiểm cả Y và Y1/Y2, VI/EN, không sửa native PB01-B01."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/MAINPAGE_ACTIONS.md",
+        "docs/drafts/v0.1/MAINPAGE_ACTIONS.json",
+        "docs/drafts/v0.1/REVIEW-MAINPAGE-ACTIONS.html",
+        "docs/drafts/v0.1/NUMERICAL_INPUT_CONTRACT.md"
+      ],
+      "acceptance": [
+        "Từng control thiếu có trigger/điều kiện/đích/tác động dữ liệu/hủy/lỗi rõ ràng.",
+        "Giữ bốn sửa route đã duyệt C12 và route Messages C28, không hỏi duyệt lại chúng."
+      ],
+      "condition": "",
+      "readiness": "REVIEW_READY",
+      "review": "docs/drafts/v0.1/REVIEW-MAINPAGE-ACTIONS.html",
+      "completion_scope": "Draft design only;59rule (22C12 inherited,1C28 inherited,26changed,10new),18data,24audit,34states,68native.36RAM tests/13browser groups. Active PB01-B01/C12 unchanged; approval NOT_REVIEWED.",
+      "approval": "C37",
+      "baselines": [
+        "PB01-B03"
+      ],
+      "approved_date": "2026-11-10"
+    },
+    {
+      "id": "PB-GAP-08",
+      "order": 8,
+      "phase": "B",
+      "title": "PB03 / PB04 — Các gap còn lại của List và Attributes",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-06",
+        "PB-GAP-07"
+      ],
+      "gap_ids": [
+        "G07",
+        "G05"
+      ],
+      "source_group_ids": [
+        "CT-BENDLIST-001",
+        "CT-ATTR-001",
+        "CT-INPUT-001"
+      ],
+      "pdf_pages": [
+        20,
+        21,
+        33,
+        34,
+        35,
+        36,
+        37,
+        57
+      ],
+      "scope": "Hidden copy fields/defaults/reset/last-view, Page More, dữ liệu bù nhận từ PB08, dwell SRC-09 và glyph PA49.",
+      "actions": [
+        "Rà BL01–BL47 và PA01–PA57 với các gate của C25/C26, giữ nguyên target rules đã chốt.",
+        "Thiết kế trường ẩn khi Copy, dữ liệu khởi tạo bước và reset/last-view theo policy task 5–6, cùng invalidation/revision/Undo.",
+        "Xác minh thêm dwell/glyph nếu có nguồn. Khi nguồn vẫn chưa đủ, ghi khác biệt OEM với lựa chọn đích đã duyệt, không tạo yêu cầu duyệt lại rule cũ.",
+        "Kiểm luồng List ↔ Attributes ↔ Corrections theo bend ID và tác động đến dữ liệu part, so ảnh delta."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/PB03_BEND_LIST_REVIEW.md",
+        "docs/drafts/v0.1/PB03_MANUAL_AUDIT.json",
+        "docs/drafts/v0.1/PB04_REVIEW.md",
+        "docs/drafts/v0.1/PB04_MANUAL_AUDIT.md",
+        "docs/drafts/v0.1/NUMERICAL_FLOW_CONTRACT.md"
+      ],
+      "acceptance": [
+        "Các dữ liệu ẩn/copy/reset có policy, mọi subset/receipt được ghi đúng giới hạn.",
+        "Không dùng fixture Step/force/crowning làm bằng chứng mô hình tính hoặc motion."
+      ],
+      "condition": "",
+      "authorization": "tiến hành fix GAP-08-PB03/PB04",
+      "review": "docs/drafts/v0.1/REVIEW-PB03-PB04-GAP08.html",
+      "dependency_exception": {
+        "user_prioritized_task08": true,
+        "gap07_status": "REVIEW_READY / NOT_REVIEWED",
+        "gap07_approval_inferred": false,
+        "note": "Standalone task08 subset editor; no new active approval or shared GAP07 renderer mutation."
+      },
+      "evidence": {
+        "model": "docs/drafts/v0.1/assets/pb03-pb04-gap08/MODEL_VALIDATION.json",
+        "browser": "docs/drafts/v0.1/assets/pb03-pb04-gap08/BROWSER_VALIDATION.json",
+        "delivery": "docs/drafts/v0.1/assets/pb03-pb04-gap08/FINAL_VALIDATION.json"
+      },
+      "approval": "C35",
+      "baselines": [
+        "PB03-B03",
+        "PB04-B02"
+      ],
+      "approved_date": "2026-11-10"
+    },
+    {
+      "id": "PB-GAP-09",
+      "order": 9,
+      "phase": "B",
+      "title": "PB09 / PB10 — Hoàn thiện contract Manual và Status",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-07"
+      ],
+      "gap_ids": [
+        "G07"
+      ],
+      "source_group_ids": [
+        "CT-MANUAL-001",
+        "CT-STATUS-001",
+        "CT-RUN-001"
+      ],
+      "pdf_pages": [
+        11,
+        13,
+        17,
+        22
+      ],
+      "scope": "Đóng khoảng trống MF16/MF17, cycle-phase và ngữ nghĩa dữ liệu Status trong cấu hình đã chọn. Trace ở task 37, jog Y riêng ở task 39.",
+      "actions": [
+        "Rà MF01–MF20 và 18 mục Status, giữ vận hành dầm theo nhóm P13 và semantics C18.",
+        "Xác định caller/tab/menu, capability của field force/clamp/crowning, trạng thái không có mapping và hiển thị dữ liệu lỗi/hết hạn.",
+        "Hoàn thiện contract hold/release/StopRequested/Stopped, mất focus/kết nối, feedback và timestamp ở mức mô phỏng/thiết kế.",
+        "Kiểm bản mẫu hai profile VI/EN và đối chiếu ảnh nguồn, không gán kênh I/O hoặc phát lệnh motion."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/PB09_REVIEW.md",
+        "docs/drafts/v0.1/PB10_REVIEW.md",
+        "docs/drafts/v0.1/MACHINE_FEEDBACK_CONTRACT.md"
+      ],
+      "acceptance": [
+        "Không dùng trạng thái yêu cầu như feedback đã dừng. Giá trị chưa có mapping giữ unavailable/stale có lý do.",
+        "Điều khiển riêng Y1/Y2 và Trace tiếp tục có task riêng, không tự được bật bởi việc hoàn thiện contract."
+      ],
+      "condition": "",
+      "authorization": "duyệt GAP-08 — PB03/PB04,và tiến hành fix gap tiếp theo",
+      "dependency_exception": {
+        "gap07_approval_inferred": false,
+        "reason": "User explicitly requested next task after GAP08; GAP07 remains pending; independent Manual/Status subset."
+      },
+      "review": "docs/drafts/v0.1/REVIEW-PB09-PB10-GAP09.html",
+      "evidence": {
+        "model": "docs/drafts/v0.1/assets/pb09-pb10-gap09/MODEL_VALIDATION.json",
+        "browser": "docs/drafts/v0.1/assets/pb09-pb10-gap09/BROWSER_VALIDATION.json",
+        "delivery": "docs/drafts/v0.1/assets/pb09-pb10-gap09/FINAL_VALIDATION.json"
+      },
+      "approval": "C36",
+      "baselines": [
+        "PB09-B04",
+        "PB10-B02"
+      ],
+      "approved_date": "2026-11-10",
+      "approval_scope": "Presented SIM/offline design delta only; MF16 target approved with OEM source gap retained; MF17 still gated. No GAP07 cascade."
+    },
+    {
+      "id": "PB-GAP-10",
+      "order": 10,
+      "phase": "B",
+      "title": "PB12 — Wizard, No Axis và policy sự kiện",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-05",
+        "PB-GAP-07",
+        "PB-GAP-09"
+      ],
+      "gap_ids": [
+        "G08"
+      ],
+      "source_group_ids": [
+        "CT-ALARM-001",
+        "CT-CORR-001",
+        "CT-RUN-001"
+      ],
+      "pdf_pages": [
+        19,
+        29,
+        36,
+        63,
+        71,
+        83,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "scope": "Hoàn thiện phần thiếu nhìn thấy, policy history/retention/export và hợp đồng catalogue/recovery, giữ route MS01 đã chốt.",
+      "actions": [
+        "Đọc audit 17 điểm C28, bổ sung wizard index và vùng cữ mờ/tam giác No Axis theo ảnh nguồn.",
+        "Thiết kế retention/dung lượng/xóa/xuất, quyền và timestamp, phân biệt read/ACK/source-clear/latch/reset.",
+        "Lập catalogue logic của sản phẩm với family/source/cause/recovery requirement, chưa gán mã Cybelec thành mã controller đích.",
+        "Kiểm hàng đợi, popup/dòng/list/history, lỗi lưu, nguồn còn hiệu lực và Back về caller, so native và crop trực tiếp."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/PB12_REVIEW.md",
+        "docs/drafts/v0.1/PB12_REVIEW.json",
+        "docs/drafts/v0.1/REVIEW-PB12-MESSAGES.html",
+        "docs/drafts/v0.1/EVENT_CATALOGUE_CONTRACT.md"
+      ],
+      "acceptance": [
+        "Các phần UI còn thiếu được trình với ảnh nguồn cạnh ảnh đích, history OEM thiếu ảnh vẫn ghi đúng giới hạn.",
+        "ACK/reset không xóa nguyên nhân đang tồn tại. Danh sách sự kiện dùng ID/family riêng có provenance."
+      ],
+      "condition": "",
+      "started_date": "2026-11-10",
+      "authorization": "duyệt GAP-07 và tiến hành fix gap tiếp theo",
+      "review_status": "APPROVED",
+      "work_plan": "drafts/v0.1/PB12_GAP10_WORK_PLAN.md",
+      "review": "drafts/v0.1/REVIEW-PB12-MESSAGES.html",
+      "counts": {
+        "inherited": 24,
+        "new": 18,
+        "data": 15,
+        "audit": 18,
+        "native": 58
+      },
+      "approval": "C38",
+      "baselines": [
+        "PB12-B02"
+      ],
+      "approved_date": "2026-11-10"
+    },
+    {
+      "id": "PB-GAP-11",
+      "order": 11,
+      "phase": "B",
+      "title": "PB02 / thư viện — File Management và nhập/xuất",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-01",
+        "PB-GAP-03",
+        "PB-GAP-04",
+        "PB-GAP-05",
+        "PB-GAP-07"
+      ],
+      "gap_ids": [
+        "G03"
+      ],
+      "source_group_ids": [
+        "CT-FILES-001",
+        "CT-PARTS-001",
+        "CT-PUNCH-001",
+        "CT-DIE-001"
+      ],
+      "pdf_pages": [
+        40,
+        41,
+        44,
+        45,
+        65,
+        66,
+        67,
+        68,
+        69
+      ],
+      "scope": "NC/USB/network/favorite, thư mục, Import/Export/Move, multi-select, schema/version và nhánh DXF của dụng cụ.",
+      "actions": [
+        "Thiết kế chọn nguồn, danh sách/thư mục và quyền, alias lưu trữ logic thay cho đường dẫn OS chưa chọn.",
+        "Định nghĩa giao dịch copy/move/delete/overwrite, hủy, mất thiết bị, thiếu dung lượng, schema không tương thích và tham chiếu.",
+        "Định nghĩa schema/version/migration, history revision của tool/material, reference index và cách giữ snapshot cũ khi thư viện đổi, thống nhất với giao dịch file.",
+        "Đóng M29/M30 bằng bằng chứng hoặc target proposal rõ. Thiết kế DXF được hỗ trợ theo định dạng/đơn vị/contour và báo không hỗ trợ, chưa viết parser.",
+        "Đưa các màn mới vào draft PB02, kiểm đi/đến từ Punches/Dies và snapshot thư viện cùng dirty guard."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/PB02_PROGRAMS_REVIEW.md",
+        "docs/drafts/v0.1/PB02_MANUAL_AUDIT.json",
+        "docs/drafts/v0.1/REVIEW-PB02-PROGRAMS.html",
+        "docs/drafts/v0.1/FILE_STORAGE_CONTRACT.md",
+        "docs/drafts/v0.1/TOOL_IMPORT_CONTRACT.md"
+      ],
+      "acceptance": [
+        "Có luồng quan sát được từ chọn nguồn tới kết quả giao dịch, xử lý lỗi/hủy không làm mất bản gốc.",
+        "Transfer theo gói và Backup/Restore không bị gộp vào File Management. Graphical part được giữ ở task 29."
+      ],
+      "condition": "",
+      "started_date": "2026-11-10",
+      "authorization": "ok,tiếp tục fix GAP 11 — PB02/thư viện: File Management và nhập/xuất",
+      "review": "docs/drafts/v0.1/REVIEW-PB02-PROGRAMS.html",
+      "readiness_evidence": "43 model tests,15 browser groups;38 states/80 native;approved bytes unchanged. Design pending, not product verification.",
+      "pending_scopes": [
+        "PB02",
+        "PB05 entry File Management/DXF",
+        "PB06 entry File Management/DXF"
+      ],
+      "review_status": "APPROVED",
+      "approval": "C39",
+      "baselines": [
+        "PB02-B02",
+        "PB05-B04",
+        "PB06-B03"
+      ],
+      "approved_date": "2026-11-10",
+      "approval_scope": "Presented GAP11 scope:12 changed/25 new and118 inherited exact rules;22 data,22 audit new/32 inherited,38 states/80 native images preserved. PB02 full File Management subset;PB05 PC31/PC45 andPB06 PD38/PD39 entries only. M29/M30 target commands approved, OEM gaps and all technical gates remain. No parser/storage/hardware acceptance. GAP12 is next planned task, not started."
+    },
+    {
+      "id": "PB-GAP-12",
+      "order": 12,
+      "phase": "C",
+      "title": "Transfer — Import/Export theo gói",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-11"
+      ],
+      "gap_ids": [
+        "G02",
+        "G03"
+      ],
+      "source_group_ids": [
+        "CT-TRANSFER-001",
+        "CT-FILES-001"
+      ],
+      "pdf_pages": [
+        24,
+        25,
+        26
+      ],
+      "scope": "Trang đích riêng cho Transfer, chọn nhóm dữ liệu và trao đổi package.",
+      "actions": [
+        "Đối chiếu màn nguồn, chọn nhóm part/tool/dữ liệu, vị trí nhập/xuất và quyền.",
+        "Định nghĩa manifest/version/checksum, preview xung đột, dữ liệu phụ thuộc và kết quả từng mục.",
+        "Thiết kế hủy, package lỗi/không tương thích, đường dẫn không hợp lệ, mất thiết bị và rollback.",
+        "Dựng viewer VI/EN, so ảnh và kiểm caller Menu/Tool return."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/TRANSFER_REVIEW.md",
+        "docs/drafts/v0.1/TRANSFER_REVIEW.json",
+        "docs/drafts/v0.1/REVIEW-TRANSFER.html"
+      ],
+      "acceptance": [
+        "Transfer có gói dữ liệu và chính sách lỗi riêng, không chỉ là link menu.",
+        "Luồng import không ghi đè dữ liệu trước khi preview/xác nhận và kiểm tra hợp lệ hoàn tất."
+      ],
+      "condition": "",
+      "started_date": "2026-11-11",
+      "authorization": "ok,bắt đầu fix gap 12",
+      "review": "docs/drafts/v0.1/REVIEW-TRANSFER.html",
+      "readiness_evidence": "31 model tests,12 browser groups;40 states/84 native. New destination design pending;no product/hardware acceptance.",
+      "review_status": "APPROVED",
+      "approval": "C40",
+      "baselines": [
+        "TRANSFER-B01"
+      ],
+      "approved_date": "2026-11-11"
+    },
+    {
+      "id": "PB-GAP-13",
+      "order": 13,
+      "phase": "C",
+      "title": "Backup / Restore — Cấu hình máy",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-05",
+        "PB-GAP-11"
+      ],
+      "gap_ids": [
+        "G02"
+      ],
+      "source_group_ids": [
+        "CT-BACKUP-001",
+        "CT-SERVICE-001"
+      ],
+      "pdf_pages": [
+        28
+      ],
+      "scope": "Thiết kế sao lưu/khôi phục cấu hình, tách dữ liệu chương trình và tool.",
+      "actions": [
+        "Định nghĩa nội dung backup, version, capability/profile, checksum và thông tin tương thích.",
+        "Thiết kế chọn bản, preview thay đổi, quyền, trạng thái cho phép và xác nhận restore.",
+        "Định nghĩa dry-run, rollback/recovery khi lỗi giữa chừng và dữ liệu không được restore chéo máy.",
+        "So ảnh VI/EN và kiểm bản mẫu bằng dữ liệu mô phỏng, không áp tham số máy thật."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/BACKUP_RESTORE_REVIEW.md",
+        "docs/drafts/v0.1/BACKUP_RESTORE_REVIEW.json",
+        "docs/drafts/v0.1/REVIEW-BACKUP-RESTORE.html"
+      ],
+      "acceptance": [
+        "Có giới hạn dữ liệu, kiểm tương thích, preview và phục hồi khi lỗi rõ ràng.",
+        "UI không coi việc mở Backup là quyền ghi tham số lên controller."
+      ],
+      "condition": "",
+      "started_date": "2026-11-11",
+      "authorization": "duyệt GAP 12,tiếp tục fix gap tiếp theo",
+      "review": "docs/drafts/v0.1/REVIEW-BACKUP-RESTORE.html",
+      "readiness_evidence": "38 model tests,13 browser groups;40states/84native. Opaque config fixtures only,Service/binding/trust/dry-run/preimage/recovery/restart/post-verify;not hardware acceptance.",
+      "review_status": "APPROVED",
+      "approval": "C41",
+      "baselines": [
+        "BACKUP-RESTORE-B01"
+      ],
+      "approved_date": "2026-11-11"
+    },
+    {
+      "id": "PB-GAP-14",
+      "order": 14,
+      "phase": "C",
+      "title": "Information — Thông tin hệ thống",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-05",
+        "PB-GAP-09"
+      ],
+      "gap_ids": [
+        "G02"
+      ],
+      "source_group_ids": [
+        "CT-SERVICE-001",
+        "CT-NAV-001"
+      ],
+      "pdf_pages": [
+        11,
+        23
+      ],
+      "scope": "Trang phiên bản và thông tin nguồn/capability có provenance.",
+      "actions": [
+        "Lập danh sách field theo nguồn, chủ sở hữu, quyền xem và trạng thái không sẵn có.",
+        "Thiết kế version ứng dụng/model/schema/controller, profile và thông tin hệ thống phù hợp thiết bị đích.",
+        "Thiết kế Menu/caller return và bản VI/EN, dữ liệu mẫu có nhãn.",
+        "So ảnh và kiểm dữ liệu chưa có/mất kết nối, không suy giá trị từ máy đang chạy Codex."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/INFORMATION_REVIEW.md",
+        "docs/drafts/v0.1/INFORMATION_REVIEW.json",
+        "docs/drafts/v0.1/REVIEW-INFORMATION.html"
+      ],
+      "acceptance": [
+        "Từng field có source plan, giá trị thực và mẫu được phân biệt rõ.",
+        "Trang có UI/contract riêng ngoài entry NAV-MENU."
+      ],
+      "condition": "",
+      "started_date": "2026-11-11",
+      "authorization": "duyệt GAP-13 — Backup/Restore,fix gap tiếp theo",
+      "review_status": "APPROVED",
+      "review": "docs/drafts/v0.1/REVIEW-INFORMATION.html",
+      "dossier": "docs/drafts/v0.1/INFORMATION_REVIEW.json",
+      "new_rules": 24,
+      "data_fields": 11,
+      "audit_items": 12,
+      "states": 24,
+      "native_images": 52,
+      "model_tests": 29,
+      "browser_groups": 12,
+      "verification": "docs/drafts/v0.1/assets/information-gap14/FINAL_VALIDATION.json",
+      "approval": "C42",
+      "baselines": [
+        "INFORMATION-B01"
+      ],
+      "approved_date": "2026-11-11"
+    },
+    {
+      "id": "PB-GAP-15",
+      "order": 15,
+      "phase": "C",
+      "title": "Statistics — Thống kê thời gian và chu kỳ",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-05",
+        "PB-GAP-09",
+        "PB-GAP-10"
+      ],
+      "gap_ids": [
+        "G02"
+      ],
+      "source_group_ids": [
+        "CT-STATS-001",
+        "CT-SERVICE-001"
+      ],
+      "pdf_pages": [
+        27
+      ],
+      "scope": "Trang thống kê máy, tách counter của part/bend.",
+      "actions": [
+        "Xác định từng chỉ số nguồn, đơn vị, owner và phạm vi lifetime/session/resettable.",
+        "Thiết kế reset có quyền/xác nhận, lưu trữ, rollover, thời gian mất nguồn và dữ liệu thiếu.",
+        "Định nghĩa nguồn cycle event để tránh đếm hai lần và trạng thái mô phỏng.",
+        "So ảnh và kiểm tăng/reset/hủy/lỗi trong mẫu."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/STATISTICS_REVIEW.md",
+        "docs/drafts/v0.1/STATISTICS_REVIEW.json",
+        "docs/drafts/v0.1/REVIEW-STATISTICS.html"
+      ],
+      "acceptance": [
+        "Các số thống kê có định nghĩa và event tạo số rõ, không thay bằng bốn mode counter PB04.",
+        "Reset không ảnh hưởng chỉ số tích lũy không được phép reset hoặc tiến độ part."
+      ],
+      "condition": "",
+      "started_date": "2026-11-11",
+      "authorization": "duyệt GAP 14,tiếp tục gap tiếp",
+      "review_status": "APPROVED",
+      "review": "docs/drafts/v0.1/REVIEW-STATISTICS.html",
+      "dossier": "docs/drafts/v0.1/STATISTICS_REVIEW.json",
+      "new_rules": 32,
+      "data_fields": 16,
+      "audit_items": 14,
+      "states": 32,
+      "native_images": 68,
+      "model_tests": 41,
+      "browser_groups": 15,
+      "verification": "docs/drafts/v0.1/assets/statistics-gap15/FINAL_VALIDATION.json",
+      "approval": "C43",
+      "baselines": [
+        "STATISTICS-B01"
+      ],
+      "approved_date": "2026-11-11"
+    },
+    {
+      "id": "PB-GAP-16",
+      "order": 16,
+      "phase": "C",
+      "title": "Service Logs — Nhật ký chẩn đoán",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-10",
+        "PB-GAP-11",
+        "PB-GAP-14"
+      ],
+      "gap_ids": [
+        "G02",
+        "G08"
+      ],
+      "source_group_ids": [
+        "CT-SERVICE-001",
+        "CT-ALARM-001"
+      ],
+      "pdf_pages": [
+        11,
+        19,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "scope": "Trang Logs độc lập với danh sách thông báo operator PB12, nguồn OEM còn thiếu ảnh chi tiết.",
+      "actions": [
+        "Tìm bằng chứng bổ sung của Logs hoặc ghi rõ bố cục đích là đề xuất.",
+        "Thiết kế lọc/thời gian/nguồn/severity, chi tiết, retention/rotation/export và quyền xóa.",
+        "Định nghĩa liên kết event ID với PB12, timestamp, record lỗi và dữ liệu không có mapping.",
+        "Dựng viewer VI/EN và kiểm caller, tập log trống/lớn/lỗi đọc."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/SERVICE_LOGS_REVIEW.md",
+        "docs/drafts/v0.1/SERVICE_LOGS_REVIEW.json",
+        "docs/drafts/v0.1/REVIEW-SERVICE-LOGS.html"
+      ],
+      "acceptance": [
+        "Logs có scope và lifecycle riêng, không đổi tên PB12 thành Logs.",
+        "Phần không có bằng chứng OEM được gắn nhãn target adaptation và review riêng."
+      ],
+      "condition": "",
+      "started_date": "2026-11-11",
+      "authorization": "duyệt GAP-15 — Statistic,tiếp tục **GAP-16 — Service Logs**.",
+      "review_status": "APPROVED",
+      "review": "docs/drafts/v0.1/REVIEW-SERVICE-LOGS.html",
+      "dossier": "docs/drafts/v0.1/SERVICE_LOGS_REVIEW.json",
+      "new_rules": 36,
+      "data_fields": 18,
+      "audit_items": 14,
+      "states": 32,
+      "native_images": 68,
+      "model_tests": 41,
+      "browser_groups": 15,
+      "verification": "docs/drafts/v0.1/assets/service-logs-gap16/FINAL_VALIDATION.json",
+      "approval": "C44",
+      "baselines": [
+        "SERVICE-LOGS-B01"
+      ],
+      "approved_date": "2026-11-11"
+    },
+    {
+      "id": "PB-GAP-17",
+      "order": 17,
+      "phase": "C",
+      "title": "Parameters / Quit — Phạm vi Service và thoát ứng dụng",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-05",
+        "PB-GAP-09",
+        "PB-GAP-13",
+        "PB-GAP-14",
+        "PB-GAP-16"
+      ],
+      "gap_ids": [
+        "G02",
+        "G06"
+      ],
+      "source_group_ids": [
+        "CT-SERVICE-001",
+        "CT-NAV-001",
+        "CT-PREF-001"
+      ],
+      "pdf_pages": [
+        11,
+        14,
+        23,
+        28
+      ],
+      "scope": "Đặc tả Parameter Page và Quit theo dữ liệu/capability được phép, không dựng giả tham số controller.",
+      "actions": [
+        "Lập nhóm tham số đã có nguồn và mục chưa đủ nguồn, định nghĩa read-only/editable theo role/profile/stopped feedback.",
+        "Thiết kế edit buffer, validation đơn vị/miền, diff/apply/cancel/restart-required và log thay đổi.",
+        "Thiết kế Quit với dirty guard, lỗi thoát và điều kiện không được thoát, phân biệt đóng HMI với lệnh dừng máy.",
+        "So ảnh nếu có source, còn thiếu thì ghi target proposal và kiểm các nhánh trong mẫu."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/PARAMETERS_REVIEW.md",
+        "docs/drafts/v0.1/PARAMETERS_REVIEW.json",
+        "docs/drafts/v0.1/REVIEW-PARAMETERS.html",
+        "docs/drafts/v0.1/QUIT_CONTRACT.md"
+      ],
+      "acceptance": [
+        "Mọi tham số được đưa vào UI có nghĩa, owner và điều kiện đọc/ghi rõ, không tự gán register.",
+        "Quit không tự giả định máy đã dừng. Các hành vi mới được trình riêng với phạm vi nguồn rõ."
+      ],
+      "condition": "",
+      "started_date": "2026-11-11",
+      "authorization": "duyệt GAP-16,tiếp tục **GAP-17 — Parameters/Quit**.",
+      "review_status": "APPROVED",
+      "review": "docs/drafts/v0.1/REVIEW-PARAMETERS.html",
+      "dossier": "docs/drafts/v0.1/PARAMETERS_REVIEW.json",
+      "new_rules": 40,
+      "data_fields": 20,
+      "audit_items": 16,
+      "states": 32,
+      "native_images": 68,
+      "model_tests": 46,
+      "browser_groups": 15,
+      "verification": "docs/drafts/v0.1/assets/parameters-gap17/FINAL_VALIDATION.json",
+      "approval": "C45",
+      "baselines": [
+        "PARAMETERS-QUIT-B01"
+      ],
+      "approved_date": "2026-11-11"
+    },
+    {
+      "id": "PB-GAP-18",
+      "order": 18,
+      "phase": "C",
+      "title": "Rà luồng thiết kế xuyên trang và bàn giao phần delta",
+      "kind": "DESIGN",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-01",
+        "PB-GAP-02",
+        "PB-GAP-03",
+        "PB-GAP-04",
+        "PB-GAP-05",
+        "PB-GAP-06",
+        "PB-GAP-07",
+        "PB-GAP-08",
+        "PB-GAP-09",
+        "PB-GAP-10",
+        "PB-GAP-11",
+        "PB-GAP-12",
+        "PB-GAP-13",
+        "PB-GAP-14",
+        "PB-GAP-15",
+        "PB-GAP-16",
+        "PB-GAP-17"
+      ],
+      "gap_ids": [
+        "G10"
+      ],
+      "source_group_ids": [
+        "CT-NAV-001",
+        "CT-NUM-001",
+        "CT-RUN-001",
+        "CT-PARTS-001",
+        "CT-INPUT-001"
+      ],
+      "pdf_pages": [
+        10,
+        11,
+        12,
+        29,
+        32,
+        61,
+        65,
+        66
+      ],
+      "scope": "Chốt hợp đồng dữ liệu và điều hướng toàn luồng Numerical sau các bổ sung thiết kế.",
+      "actions": [
+        "Diễn tập New → vật liệu/tool → nhiều bend → Attributes → tính/thiếu tính → Corrections → Save/Load và Messages.",
+        "Đối chiếu program/bend ID, revision, snapshot, nominal/correction/target/actual và context quay lại ở mọi đường đi.",
+        "Lập acceptance bổ sung cho delta, giữ liên kết với 60 ca cũ và quyết định nào đã được duyệt.",
+        "Trình từng scope mới còn cần duyệt. Sau lời duyệt thật mới freeze baseline kế tiếp, cập nhật registry và rebuild pending theo công cụ project."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/NUMERICAL_FLOW_CONTRACT.md",
+        "docs/drafts/v0.1/MANUAL_GAP_ACCEPTANCE.md",
+        "docs/drafts/v0.1/MANUAL_GAP_HANDOFF.md"
+      ],
+      "acceptance": [
+        "Không còn route chỉ ghi receipt nhưng được mô tả như nghiệp vụ đã tích hợp.",
+        "Phạm vi thiết kế mới, đã duyệt, chưa duyệt và dependency được đối chiếu theo từng action/screen. Thiết kế chưa thành nghiệm thu sản phẩm."
+      ],
+      "condition": "",
+      "review_status": "APPROVED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-18.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html",
+      "completion_scope": "Approved C46 for design/research/platform proposal scope; physical calibration, toolchain install, product build and hardware verification remain separate gates."
+    },
+    {
+      "id": "PB-GAP-19",
+      "order": 19,
+      "phase": "D",
+      "title": "Bộ tính — Quy ước và hợp đồng đầu vào/đầu ra",
+      "kind": "RESEARCH",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-01",
+        "PB-GAP-02",
+        "PB-GAP-03",
+        "PB-GAP-04",
+        "PB-GAP-05",
+        "PB-GAP-08"
+      ],
+      "gap_ids": [
+        "G05"
+      ],
+      "source_group_ids": [
+        "CT-NUM-001",
+        "CT-ATTR-001",
+        "CT-CORR-001",
+        "CT-MAT-001",
+        "CT-PUNCH-001",
+        "CT-DIE-001"
+      ],
+      "pdf_pages": [
+        30,
+        33,
+        38,
+        42,
+        60,
+        62,
+        63,
+        64
+      ],
+      "scope": "Tiếp nối K01/K05, xác định góc/depth/datum, model data và provenance trước khi viết engine.",
+      "actions": [
+        "Đọc CALCULATION_REQUIREMENTS, ca 3 mm và K01–K06, kế thừa các lựa chọn đã được người dùng giao.",
+        "Lập sơ đồ góc chịu tải/sau nhả, depth hình học, datum tool stack, dấu Y/Y1/Y2 và tách simulation mapping.",
+        "Định nghĩa required inputs, missing/invalid/out-of-domain, đơn vị và model/input revision, không điền datum máy giả.",
+        "Chuẩn bị dữ liệu/nguồn còn thiếu có lý do, dùng NotebookLM nếu có notebook phù hợp rồi nguồn hãng/nghiên cứu gốc."
+      ],
+      "deliverables": [
+        "docs/research-air-bending-conventions.md",
+        "docs/drafts/v0.1/DATA_AND_CALC_CONTRACT.md"
+      ],
+      "acceptance": [
+        "Mọi đại lượng có nghĩa/đơn vị/dấu/reference và nguồn. Kết quả depth không bị gọi là target máy khi thiếu datum.",
+        "Chốt phạm vi bài toán và bộ đầu vào cần thiết, chưa tuyên bố đã chọn công thức hoặc đạt sai số máy."
+      ],
+      "condition": "",
+      "review_status": "APPROVED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-19.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html",
+      "completion_scope": "Approved C46 for design/research/platform proposal scope; physical calibration, toolchain install, product build and hardware verification remain separate gates."
+    },
+    {
+      "id": "PB-GAP-20",
+      "order": 20,
+      "phase": "D",
+      "title": "Bộ tính — Góc–độ sâu, springback và Step/Expand",
+      "kind": "RESEARCH",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-19"
+      ],
+      "gap_ids": [
+        "G05"
+      ],
+      "source_group_ids": [
+        "CT-NUM-001",
+        "CT-MAT-001",
+        "CT-ATTR-001"
+      ],
+      "pdf_pages": [
+        30,
+        33,
+        34,
+        60,
+        62
+      ],
+      "scope": "So sánh mô hình hình học, bảng đo và mô hình phối hợp cho air bending, tiếp nối K02/K03. Bổ sung mô hình phân đoạn Step/Expand theo dữ liệu PB04, không mở ngầm khai triển cả part.",
+      "actions": [
+        "Thu thập phương trình và miền áp dụng từ nguồn gốc, so sánh giả định/tool contact/material/springback.",
+        "Chọn hoặc đề xuất mô hình có đủ bằng chứng, định nghĩa forward/inverse, nghiệm không tồn tại và giới hạn ngoại suy.",
+        "Xác định mô hình Step/Expand, đầu vào/miền hợp lệ và đầu ra các bước con theo quy tắc C25, kiểm cấu trúc nhóm và hình học có nguồn thay cho số fixture.",
+        "Lập bộ ca số học có kết quả tham chiếu độc lập, phân biệt kiểm công thức và dự đoán máy.",
+        "Viết kế hoạch engine cụ thể theo mô hình được chọn, chưa lấy số fixture trong HTML làm oracle."
+      ],
+      "deliverables": [
+        "docs/research-air-bending-model.md",
+        "docs/plan-air-bending-engine.md"
+      ],
+      "acceptance": [
+        "Mô hình có nguồn, biến và miền rõ, giải được ca được hỗ trợ hoặc trả lỗi có lý do.",
+        "Không dùng hệ số góc cố định hoặc default tooling để chứng minh springback của mọi vật liệu.",
+        "Step/Expand có mô hình, oracle và giới hạn riêng khi được triển khai, không chỉ đổi số dòng hoặc trả kết quả mẫu."
+      ],
+      "condition": "",
+      "review_status": "APPROVED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-20.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html",
+      "completion_scope": "Approved C46 for design/research/platform proposal scope; physical calibration, toolchain install, product build and hardware verification remain separate gates."
+    },
+    {
+      "id": "PB-GAP-21",
+      "order": 21,
+      "phase": "D",
+      "title": "Bộ tính — Bù góc, hai phía và chiều dày",
+      "kind": "RESEARCH",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-02",
+        "PB-GAP-19",
+        "PB-GAP-20"
+      ],
+      "gap_ids": [
+        "G05"
+      ],
+      "source_group_ids": [
+        "CT-CORR-001",
+        "CT-MAT-001"
+      ],
+      "pdf_pages": [
+        16,
+        62,
+        63,
+        64
+      ],
+      "scope": "Tiếp nối K04/K05 và các gate CR11/đo riêng hai phía, giữ Reset/Copy C27.",
+      "actions": [
+        "Định nghĩa phép đo gắn bend/setup/revision và vị trí phôi, cách lấy bù từ góc đo theo model.",
+        "Xác định replacement/increment semantics, Apply một lần, stale preview và Copy tính riêng theo đích.",
+        "Nghiên cứu bù Y1/Y2, độ/mm và bảng chiều dày/springback với miền hiệu lực, không nội suy ngoài dữ liệu đã xác minh.",
+        "Lập ca đúng dấu, đo chung/riêng, thiếu model, sai setup và giới hạn đồng bộ, tách mapping máy khỏi model công nghệ."
+      ],
+      "deliverables": [
+        "docs/research-angle-correction.md",
+        "docs/plan-correction-engine.md",
+        "docs/drafts/v0.1/PB08_DATA_SOURCES.md"
+      ],
+      "acceptance": [
+        "Phản hồi bù không còn phụ thuộc bảng 90°/92° mẫu, mỗi kết quả có model/data/version rõ.",
+        "Giữ Reset/Copy đã chốt và không gọi bù chép là phép đo tại đích. Bù hai phía/chiều dày chỉ hợp lệ trong miền được kiểm chứng."
+      ],
+      "condition": "",
+      "review_status": "APPROVED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-21.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html",
+      "completion_scope": "Approved C46 for design/research/platform proposal scope; physical calibration, toolchain install, product build and hardware verification remain separate gates."
+    },
+    {
+      "id": "PB-GAP-22",
+      "order": 22,
+      "phase": "D",
+      "title": "Bộ tính — Lực, crowning và tra tải dụng cụ",
+      "kind": "RESEARCH",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-03",
+        "PB-GAP-04",
+        "PB-GAP-05",
+        "PB-GAP-19"
+      ],
+      "gap_ids": [
+        "G05",
+        "G04"
+      ],
+      "source_group_ids": [
+        "CT-ATTR-001",
+        "CT-DIE-001",
+        "CT-PUNCH-001"
+      ],
+      "pdf_pages": [
+        33,
+        34,
+        42,
+        43,
+        44
+      ],
+      "scope": "Nghiên cứu riêng lực/crowning/curve và điều kiện dùng chúng, không mở ngầm bend allowance hoặc flange-X.",
+      "actions": [
+        "Xác định các đầu ra thực sự cần cho bản đầu và các dependency của angle-depth/capability.",
+        "Thu thập phương trình/datasheet cho force, tải theo góc và crowning theo cấu hình máy, ghi đơn vị và miền.",
+        "Tách giới hạn tool, dự đoán công nghệ và mapping actuator, lập ca đối chiếu độc lập khi đủ nguồn.",
+        "Nếu chưa đủ bằng chứng, giữ field không có kết quả với lý do và ghi gate cụ thể thay cho 42 kN/0,2 mm mẫu."
+      ],
+      "deliverables": [
+        "docs/research-force-crowning-tool-load.md",
+        "docs/plan-force-crowning-engine.md"
+      ],
+      "acceptance": [
+        "Có báo cáo mô hình, dữ liệu cần, miền và quyết định đầu ra nào được bật ở sản phẩm đầu.",
+        "Không tuyên bố validated chỉ từ graph hoặc số fixture. Chỉ đầu ra được xác minh mới đưa vào engine thật."
+      ],
+      "condition": "Tính góc–độ sâu và bù thật là yêu cầu bản đầu đã chốt. Lực/crowning/khai triển được xét riêng theo dependency và scope, không tự nâng thành yêu cầu đã được duyệt.",
+      "review_status": "APPROVED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-22.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html",
+      "completion_scope": "Approved C46 for design/research/platform proposal scope; physical calibration, toolchain install, product build and hardware verification remain separate gates."
+    },
+    {
+      "id": "PB-GAP-23",
+      "order": 23,
+      "phase": "D",
+      "title": "Bộ tính — Bộ dữ liệu chuẩn và kiểm chứng độc lập",
+      "kind": "VALIDATION",
+      "status": "PLANNED",
+      "depends_on": [
+        "PB-GAP-19",
+        "PB-GAP-20",
+        "PB-GAP-21"
+      ],
+      "gap_ids": [
+        "G05"
+      ],
+      "source_group_ids": [
+        "CT-NUM-001",
+        "CT-ATTR-001",
+        "CT-CORR-001"
+      ],
+      "pdf_pages": [
+        30,
+        60,
+        62,
+        63,
+        64
+      ],
+      "scope": "Tiếp nối K06, kiểm chứng các mô hình được chọn trước tích hợp sản phẩm.",
+      "actions": [
+        "Lập cases với nguồn, input/output/units/version, tách tập hiệu chuẩn và tập đối chiếu độc lập.",
+        "Đề xuất tolerance theo mục tiêu sản phẩm và chất lượng dữ liệu, không tự coi ngưỡng tùy ý là đã duyệt.",
+        "Kiểm số học, nghịch đảo, Step/Expand, biên miền, missing input, stale revision và quy ước dấu, báo sai số theo từng miền.",
+        "Thực hiện kế hoạch engine chi tiết theo task 20/21 sau khi điều kiện đầu vào đã đủ và phạm vi triển khai được thống nhất, lưu kết quả tái lập."
+      ],
+      "deliverables": [
+        "docs/calculation-validation.md",
+        "docs/calculation-reference-cases.json",
+        "docs/plan-calculation-verification.md"
+      ],
+      "acceptance": [
+        "Có kết quả đối chiếu độc lập, độ phủ miền và sai số, những miền chưa chứng minh vẫn gated.",
+        "Phân biệt kiểm chứng số học/dữ liệu với kiểm chứng máy thật. Các model lực/crowning chỉ bổ sung khi task 22 đủ điều kiện."
+      ],
+      "condition": "",
+      "review_status": "PLAN_APPROVED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-23.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html",
+      "completion_scope": "Plan and criteria approved C46; execution and product evidence remain NOT_RUN."
+    },
+    {
+      "id": "PB-GAP-24",
+      "order": 24,
+      "phase": "E",
+      "title": "Chọn nền tảng HMI và lập implementation plan",
+      "kind": "PLATFORM",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-18",
+        "PB-GAP-19"
+      ],
+      "gap_ids": [
+        "G10"
+      ],
+      "source_group_ids": [
+        "CT-NAV-001",
+        "CT-PREF-001",
+        "CT-RUN-001"
+      ],
+      "pdf_pages": [
+        10,
+        11,
+        14,
+        29
+      ],
+      "scope": "Đánh giá panel/runtime tương thích nhu cầu và tooling trước scaffold sản phẩm.",
+      "actions": [
+        "Đọc HMI_CRITERIA và lựa chọn panel chuyên dụng đã có, không hỏi lại như chưa chọn.",
+        "Kiểm tài liệu chính thức/current cho Việt/Anh, touch, storage, simulator, khả năng author bằng code và kết nối controller đúng version.",
+        "So phương án và quyết định nền tảng cho phạm vi được giao, ghi phần cần người dùng quyết định bằng bằng chứng.",
+        "Viết implementation plan với repo, file source, interface, lệnh build/test và phân rã task nhỏ theo runtime được chọn."
+      ],
+      "deliverables": [
+        "docs/hmi-platform-decision.md",
+        "docs/plan-product-integration.md"
+      ],
+      "acceptance": [
+        "Có nền tảng và công cụ được xác nhận đủ yêu cầu trước khi tạo source app.",
+        "Implementation plan có đường dẫn/lệnh cụ thể từ môi trường thật, không chọn framework chỉ vì draft dùng HTML."
+      ],
+      "condition": "",
+      "review_status": "APPROVED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-24.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html",
+      "completion_scope": "Approved C46 for design/research/platform proposal scope; physical calibration, toolchain install, product build and hardware verification remain separate gates."
+    },
+    {
+      "id": "PB-GAP-25",
+      "order": 25,
+      "phase": "E",
+      "title": "Triển khai ứng dụng — Dữ liệu, điều hướng, lưu trữ",
+      "kind": "IMPLEMENTATION",
+      "status": "PLANNED",
+      "depends_on": [
+        "PB-GAP-18",
+        "PB-GAP-24"
+      ],
+      "gap_ids": [
+        "G10",
+        "G03"
+      ],
+      "source_group_ids": [
+        "CT-NAV-001",
+        "CT-INPUT-001",
+        "CT-PREF-001",
+        "CT-FILES-001",
+        "CT-PARTS-001",
+        "CT-MAT-001",
+        "CT-PUNCH-001",
+        "CT-DIE-001"
+      ],
+      "pdf_pages": [
+        10,
+        11,
+        29,
+        65,
+        66,
+        67,
+        68,
+        69
+      ],
+      "scope": "Tạo ứng dụng tích hợp theo implementation plan, nối các màn đã được duyệt trong scope bản đầu.",
+      "actions": [
+        "Thực hiện các task nhỏ trong plan-product-integration, tạo model program/bend/material/tool, revision và snapshot.",
+        "Triển khai shell/router/caller, shared input/dirty guard, role/capability, settings và storage theo thiết kế đã chốt.",
+        "Triển khai giao dịch file và import theo subset đã chốt, gồm DXF khi được chọn, kiểm đơn vị/closed contour/định dạng không hỗ trợ và giữ bản gốc khi lỗi. Transfer và Backup dùng hợp đồng riêng.",
+        "Tích hợp thư viện/file/service được chọn, kiểm giao dịch lỗi và khôi phục bằng dữ liệu offline.",
+        "Chạy build và kiểm tra các thay đổi có tác động, so native UI với baseline được registry chọn."
+      ],
+      "deliverables": [
+        "docs/product-integration-results.md",
+        "Source ứng dụng và tests tại các đường dẫn chính xác được task 24 quyết định trong docs/plan-product-integration.md"
+      ],
+      "acceptance": [
+        "Luồng thật giữ dữ liệu qua đóng/mở lại, chọn/đổi tool/material không làm sai snapshot hoặc revision.",
+        "Các route không còn là trang receipt hoặc bản subset bị trình bày như sản phẩm hoàn chỉnh."
+      ],
+      "condition": "",
+      "review_status": "PLAN_APPROVED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-25.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html",
+      "completion_scope": "Plan and criteria approved C46; execution and product evidence remain NOT_RUN."
+    },
+    {
+      "id": "PB-GAP-26",
+      "order": 26,
+      "phase": "E",
+      "title": "Tích hợp bộ tính, Corrections, sự kiện và chu trình mô phỏng",
+      "kind": "IMPLEMENTATION",
+      "status": "PLANNED",
+      "depends_on": [
+        "PB-GAP-23",
+        "PB-GAP-25"
+      ],
+      "gap_ids": [
+        "G10",
+        "G05",
+        "G08"
+      ],
+      "source_group_ids": [
+        "CT-NUM-001",
+        "CT-ATTR-001",
+        "CT-CORR-001",
+        "CT-RUN-001",
+        "CT-ALARM-001",
+        "CT-STATUS-001"
+      ],
+      "pdf_pages": [
+        13,
+        29,
+        33,
+        36,
+        61,
+        62,
+        63,
+        64
+      ],
+      "scope": "Nối model được kiểm chứng vào ứng dụng, giữ chu trình motion ở mô phỏng.",
+      "actions": [
+        "Nối required inputs/model revision vào request/result và invalidation, loại bảng trả lời cố định khỏi đường tính thật.",
+        "Tích hợp PB08 preview/Apply/Reset/Copy theo bend ID và data version, kiểm đúng dấu và không Apply lặp.",
+        "Nối Messages/Logs/Statistics với event chung, lifecycle ACK/clear/reset và lưu trữ theo policy đã chốt.",
+        "Triển khai state machine chu trình mô phỏng với StopRequested/Stopped, mất dữ liệu và lỗi, không phát lệnh controller."
+      ],
+      "deliverables": [
+        "docs/calculation-integration-results.md",
+        "docs/simulation-integration-results.md",
+        "Source và tests theo docs/plan-product-integration.md"
+      ],
+      "acceptance": [
+        "Có thể tạo part, tính thật trong miền hỗ trợ, nhập góc đo, áp/reset/copy bù rồi lưu/mở lại với provenance còn đủ.",
+        "Kết quả công nghệ thật và feedback motion mô phỏng được phân biệt, thiếu engine không trả số fixture như kết quả hợp lệ."
+      ],
+      "condition": "",
+      "review_status": "PLAN_APPROVED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-26.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html",
+      "completion_scope": "Plan and criteria approved C46; execution and product evidence remain NOT_RUN."
+    },
+    {
+      "id": "PB-GAP-27",
+      "order": 27,
+      "phase": "E",
+      "title": "Nghiệm thu sản phẩm offline và hồi quy toàn luồng",
+      "kind": "VALIDATION",
+      "status": "PLANNED",
+      "depends_on": [
+        "PB-GAP-25",
+        "PB-GAP-26"
+      ],
+      "gap_ids": [
+        "G10"
+      ],
+      "source_group_ids": [
+        "CT-NAV-001",
+        "CT-NUM-001",
+        "CT-ATTR-001",
+        "CT-CORR-001",
+        "CT-RUN-001",
+        "CT-PARTS-001",
+        "CT-ALARM-001"
+      ],
+      "pdf_pages": [
+        10,
+        11,
+        29,
+        33,
+        61,
+        62,
+        63,
+        65,
+        66
+      ],
+      "scope": "Chạy 60 ca gốc được hòa giải với baseline hiện hành và các ca bổ sung của task 18.",
+      "actions": [
+        "Đối chiếu từng ca cũ với quyết định C12–C28 và delta mới, không dùng tài liệu C01–C12 để ghi đè rule hiện hành.",
+        "Chạy các ca trên app thật cho VI/EN, hai profile dầm, storage, shared input, bộ tính và xử lý lỗi.",
+        "So ảnh đúng viewport, kiểm phóng/thu cửa sổ phù hợp runtime, restart/persistence và dữ liệu invalid/stale.",
+        "Ghi PASS/FAIL/NOT_RUN kèm bằng chứng và lỗi còn lại, sửa lỗi thuộc scope rồi chạy lại ca bị ảnh hưởng."
+      ],
+      "deliverables": [
+        "docs/product-acceptance-results.md",
+        "docs/product-acceptance-results.json",
+        "docs/drafts/v0.1/MANUAL_GAP_ACCEPTANCE.md"
+      ],
+      "acceptance": [
+        "Không còn dùng kết quả kiểm draft để thay product acceptance, mỗi ca có kết quả tái lập.",
+        "Chỉ các phần đã thực sự kiểm có thể được công bố đạt, kiểm máy thật tiếp tục là phạm vi riêng."
+      ],
+      "condition": "",
+      "review_status": "PLAN_APPROVED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-27.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html",
+      "completion_scope": "Plan and criteria approved C46; execution and product evidence remain NOT_RUN."
+    },
+    {
+      "id": "PB-GAP-28",
+      "order": 28,
+      "phase": "E",
+      "title": "Hợp đồng controller, capability và feedback — offline",
+      "kind": "RESEARCH",
+      "status": "DONE",
+      "depends_on": [
+        "PB-GAP-09",
+        "PB-GAP-10",
+        "PB-GAP-17",
+        "PB-GAP-19",
+        "PB-GAP-24"
+      ],
+      "gap_ids": [
+        "G07",
+        "G10",
+        "G08"
+      ],
+      "source_group_ids": [
+        "CT-STATUS-001",
+        "CT-MANUAL-001",
+        "CT-RUN-001",
+        "CT-ALARM-001"
+      ],
+      "pdf_pages": [
+        13,
+        17,
+        22,
+        29,
+        61,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "scope": "Khảo sát primitive và mapping theo nguồn controller được phép của project, chuẩn bị adapter offline.",
+      "actions": [
+        "Đọc hồ sơ controller hiện có được project cho phép, xác minh version/đơn vị/coordinate/axis map và input/output ownership.",
+        "Lập hợp đồng command/ACK/feedback, timeout/disconnect/Stop, homing/index và cycle phase cùng capability profile.",
+        "Dùng fake transport/log-only để kiểm protocol contract khi có tài liệu đủ, không chạy vendor sample hoặc tác động I/O máy.",
+        "Liên kết mapping sự kiện và capability với PB09/PB10/PB12/Parameters, ghi các mục cần dữ liệu thực."
+      ],
+      "deliverables": [
+        "docs/controller-interface-contract.md",
+        "docs/controller-capability-matrix.md",
+        "docs/plan-controller-offline-adapter.md"
+      ],
+      "acceptance": [
+        "Mỗi giá trị/lệnh có nguồn và trạng thái mapping, không suy register/API từ ảnh.",
+        "Có lỗi/timeout/feedback rõ trong offline adapter. Không thay quyền vận hành máy hoặc P13."
+      ],
+      "condition": "Task khảo sát/offline riêng, không thuộc nghiệm thu UI hoặc quyền phát lệnh motion. Không đọc thư mục reference bị AGENTS.md loại trừ.",
+      "review_status": "APPROVED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-28.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html",
+      "completion_scope": "Approved C46 for design/research/platform proposal scope; physical calibration, toolchain install, product build and hardware verification remain separate gates."
+    },
+    {
+      "id": "PB-GAP-29",
+      "order": 29,
+      "phase": "F",
+      "title": "Profile 2D — TouchProfile, L-Alpha, U-W, sections",
+      "kind": "EXTENSION",
+      "status": "DEFERRED",
+      "depends_on": [
+        "PB-GAP-03",
+        "PB-GAP-04",
+        "PB-GAP-18"
+      ],
+      "gap_ids": [
+        "G09"
+      ],
+      "source_group_ids": [
+        "CT-PROFILE-001"
+      ],
+      "pdf_pages": [
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "scope": "Nhánh đồ họa đã để sau, cần dossier và mô hình hình học riêng.",
+      "actions": [
+        "Lập thao tác sketch/table/sections, đơn vị và mô hình contour/profile có nguồn.",
+        "Thiết kế nhập/sửa/hủy/validation và chuyển Numerical ↔ Graphical với dữ liệu lưu rõ.",
+        "Lập plan hình học, native VI/EN và ca nghiệm thu cho từng phương thức."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/PROFILE_2D_REVIEW.md",
+        "docs/plan-profile-2d.md"
+      ],
+      "acceptance": [
+        "Có workflow đầy đủ và dữ liệu hình học thật khi triển khai, không dùng sơ đồ PB03 để thay editor profile."
+      ],
+      "condition": "ĐỂ SAU, chỉ mở khi người dùng chọn nhánh đồ họa.",
+      "review_status": "SCOPE_APPROVED_DEFERRED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-29.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html"
+    },
+    {
+      "id": "PB-GAP-30",
+      "order": 30,
+      "phase": "F",
+      "title": "Sequence / Simulation Criteria / Bend 2D / collision",
+      "kind": "EXTENSION",
+      "status": "DEFERRED",
+      "depends_on": [
+        "PB-GAP-29"
+      ],
+      "gap_ids": [
+        "G09"
+      ],
+      "source_group_ids": [
+        "CT-SEQUENCE-001",
+        "CT-BEND2D-001"
+      ],
+      "pdf_pages": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        58,
+        59
+      ],
+      "scope": "Thứ tự chấn thủ công/tự động, criteria, hướng đặt phôi/cữ và collision.",
+      "actions": [
+        "Đặc tả lựa chọn thứ tự, criteria, chi tiết/hủy lời giải và trạng thái không có lời giải.",
+        "Lập mô hình hình học/collision và thuật toán solver với nguồn và miền phù hợp.",
+        "Dựng viewer và test oracle hình học, tách thông báo PB12 khỏi workflow solver."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/SEQUENCE_BEND2D_REVIEW.md",
+        "docs/plan-sequence-collision.md"
+      ],
+      "acceptance": [
+        "Có solver/kiểm hình học độc lập khi triển khai và kết quả giải thích được, schematic hoặc popup không được xem là đã có chức năng."
+      ],
+      "condition": "ĐỂ SAU theo nhánh đồ họa.",
+      "review_status": "SCOPE_APPROVED_DEFERRED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-30.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html"
+    },
+    {
+      "id": "PB-GAP-31",
+      "order": 31,
+      "phase": "F",
+      "title": "Group — Chuỗi chương trình",
+      "kind": "EXTENSION",
+      "status": "DEFERRED",
+      "depends_on": [
+        "PB-GAP-11",
+        "PB-GAP-18"
+      ],
+      "gap_ids": [
+        "G09"
+      ],
+      "source_group_ids": [
+        "CT-GROUP-001",
+        "CT-PARTS-001"
+      ],
+      "pdf_pages": [
+        65,
+        70
+      ],
+      "scope": "Group part có sẵn để đưa vào Batch, tách nhóm Step/prebend.",
+      "actions": [
+        "Thiết kế tạo/sắp thứ tự/thêm/xóa part, tên trùng, lưu/mở và reference revision.",
+        "Định nghĩa lỗi part bị sửa/xóa và chuyển sang Batch, Group tự nó không chạy.",
+        "Dựng mẫu và acceptance dữ liệu xuyên Save/Load."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/GROUP_REVIEW.md",
+        "docs/plan-group.md"
+      ],
+      "acceptance": [
+        "Group có workflow và dữ liệu lưu riêng, không tái dùng nhầm Step group trong PB04."
+      ],
+      "condition": "ĐỂ SAU, không tự bật mục Group mờ.",
+      "review_status": "SCOPE_APPROVED_DEFERRED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-31.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html"
+    },
+    {
+      "id": "PB-GAP-32",
+      "order": 32,
+      "phase": "F",
+      "title": "Batch — Số lượng, ngắt và tiếp tục",
+      "kind": "EXTENSION",
+      "status": "DEFERRED",
+      "depends_on": [
+        "PB-GAP-15",
+        "PB-GAP-26",
+        "PB-GAP-31"
+      ],
+      "gap_ids": [
+        "G09"
+      ],
+      "source_group_ids": [
+        "CT-BATCH-001",
+        "CT-PARTS-001",
+        "CT-RUN-001",
+        "CT-ALARM-001"
+      ],
+      "pdf_pages": [
+        71,
+        72
+      ],
+      "scope": "Chạy danh sách part/group trong mô phỏng, chính sách tiến độ và phục hồi.",
+      "actions": [
+        "Thiết kế tạo/lưu batch, số lượng và thứ tự, start/interrupt/resume/quit với dirty/reference guard.",
+        "Định nghĩa counter/progress, restart/recovery và liên hệ Statistics.",
+        "Kiểm lifecycle popup và queue PB12 với timer riêng Batch, không thay bằng popup đơn lẻ."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/BATCH_REVIEW.md",
+        "docs/plan-batch.md"
+      ],
+      "acceptance": [
+        "Có workflow dữ liệu và progress thật khi triển khai, interrupt/resume không lặp hoặc bỏ mất sản lượng."
+      ],
+      "condition": "ĐỂ SAU, không tự bật mục Batch mờ.",
+      "review_status": "SCOPE_APPROVED_DEFERRED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-32.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html"
+    },
+    {
+      "id": "PB-GAP-33",
+      "order": 33,
+      "phase": "F",
+      "title": "Stations / Advanced tools",
+      "kind": "EXTENSION",
+      "status": "DEFERRED",
+      "depends_on": [
+        "PB-GAP-03",
+        "PB-GAP-04",
+        "PB-GAP-29"
+      ],
+      "gap_ids": [
+        "G09"
+      ],
+      "source_group_ids": [
+        "CT-STATION-001",
+        "CT-BENDLIST-001",
+        "CT-PUNCH-001",
+        "CT-DIE-001"
+      ],
+      "pdf_pages": [
+        73,
+        74
+      ],
+      "scope": "Nhiều cặp dao/cối, vị trí và chiều dài, tính năng VisiTouch phụ thuộc cấu hình.",
+      "actions": [
+        "Định nghĩa station ID, tool pairs, vị trí/chiều dài và assignment theo bend.",
+        "Thiết kế thay tool/reference, kiểm giao nhau/không đủ chiều dài và lỗi dữ liệu.",
+        "Lập dossier và plan mô hình station, kiểm geometry trước tích hợp sequence."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/STATIONS_REVIEW.md",
+        "docs/plan-stations.md"
+      ],
+      "acceptance": [
+        "Quản lý nhiều station có dữ liệu/kiểm tra riêng, cột Trạm trống trong List không được tính là đã có."
+      ],
+      "condition": "ĐỂ SAU, cần chọn capability station.",
+      "review_status": "SCOPE_APPROVED_DEFERRED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-33.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html"
+    },
+    {
+      "id": "PB-GAP-34",
+      "order": 34,
+      "phase": "F",
+      "title": "MPG / Teach / Bend No Axis",
+      "kind": "EXTENSION",
+      "status": "DEFERRED",
+      "depends_on": [
+        "PB-GAP-09",
+        "PB-GAP-10",
+        "PB-GAP-28"
+      ],
+      "gap_ids": [
+        "G09"
+      ],
+      "source_group_ids": [
+        "CT-HANDWHEEL-001",
+        "CT-MANUAL-001"
+      ],
+      "pdf_pages": [
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "scope": "Workflow tay quay/teach và rotary switch theo capability, khác bổ sung hình No Axis ở task 10.",
+      "actions": [
+        "Xác minh chọn trục, step/scale/direction, teach/apply/cancel và điều kiện No Axis.",
+        "Định nghĩa ownership, input feedback, giới hạn/trạng thái mất thiết bị và ưu tiên Stop.",
+        "Dựng mô phỏng và lập plan adapter theo thiết bị thực được chọn."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/MPG_TEACH_REVIEW.md",
+        "docs/plan-mpg-teach.md"
+      ],
+      "acceptance": [
+        "Có workflow/capability rõ và offline tests, UI No Axis không tự trở thành điều khiển MPG."
+      ],
+      "condition": "ĐỂ SAU, cần phần cứng MPG/OEM phù hợp.",
+      "review_status": "SCOPE_APPROVED_DEFERRED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-34.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html"
+    },
+    {
+      "id": "PB-GAP-35",
+      "order": 35,
+      "phase": "F",
+      "title": "Slanted bend — Hai X độc lập",
+      "kind": "EXTENSION",
+      "status": "DEFERRED",
+      "depends_on": [
+        "PB-GAP-19",
+        "PB-GAP-28"
+      ],
+      "gap_ids": [
+        "G09"
+      ],
+      "source_group_ids": [
+        "CT-SLANT-001"
+      ],
+      "pdf_pages": [
+        86,
+        87
+      ],
+      "scope": "Template A-B-C và hai ngón cữ X motorized độc lập.",
+      "actions": [
+        "Kiểm cấu hình máy, nguồn hình học và dấu/đơn vị A-B-C/X1-X2.",
+        "Thiết kế nhập, tính/ngoài miền, preview và giới hạn hành trình/va chạm.",
+        "Lập plan solver và bộ ca độc lập trước adapter."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/SLANTED_BEND_REVIEW.md",
+        "docs/plan-slanted-bend.md"
+      ],
+      "acceptance": [
+        "Có cấu hình hai X và mô hình đã xác minh nếu mở chức năng, không ánh xạ lên X/R/Z1/Z2 hiện hành."
+      ],
+      "condition": "ĐỂ SAU, cấu hình đích hiện tại không có hai X motorized độc lập.",
+      "review_status": "SCOPE_APPROVED_DEFERRED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-35.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html"
+    },
+    {
+      "id": "PB-GAP-36",
+      "order": 36,
+      "phase": "F",
+      "title": "Bending aids A/H và sheet support",
+      "kind": "EXTENSION",
+      "status": "DEFERRED",
+      "depends_on": [
+        "PB-GAP-28",
+        "PB-GAP-30"
+      ],
+      "gap_ids": [
+        "G09"
+      ],
+      "source_group_ids": [
+        "CT-AIDS-001"
+      ],
+      "pdf_pages": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "scope": "Thiết bị đỡ/nâng phôi và trục phụ.",
+      "actions": [
+        "Xác định cơ khí, kinematics, workspace và capability từ nguồn được phép.",
+        "Thiết kế sync/manual/automatic, trạng thái lỗi và giao diện dữ liệu với chu trình.",
+        "Lập plan mô phỏng/kiểm kinematics riêng trước bất kỳ tích hợp máy."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/BENDING_AIDS_REVIEW.md",
+        "docs/plan-bending-aids.md"
+      ],
+      "acceptance": [
+        "Có mô hình và cấu hình cơ khí cụ thể, không thêm trục phụ vào profile hiện hành qua ảnh nguồn."
+      ],
+      "condition": "ĐỂ SAU, cần chọn cơ cấu và capability.",
+      "review_status": "SCOPE_APPROVED_DEFERRED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-36.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html"
+    },
+    {
+      "id": "PB-GAP-37",
+      "order": 37,
+      "phase": "F",
+      "title": "Trace / Beam trace / Scope recorder",
+      "kind": "EXTENSION",
+      "status": "DEFERRED",
+      "depends_on": [
+        "PB-GAP-09",
+        "PB-GAP-24",
+        "PB-GAP-28"
+      ],
+      "gap_ids": [
+        "G07"
+      ],
+      "source_group_ids": [
+        "CT-STATUS-001",
+        "CT-PREF-001"
+      ],
+      "pdf_pages": [
+        13,
+        17
+      ],
+      "scope": "Bổ sung nhánh Trace đã để sau và thiết lập liên quan.",
+      "actions": [
+        "Định nghĩa channel/unit/timestamp/sample rate, trigger/capture/stop và nguồn buffer.",
+        "Thiết kế biểu đồ/zoom/cursor/export/retention cùng mất dữ liệu/không có channel.",
+        "Lập plan recorder và kiểm offline với tín hiệu có oracle thời gian."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/TRACE_REVIEW.md",
+        "docs/plan-trace-recorder.md"
+      ],
+      "acceptance": [
+        "Trace có dữ liệu và recorder thật khi triển khai, không chỉ có nút mờ hoặc ảnh đồ thị tĩnh."
+      ],
+      "condition": "ĐỂ SAU, recorder phải có nguồn và capability.",
+      "review_status": "SCOPE_APPROVED_DEFERRED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-37.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html"
+    },
+    {
+      "id": "PB-GAP-38",
+      "order": 38,
+      "phase": "F",
+      "title": "CAM / 3D viewer và ảnh theo bend",
+      "kind": "EXTENSION",
+      "status": "DEFERRED",
+      "depends_on": [
+        "PB-GAP-29",
+        "PB-GAP-30"
+      ],
+      "gap_ids": [
+        "G09"
+      ],
+      "source_group_ids": [
+        "CT-VIEW3D-001"
+      ],
+      "pdf_pages": [
+        88,
+        89
+      ],
+      "scope": "Phân biệt mô hình 3D tương tác, ảnh CAM và định dạng/plugin được hỗ trợ.",
+      "actions": [
+        "Xác minh format/plugin/version/license theo nguồn chính thức khi mở task.",
+        "Thiết kế import, liên kết bend, tương tác/ảnh, lỗi dữ liệu và giới hạn hỗ trợ.",
+        "Lập plan viewer với sample có nguồn và kiểm correspondence từng bend."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/CAM_3D_REVIEW.md",
+        "docs/plan-cam-3d.md"
+      ],
+      "acceptance": [
+        "Kết quả hiển thị có provenance/format/miền rõ, ảnh cố định không được gọi là 3D solver."
+      ],
+      "condition": "ĐỂ SAU, phụ thuộc lựa chọn CAM/plugin.",
+      "review_status": "SCOPE_APPROVED_DEFERRED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-38.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html"
+    },
+    {
+      "id": "PB-GAP-39",
+      "order": 39,
+      "phase": "F",
+      "title": "Manual mở rộng — Y1/Y2 độc lập và capability phụ",
+      "kind": "EXTENSION",
+      "status": "DEFERRED",
+      "depends_on": [
+        "PB-GAP-09",
+        "PB-GAP-28"
+      ],
+      "gap_ids": [
+        "G07"
+      ],
+      "source_group_ids": [
+        "CT-MANUAL-001",
+        "CT-RUN-001"
+      ],
+      "pdf_pages": [
+        22
+      ],
+      "scope": "Xem xét quyền jog riêng hai phía, clamp/force/crowning theo capability mới.",
+      "actions": [
+        "Đọc lại P13, chỉ đề xuất thay đổi mới khi có yêu cầu capability rõ.",
+        "Đặc tả liên động/ownership/giữ-nhả/giới hạn và feedback cho từng chế độ riêng.",
+        "Dựng mô phỏng và review delta, lập plan kiểm riêng trước adapter máy."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/MANUAL_EXTENDED_REVIEW.md",
+        "docs/plan-manual-extended.md"
+      ],
+      "acceptance": [
+        "Có lựa chọn rõ cho capability mới và evidence phù hợp, không vô hiệu quyết định dầm theo nhóm đã duyệt."
+      ],
+      "condition": "ĐỂ SAU, P13 vẫn là phương án active cho bản đầu.",
+      "review_status": "SCOPE_APPROVED_DEFERRED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-39.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html"
+    },
+    {
+      "id": "PB-GAP-40",
+      "order": 40,
+      "phase": "F",
+      "title": "Hemming / Bottoming / multi-die output",
+      "kind": "EXTENSION",
+      "status": "DEFERRED",
+      "depends_on": [
+        "PB-GAP-03",
+        "PB-GAP-04",
+        "PB-GAP-08",
+        "PB-GAP-19",
+        "PB-GAP-22",
+        "PB-GAP-28"
+      ],
+      "gap_ids": [
+        "G09",
+        "G04"
+      ],
+      "source_group_ids": [
+        "CT-ATTR-001",
+        "CT-PUNCH-001",
+        "CT-DIE-001"
+      ],
+      "pdf_pages": [
+        34,
+        35,
+        36,
+        37,
+        41,
+        44,
+        45
+      ],
+      "scope": "Công nghệ đặc biệt, bảng hemming, closure/tool limits và output nhiều cối.",
+      "actions": [
+        "Lập đặc tả công nghệ/tool/capability riêng, phân biệt fixture Offset PP và chu trình sản phẩm.",
+        "Nghiên cứu model/giới hạn/clearance và điều kiện chuyển chế độ, mapping I/O chưa có phải giữ gate.",
+        "Dựng UI/data/acceptance riêng và plan engine/chu trình, kiểm các chuyển mode không còn hợp lệ."
+      ],
+      "deliverables": [
+        "docs/drafts/v0.1/SPECIAL_BENDING_REVIEW.md",
+        "docs/plan-special-bending.md"
+      ],
+      "acceptance": [
+        "Có mô hình và capability cụ thể trước khi bật, không dùng air-bending model hoặc fixture để chứng minh bottoming/hemming."
+      ],
+      "condition": "ĐỂ SAU, air bending vẫn là scope bộ tính đầu.",
+      "review_status": "SCOPE_APPROVED_DEFERRED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-40.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html"
+    },
+    {
+      "id": "PB-GAP-41",
+      "order": 41,
+      "phase": "G",
+      "title": "Rà soát lại độ phủ manual và đóng từng khoảng thiếu",
+      "kind": "AUDIT",
+      "status": "PLANNED",
+      "depends_on": [
+        "PB-GAP-18",
+        "PB-GAP-23",
+        "PB-GAP-27"
+      ],
+      "gap_ids": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10"
+      ],
+      "source_group_ids": [
+        "CT-NAV-001",
+        "CT-INPUT-001",
+        "CT-STATUS-001",
+        "CT-PREF-001",
+        "CT-MAT-001",
+        "CT-MANUAL-001",
+        "CT-SERVICE-001",
+        "CT-TRANSFER-001",
+        "CT-STATS-001",
+        "CT-BACKUP-001",
+        "CT-NUM-001",
+        "CT-ATTR-001",
+        "CT-PUNCH-001",
+        "CT-DIE-001",
+        "CT-PROFILE-001",
+        "CT-SEQUENCE-001",
+        "CT-BEND2D-001",
+        "CT-BENDLIST-001",
+        "CT-RUN-001",
+        "CT-CORR-001",
+        "CT-PARTS-001",
+        "CT-FILES-001",
+        "CT-GROUP-001",
+        "CT-BATCH-001",
+        "CT-STATION-001",
+        "CT-AIDS-001",
+        "CT-HANDWHEEL-001",
+        "CT-SLANT-001",
+        "CT-VIEW3D-001",
+        "CT-ALARM-001"
+      ],
+      "pdf_pages": [
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "scope": "Cập nhật kết luận theo baseline mới và kết quả thật, giữ baseline audit 09/11 làm lịch sử.",
+      "actions": [
+        "Rà đủ 30 nhóm nguồn và từng gap G01–G10, liên kết task/screen/action/kết quả test mới.",
+        "Với task 29–40, ghi đã triển khai/chưa làm/không áp dụng/chưa đủ nguồn theo capability và quyết định thực tế.",
+        "So lại ảnh native và function/data/navigation của scope mới, kiểm registry bằng verifier.",
+        "Xuất audit kế tiếp với phạm vi rõ, không sửa số liệu/hash của audit cũ để hợp thức hóa tiến độ."
+      ],
+      "deliverables": [
+        "docs/manual-gap-closure.md",
+        "docs/manual-gap-closure.json"
+      ],
+      "acceptance": [
+        "Mỗi gap có bằng chứng đóng hoặc lý do còn mở, không dùng số trang đã duyệt hay số task DONE làm phần trăm tương đương OEM.",
+        "Chỉ tuyên bố đầy đủ trong scope đã thực sự đóng; các nhánh chưa mở tiếp tục được công bố."
+      ],
+      "condition": "Chạy sau mốc Numerical đầu và lặp lại sau các extension được chọn, không cần chờ các option không áp dụng.",
+      "review_status": "PLAN_APPROVED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-41.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html",
+      "completion_scope": "Plan and criteria approved C46; execution and product evidence remain NOT_RUN."
+    },
+    {
+      "id": "PB-GAP-42",
+      "order": 42,
+      "phase": "G",
+      "title": "Chuẩn bị nghiệm thu máy thật theo phạm vi riêng",
+      "kind": "HARDWARE_PLAN",
+      "status": "SEPARATE_PHASE",
+      "depends_on": [
+        "PB-GAP-23",
+        "PB-GAP-27",
+        "PB-GAP-28"
+      ],
+      "gap_ids": [
+        "G10",
+        "G07"
+      ],
+      "source_group_ids": [
+        "CT-MANUAL-001",
+        "CT-STATUS-001",
+        "CT-RUN-001",
+        "CT-CORR-001",
+        "CT-ALARM-001"
+      ],
+      "pdf_pages": [
+        13,
+        22,
+        29,
+        61,
+        62,
+        63,
+        64
+      ],
+      "scope": "Chuẩn bị procedure, dữ liệu thực và điều kiện cho giai đoạn hardware, không phát lệnh máy trong kế hoạch này.",
+      "actions": [
+        "Xác định đúng máy/controller/firmware/tool/material/datum và dữ liệu đo có sẵn cần cho miền nghiệm thu.",
+        "Lập procedure với trạng thái ban đầu, emergency stop/manual override, giới hạn thử, feedback và tiêu chí dừng.",
+        "Đề xuất tiêu chí sai số/tải/đồng bộ/khôi phục theo dữ liệu và kết quả offline, phân biệt từng scope được phép kiểm.",
+        "Trình procedure cụ thể khi chuyển giai đoạn, chỉ thực hiện phần hardware sau chỉ dẫn/ủy quyền riêng của người dùng."
+      ],
+      "deliverables": [
+        "docs/plan-hardware-acceptance.md",
+        "docs/hardware-acceptance-prerequisites.md"
+      ],
+      "acceptance": [
+        "Procedure và cấu hình thử có thể review, các điều kiện bắt đầu/dừng và bằng chứng cần lưu đầy đủ.",
+        "Việc hoàn tất task lập procedure không được ghi là máy đã nghiệm thu hoặc đã được cho phép vận hành."
+      ],
+      "condition": "GIAI ĐOẠN RIÊNG. Chưa được ủy quyền vận hành máy, ghi tham số thật hoặc chạy vendor sample.",
+      "review_status": "FRAMEWORK_APPROVED",
+      "batch_review": "docs/drafts/v0.1/REVIEW-GAP18-42.html",
+      "batch_dossier": "docs/drafts/v0.1/gap18-42/GAP-42.json",
+      "approval": "C46",
+      "approved_date": "2026-11-22",
+      "baselines": [
+        "GAP18-42-BATCH-B01"
+      ],
+      "frozen_review": "docs/approved/GAP18-42-BATCH/B01/REVIEW.html"
+    }
+  ],
+  "active_approvals_changed": true,
+  "draft_authoring_started": true,
+  "next_task_after_approval": "PB-GAP-23 / PB-GAP-25 (after code stack/toolchain discussion)",
+  "next_task_note": "C46 approved GAP18-42-BATCH-B01: inspire/design/research/plan phase complete (24/42 design/research/platform tasks DONE, 5 execution/validation tasks PLANNED with plan approved, 12 extensions DEFERRED, 1 hardware SEPARATE_PHASE). Next step: discuss & lock coding strategy/stack/toolchain before writing product code."
+}

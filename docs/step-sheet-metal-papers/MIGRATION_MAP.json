@@ -1,0 +1,511 @@
+{
+  "schema_version": "1.0",
+  "generated_date": "2026-12-07",
+  "base_directory": "docs/step-sheet-metal-papers",
+  "total_pdfs": 38,
+  "topic_counts": {
+    "01_step_brep_aag": 9,
+    "02_unfolding_flat_pattern": 4,
+    "03_foil_kinematics_collision": 3,
+    "04_bend_sequence_backgauge": 5,
+    "05_tooling_segmentation_stations": 4,
+    "06_air_bending_mechanics_crowning": 7,
+    "07_bump_hemming_ml_dfm": 6
+  },
+  "migrations": [
+    {
+      "paper_id": "P01_Joshi1988",
+      "filename": "Graph-based heuristics for recognition of machined features from a 3D solid model.pdf",
+      "old_path": "Graph-based heuristics for recognition of machined features from a 3D solid model.pdf",
+      "new_path": "01_step_brep_aag/Graph-based heuristics for recognition of machined features from a 3D solid model.pdf",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [],
+      "page_count": 9,
+      "size_bytes": 685058,
+      "sha256": "4048b2b675537ece822e0efdf9ca5524996910dd29f783af9b08b096fe46853b"
+    },
+    {
+      "paper_id": "P02_Kannan2009a",
+      "filename": "Processing of 3D sheet metal components in STEP AP-203 format. Part I feature recognition system.pdf",
+      "old_path": "Processing of 3D sheet metal components in STEP AP-203 format. Part I feature recognition system.pdf",
+      "new_path": "01_step_brep_aag/Processing of 3D sheet metal components in STEP AP-203 format. Part I feature recognition system.pdf",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [
+        "02_unfolding_flat_pattern"
+      ],
+      "page_count": 25,
+      "size_bytes": 553601,
+      "sha256": "b90ec80f622d3f25f5a324a2ae0242ced7b3ee26d6a6bf37dc8e16c5b09062eb"
+    },
+    {
+      "paper_id": "P03_Gupta2013",
+      "filename": "Classification, representation, and automatic extraction of deformation features in sheet metal parts (Computer-Aided Design).pdf",
+      "old_path": "Classification, representation, and automatic extraction of deformation features in sheet metal parts (Computer-Aided Design).pdf",
+      "new_path": "01_step_brep_aag/Classification, representation, and automatic extraction of deformation features in sheet metal parts (Computer-Aided Design).pdf",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [
+        "02_unfolding_flat_pattern"
+      ],
+      "page_count": 16,
+      "size_bytes": 2230061,
+      "sha256": "f605ae0e264e4b2fa42ec7171d06a57157885fc15ac13e55e82ae5121317e06b"
+    },
+    {
+      "paper_id": "P04_Gupta2014",
+      "filename": "arXiv_Process_Information_Model_Sheet_Metal_Operations.pdf",
+      "old_path": "arXiv_Process_Information_Model_Sheet_Metal_Operations.pdf",
+      "new_path": "01_step_brep_aag/arXiv_Process_Information_Model_Sheet_Metal_Operations.pdf",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [
+        "04_bend_sequence_backgauge",
+        "05_tooling_segmentation_stations"
+      ],
+      "page_count": 10,
+      "size_bytes": 483039,
+      "sha256": "f7327a8457b68181026621b63b37394ea0e08d1a54a35416b4b41beef488c098"
+    },
+    {
+      "paper_id": "P05_Slyadnev2020",
+      "filename": "2020_Slyadnev_Turlapov_Role_of_Graph_Theory_Apparatus_in_CAD_Kernel.pdf",
+      "old_path": "2020_Slyadnev_Turlapov_Role_of_Graph_Theory_Apparatus_in_CAD_Kernel.pdf",
+      "new_path": "01_step_brep_aag/2020_Slyadnev_Turlapov_Role_of_Graph_Theory_Apparatus_in_CAD_Kernel.pdf",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [],
+      "page_count": 18,
+      "size_bytes": 536120,
+      "sha256": "4af417ee97ffdff1a39a26de3616b61badc76a5c1722c41c4fc93b6cf2b50d23"
+    },
+    {
+      "paper_id": "P06_Ghaffarishahri2020",
+      "filename": "2020_Ghaffarishahri_Rivest_Feature_Recognition_Aerospace_Sheet_Metal_Parts.pdf",
+      "old_path": "2020_Ghaffarishahri_Rivest_Feature_Recognition_Aerospace_Sheet_Metal_Parts.pdf",
+      "new_path": "01_step_brep_aag/2020_Ghaffarishahri_Rivest_Feature_Recognition_Aerospace_Sheet_Metal_Parts.pdf",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [
+        "02_unfolding_flat_pattern"
+      ],
+      "page_count": 28,
+      "size_bytes": 1144767,
+      "sha256": "6638cf0d073b3b2129ec50e91738e219f97c7caf690c3a923c206d24965685c4"
+    },
+    {
+      "paper_id": "P07_Ghaffarishahri2021",
+      "filename": "2021_Ghaffarishahri_Rivest_Feature_Based_Model_Difference_Sheet_Metal.pdf",
+      "old_path": "2021_Ghaffarishahri_Rivest_Feature_Based_Model_Difference_Sheet_Metal.pdf",
+      "new_path": "01_step_brep_aag/2021_Ghaffarishahri_Rivest_Feature_Based_Model_Difference_Sheet_Metal.pdf",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [
+        "07_bump_hemming_ml_dfm"
+      ],
+      "page_count": 25,
+      "size_bytes": 3115213,
+      "sha256": "62f391a47ec401ebaa541f27121bd970ecd118f61ec149ee25196282fb54e18f"
+    },
+    {
+      "paper_id": "P08_Ghaffarishahri2022",
+      "filename": "2022_Ghaffarishahri_Rivest_Prototype_Automated_Feature_Recognition_Sheet_Metal.pdf",
+      "old_path": "2022_Ghaffarishahri_Rivest_Prototype_Automated_Feature_Recognition_Sheet_Metal.pdf",
+      "new_path": "01_step_brep_aag/2022_Ghaffarishahri_Rivest_Prototype_Automated_Feature_Recognition_Sheet_Metal.pdf",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [
+        "02_unfolding_flat_pattern"
+      ],
+      "page_count": 38,
+      "size_bytes": 2047850,
+      "sha256": "6d59c2a6a68a4637109d65afa3b7aa5b4e1ab09efdbe28690c4ea32c38380bde"
+    },
+    {
+      "paper_id": "P09_Yang2021",
+      "filename": "Recognition of features in sheet metal parts manufactured using progressive die.pdf",
+      "old_path": "Recognition of features in sheet metal parts manufactured using progressive die.pdf",
+      "new_path": "01_step_brep_aag/Recognition of features in sheet metal parts manufactured using progressive die.pdf",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [
+        "02_unfolding_flat_pattern"
+      ],
+      "page_count": 14,
+      "size_bytes": 3545949,
+      "sha256": "9b6da283cb763412e9c4948b92a2374941ac487d4ae40dd3923348b7e7a2952f"
+    },
+    {
+      "paper_id": "P10_LiuTai2007",
+      "filename": "Optimal design of flat patterns for 3D folded structures by unfolding with topological validation.pdf",
+      "old_path": "Optimal design of flat patterns for 3D folded structures by unfolding with topological validation.pdf",
+      "new_path": "02_unfolding_flat_pattern/Optimal design of flat patterns for 3D folded structures by unfolding with topological validation.pdf",
+      "primary_topic": "02_unfolding_flat_pattern",
+      "secondary_topics": [
+        "01_step_brep_aag"
+      ],
+      "page_count": 16,
+      "size_bytes": 2529084,
+      "sha256": "e20f5480ad3cf405681cf1a298ae99f2e50d17aa832a5ec60afe1dbf8ee9d5df"
+    },
+    {
+      "paper_id": "P11_Kannan2009b",
+      "filename": "Processing of 3D sheet metal components in STEP AP-203 format. Part II feature reasoning syst.pdf",
+      "old_path": "Processing of 3D sheet metal components in STEP AP-203 format. Part II feature reasoning syst.pdf",
+      "new_path": "02_unfolding_flat_pattern/Processing of 3D sheet metal components in STEP AP-203 format. Part II feature reasoning syst.pdf",
+      "primary_topic": "02_unfolding_flat_pattern",
+      "secondary_topics": [
+        "01_step_brep_aag",
+        "04_bend_sequence_backgauge"
+      ],
+      "page_count": 23,
+      "size_bytes": 472441,
+      "sha256": "a35d6e4f8d5d52b27116e6b6bbc6f273a30dc2f5161f57c24cc273037e95031d"
+    },
+    {
+      "paper_id": "P12_LiuXiWu2013",
+      "filename": "An energy-based surface flattening method for flat pattern development of sheet metal components.pdf",
+      "old_path": "An energy-based surface flattening method for flat pattern development of sheet metal components.pdf",
+      "new_path": "02_unfolding_flat_pattern/An energy-based surface flattening method for flat pattern development of sheet metal components.pdf",
+      "primary_topic": "02_unfolding_flat_pattern",
+      "secondary_topics": [],
+      "page_count": 12,
+      "size_bytes": 610831,
+      "sha256": "4cf3ce3bda3d9d682ed19d1a5666b6044109a34f0c876d072d9c403471cb07ed"
+    },
+    {
+      "paper_id": "P13_Schmid2026",
+      "filename": "2026_Schmid_Hagenah_Calculation_Bend_Deduction_Air_Bending.pdf",
+      "old_path": "2026_Schmid_Hagenah_Calculation_Bend_Deduction_Air_Bending.pdf",
+      "new_path": "02_unfolding_flat_pattern/2026_Schmid_Hagenah_Calculation_Bend_Deduction_Air_Bending.pdf",
+      "primary_topic": "02_unfolding_flat_pattern",
+      "secondary_topics": [
+        "06_air_bending_mechanics_crowning"
+      ],
+      "page_count": 11,
+      "size_bytes": 1728565,
+      "sha256": "ad665db7d07f77c3d1a840c4915ff691458750823e4c8db22ae09ef0f6c845a9"
+    },
+    {
+      "paper_id": "P14_Salem2017",
+      "filename": "2017_Salem_Automatic_Tool_Selection_V_Bending_Collision_Detection.pdf",
+      "old_path": "2017_Salem_Automatic_Tool_Selection_V_Bending_Collision_Detection.pdf",
+      "new_path": "03_foil_kinematics_collision/2017_Salem_Automatic_Tool_Selection_V_Bending_Collision_Detection.pdf",
+      "primary_topic": "03_foil_kinematics_collision",
+      "secondary_topics": [
+        "05_tooling_segmentation_stations"
+      ],
+      "page_count": 6,
+      "size_bytes": 830489,
+      "sha256": "c1b9d04c2d296ab6852f3f4b171fce60e331dd4d0481a2a1ce75d816590bba0a"
+    },
+    {
+      "paper_id": "P15_Prasanth2018",
+      "filename": "Collision detection during planning for sheet metal bending by bounding volume hierarchy approaches.pdf",
+      "old_path": "Collision detection during planning for sheet metal bending by bounding volume hierarchy approaches.pdf",
+      "new_path": "03_foil_kinematics_collision/Collision detection during planning for sheet metal bending by bounding volume hierarchy approaches.pdf",
+      "primary_topic": "03_foil_kinematics_collision",
+      "secondary_topics": [
+        "04_bend_sequence_backgauge"
+      ],
+      "page_count": 15,
+      "size_bytes": 2579249,
+      "sha256": "3a061731ed8a745d87090ab29f8a6c8dfa657059c518c45f7ccd6b2704aead9f"
+    },
+    {
+      "paper_id": "P16_Slyadnev2026",
+      "filename": "2026_Slyadnev_Bending_Simulation_Framework_Sheet_Metal_Parts.pdf",
+      "old_path": "2026_Slyadnev_Bending_Simulation_Framework_Sheet_Metal_Parts.pdf",
+      "new_path": "03_foil_kinematics_collision/2026_Slyadnev_Bending_Simulation_Framework_Sheet_Metal_Parts.pdf",
+      "primary_topic": "03_foil_kinematics_collision",
+      "secondary_topics": [
+        "01_step_brep_aag",
+        "02_unfolding_flat_pattern",
+        "04_bend_sequence_backgauge"
+      ],
+      "page_count": 16,
+      "size_bytes": 3518692,
+      "sha256": "3794bacd64033d3eebeee2ad3145e3d1e57b0ec637c4d5a9a29498026f699830"
+    },
+    {
+      "paper_id": "P17_DeVin1994",
+      "filename": "1994_DeVin_Generation_Bending_Sequences_CAPP.pdf",
+      "old_path": "1994_DeVin_Generation_Bending_Sequences_CAPP.pdf",
+      "new_path": "04_bend_sequence_backgauge/1994_DeVin_Generation_Bending_Sequences_CAPP.pdf",
+      "primary_topic": "04_bend_sequence_backgauge",
+      "secondary_topics": [
+        "03_foil_kinematics_collision",
+        "05_tooling_segmentation_stations"
+      ],
+      "page_count": 9,
+      "size_bytes": 488253,
+      "sha256": "b03d8750d695491999c92d9bfb206f0403b67b3064361a18bfe943c6a6107ab1"
+    },
+    {
+      "paper_id": "P18_Ong1997",
+      "filename": "1997_Ong_DeVin_Nee_Kals_Fuzzy_Set_Bend_Sequencing.pdf",
+      "old_path": "1997_Ong_DeVin_Nee_Kals_Fuzzy_Set_Bend_Sequencing.pdf",
+      "new_path": "04_bend_sequence_backgauge/1997_Ong_DeVin_Nee_Kals_Fuzzy_Set_Bend_Sequencing.pdf",
+      "primary_topic": "04_bend_sequence_backgauge",
+      "secondary_topics": [],
+      "page_count": 8,
+      "size_bytes": 2096907,
+      "sha256": "13764d2724ad673a455b85d46e57272573e3b143e9284677556c72da44d60029"
+    },
+    {
+      "paper_id": "P19_WangBourne1997",
+      "filename": "1997_Wang_Bourne_Design_and_Manufacturing_of_Sheet_Metal_Parts.pdf",
+      "old_path": "1997_Wang_Bourne_Design_and_Manufacturing_of_Sheet_Metal_Parts.pdf",
+      "new_path": "04_bend_sequence_backgauge/1997_Wang_Bourne_Design_and_Manufacturing_of_Sheet_Metal_Parts.pdf",
+      "primary_topic": "04_bend_sequence_backgauge",
+      "secondary_topics": [
+        "01_step_brep_aag",
+        "05_tooling_segmentation_stations",
+        "07_bump_hemming_ml_dfm"
+      ],
+      "page_count": 33,
+      "size_bytes": 227529,
+      "sha256": "ef46f7ac0c077652cf25bacc9cf783540244214853d999f99555c1cb4ee8fa04"
+    },
+    {
+      "paper_id": "P20_Gupta1998",
+      "filename": "Automated Process Planning for Sheet Metal Bending Operations.pdf",
+      "old_path": "Automated Process Planning for Sheet Metal Bending Operations.pdf",
+      "new_path": "04_bend_sequence_backgauge/Automated Process Planning for Sheet Metal Bending Operations.pdf",
+      "primary_topic": "04_bend_sequence_backgauge",
+      "secondary_topics": [
+        "03_foil_kinematics_collision",
+        "05_tooling_segmentation_stations"
+      ],
+      "page_count": 23,
+      "size_bytes": 1960438,
+      "sha256": "092877ea4371a2e2b31f89089cee207488779c957d8ce29a2203014fe30a2bc8"
+    },
+    {
+      "paper_id": "P21_Duflou2005SotA",
+      "filename": "Computer aided process planning for sheet metal bending A state of the art.pdf",
+      "old_path": "Computer aided process planning for sheet metal bending A state of the art.pdf",
+      "new_path": "04_bend_sequence_backgauge/Computer aided process planning for sheet metal bending A state of the art.pdf",
+      "primary_topic": "04_bend_sequence_backgauge",
+      "secondary_topics": [
+        "05_tooling_segmentation_stations",
+        "06_air_bending_mechanics_crowning"
+      ],
+      "page_count": 25,
+      "size_bytes": 741692,
+      "sha256": "e4432c7fcd31be3fae1c9828d539b15667de01884b0cf766c7f57e83e7f490a2"
+    },
+    {
+      "paper_id": "P22_AlvaGupta2001",
+      "filename": "Automated design of sheet metal punches for bending multiple parts in a single setup.pdf",
+      "old_path": "Automated design of sheet metal punches for bending multiple parts in a single setup.pdf",
+      "new_path": "05_tooling_segmentation_stations/Automated design of sheet metal punches for bending multiple parts in a single setup.pdf",
+      "primary_topic": "05_tooling_segmentation_stations",
+      "secondary_topics": [
+        "03_foil_kinematics_collision"
+      ],
+      "page_count": 15,
+      "size_bytes": 433052,
+      "sha256": "fb51f9894cadb051aba7fd6e0997bfb9945f9f1f3e6db1ab7e68100536ed5eeb"
+    },
+    {
+      "paper_id": "P23_Duflou2005CIRP",
+      "filename": "2005_Duflou_Nguyen_Kruth_Cattrysse_Automated_Tool_Selection_CAPP_CIRP.pdf",
+      "old_path": "2005_Duflou_Nguyen_Kruth_Cattrysse_Automated_Tool_Selection_CAPP_CIRP.pdf",
+      "new_path": "05_tooling_segmentation_stations/2005_Duflou_Nguyen_Kruth_Cattrysse_Automated_Tool_Selection_CAPP_CIRP.pdf",
+      "primary_topic": "05_tooling_segmentation_stations",
+      "secondary_topics": [
+        "04_bend_sequence_backgauge"
+      ],
+      "page_count": 4,
+      "size_bytes": 190483,
+      "sha256": "70547a185a1cb58e200ad588db659fedab37a9bf4a93f9ee92b915a0c733025c"
+    },
+    {
+      "paper_id": "P24_Nguyen2005",
+      "filename": "2005_Nguyen_Duflou_Kruth_Framework_Automatic_Tool_Selection_CAPP.pdf",
+      "old_path": "2005_Nguyen_Duflou_Kruth_Framework_Automatic_Tool_Selection_CAPP.pdf",
+      "new_path": "05_tooling_segmentation_stations/2005_Nguyen_Duflou_Kruth_Framework_Automatic_Tool_Selection_CAPP.pdf",
+      "primary_topic": "05_tooling_segmentation_stations",
+      "secondary_topics": [
+        "03_foil_kinematics_collision",
+        "04_bend_sequence_backgauge"
+      ],
+      "page_count": 9,
+      "size_bytes": 407744,
+      "sha256": "14fda5780ea60cf6f9a846b4ca7df6993bbac99201dad3854834c143a12cdb5a"
+    },
+    {
+      "paper_id": "P25_Verlinden2007",
+      "filename": "2007_Verlinden_Cattrysse_Duflou_Sequencing_Scheduling_Sheet_Metal.pdf",
+      "old_path": "2007_Verlinden_Cattrysse_Duflou_Sequencing_Scheduling_Sheet_Metal.pdf",
+      "new_path": "05_tooling_segmentation_stations/2007_Verlinden_Cattrysse_Duflou_Sequencing_Scheduling_Sheet_Metal.pdf",
+      "primary_topic": "05_tooling_segmentation_stations",
+      "secondary_topics": [
+        "04_bend_sequence_backgauge"
+      ],
+      "page_count": 38,
+      "size_bytes": 473075,
+      "sha256": "d6dff687fa5408895a67ceed4986be1d11623e309e10bcbbb5a86e258ab2ebc5"
+    },
+    {
+      "paper_id": "P26_DeVin1996",
+      "filename": "1996_DeVin_Streppel_Singh_Kals_Process_Model_Air_Bending.pdf",
+      "old_path": "1996_DeVin_Streppel_Singh_Kals_Process_Model_Air_Bending.pdf",
+      "new_path": "06_air_bending_mechanics_crowning/1996_DeVin_Streppel_Singh_Kals_Process_Model_Air_Bending.pdf",
+      "primary_topic": "06_air_bending_mechanics_crowning",
+      "secondary_topics": [
+        "07_bump_hemming_ml_dfm"
+      ],
+      "page_count": 7,
+      "size_bytes": 496477,
+      "sha256": "93e59feb9d8414b20a28123b4672374d874cd6f9d17f8e24438e64bf577afff6"
+    },
+    {
+      "paper_id": "P27_Wang2005",
+      "filename": "2005_Wang_Verma_Alexander_Springback_Control_Air_Bending_JSME.pdf",
+      "old_path": "2005_Wang_Verma_Alexander_Springback_Control_Air_Bending_JSME.pdf",
+      "new_path": "06_air_bending_mechanics_crowning/2005_Wang_Verma_Alexander_Springback_Control_Air_Bending_JSME.pdf",
+      "primary_topic": "06_air_bending_mechanics_crowning",
+      "secondary_topics": [
+        "07_bump_hemming_ml_dfm"
+      ],
+      "page_count": 1,
+      "size_bytes": 203952,
+      "sha256": "3430e8c8b74c6b385f39019244537251f628f1c6cea59ed9784e9b2ecbebcf2a"
+    },
+    {
+      "paper_id": "P28_Alhammadi2018",
+      "filename": "2018_Alhammadi_Experimental_Springback_Air_Bending.pdf",
+      "old_path": "2018_Alhammadi_Experimental_Springback_Air_Bending.pdf",
+      "new_path": "06_air_bending_mechanics_crowning/2018_Alhammadi_Experimental_Springback_Air_Bending.pdf",
+      "primary_topic": "06_air_bending_mechanics_crowning",
+      "secondary_topics": [],
+      "page_count": 10,
+      "size_bytes": 448722,
+      "sha256": "c038c1764dcc7513b110986c9dd6cc3d3e95d87f526c9d74bba9f0edc8168c44"
+    },
+    {
+      "paper_id": "P29_Domitner2018",
+      "filename": "2018_Domitner_Modeling_Contact_Zones_Air_Bending.pdf",
+      "old_path": "2018_Domitner_Modeling_Contact_Zones_Air_Bending.pdf",
+      "new_path": "06_air_bending_mechanics_crowning/2018_Domitner_Modeling_Contact_Zones_Air_Bending.pdf",
+      "primary_topic": "06_air_bending_mechanics_crowning",
+      "secondary_topics": [],
+      "page_count": 7,
+      "size_bytes": 6761482,
+      "sha256": "0f701f4828dfa3674a1dc07a9c41215a134b510c46cf011b0e2ffbf42e8934d7"
+    },
+    {
+      "paper_id": "P30_Zhang2018",
+      "filename": "2018_Zhang_Tian_Equivalent_Calculation_Press_Braking_Integral_Panels.pdf",
+      "old_path": "2018_Zhang_Tian_Equivalent_Calculation_Press_Braking_Integral_Panels.pdf",
+      "new_path": "06_air_bending_mechanics_crowning/2018_Zhang_Tian_Equivalent_Calculation_Press_Braking_Integral_Panels.pdf",
+      "primary_topic": "06_air_bending_mechanics_crowning",
+      "secondary_topics": [
+        "07_bump_hemming_ml_dfm"
+      ],
+      "page_count": 18,
+      "size_bytes": 6772839,
+      "sha256": "a3d4206995e64e5af5be568c3192d9a8af87e83eb2100f49b8a53a4a993a9348"
+    },
+    {
+      "paper_id": "P31_Vorkov2018Circ",
+      "filename": "Analytical Prediction of Large Radius Bending by Circular Approximation.pdf",
+      "old_path": "Analytical Prediction of Large Radius Bending by Circular Approximation.pdf",
+      "new_path": "06_air_bending_mechanics_crowning/Analytical Prediction of Large Radius Bending by Circular Approximation.pdf",
+      "primary_topic": "06_air_bending_mechanics_crowning",
+      "secondary_topics": [
+        "02_unfolding_flat_pattern",
+        "07_bump_hemming_ml_dfm"
+      ],
+      "page_count": 12,
+      "size_bytes": 2324169,
+      "sha256": "3c8eb8b8a10b14cf437a992f013063f4066a4505ebf5ecac895e6ea24343082b"
+    },
+    {
+      "paper_id": "P32_Vorkov2018Reg",
+      "filename": "Two regression approaches for prediction of large radius air bending.pdf",
+      "old_path": "Two regression approaches for prediction of large radius air bending.pdf",
+      "new_path": "06_air_bending_mechanics_crowning/Two regression approaches for prediction of large radius air bending.pdf",
+      "primary_topic": "06_air_bending_mechanics_crowning",
+      "secondary_topics": [
+        "07_bump_hemming_ml_dfm"
+      ],
+      "page_count": 12,
+      "size_bytes": 1378655,
+      "sha256": "ede4d5e644efe3328d4dac442cde98d9b578608ee1dbd6128d1096fb455dc7d1"
+    },
+    {
+      "paper_id": "P33_Swillo2013",
+      "filename": "2013_Swillo_Experimental_Apparatus_Sheet_Metal_Hemming.pdf",
+      "old_path": "2013_Swillo_Experimental_Apparatus_Sheet_Metal_Hemming.pdf",
+      "new_path": "07_bump_hemming_ml_dfm/2013_Swillo_Experimental_Apparatus_Sheet_Metal_Hemming.pdf",
+      "primary_topic": "07_bump_hemming_ml_dfm",
+      "secondary_topics": [
+        "06_air_bending_mechanics_crowning"
+      ],
+      "page_count": 7,
+      "size_bytes": 4634753,
+      "sha256": "cbd49dabcf70fb16abde46789b61181ebc74fe0746d11eb274c37aa7226d3286"
+    },
+    {
+      "paper_id": "P34_Cruz2021",
+      "filename": "2021_Cruz_Barbosa_Santos_Miranda_ML_Bending_Material_Identification.pdf",
+      "old_path": "2021_Cruz_Barbosa_Santos_Miranda_ML_Bending_Material_Identification.pdf",
+      "new_path": "07_bump_hemming_ml_dfm/2021_Cruz_Barbosa_Santos_Miranda_ML_Bending_Material_Identification.pdf",
+      "primary_topic": "07_bump_hemming_ml_dfm",
+      "secondary_topics": [
+        "06_air_bending_mechanics_crowning"
+      ],
+      "page_count": 24,
+      "size_bytes": 4135170,
+      "sha256": "bec1e4ee9250be25e4ee997e3a973bb5fa57b12f3991fc38896cb255895ce45b"
+    },
+    {
+      "paper_id": "P35_YuGuan2021",
+      "filename": "2021_Yu_Guan_Punch_Stroke_Correction_Model_V_Bending.pdf",
+      "old_path": "2021_Yu_Guan_Punch_Stroke_Correction_Model_V_Bending.pdf",
+      "new_path": "07_bump_hemming_ml_dfm/2021_Yu_Guan_Punch_Stroke_Correction_Model_V_Bending.pdf",
+      "primary_topic": "07_bump_hemming_ml_dfm",
+      "secondary_topics": [
+        "06_air_bending_mechanics_crowning"
+      ],
+      "page_count": 16,
+      "size_bytes": 4073445,
+      "sha256": "ef86233d784bdaf74c3e26b8d56512ac7779c1d0f931193dcbd4121bd5a54f2a"
+    },
+    {
+      "paper_id": "P36_Molitor2023",
+      "filename": "2023_Molitor_Inline_ClosedLoop_Bending_Angle_Springback_Compensation.pdf",
+      "old_path": "2023_Molitor_Inline_ClosedLoop_Bending_Angle_Springback_Compensation.pdf",
+      "new_path": "07_bump_hemming_ml_dfm/2023_Molitor_Inline_ClosedLoop_Bending_Angle_Springback_Compensation.pdf",
+      "primary_topic": "07_bump_hemming_ml_dfm",
+      "secondary_topics": [
+        "06_air_bending_mechanics_crowning"
+      ],
+      "page_count": 16,
+      "size_bytes": 1885436,
+      "sha256": "7a20be3dae8cb7f5c9f1f0a3bd0a9bb0777eee4794700bcc049d824ff4582434"
+    },
+    {
+      "paper_id": "P37_BenDFM2025",
+      "filename": "2025_BenDFM_Taxonomy_and_Synthetic_CAD_Dataset_Sheet_Metal_Bending.pdf",
+      "old_path": "2025_BenDFM_Taxonomy_and_Synthetic_CAD_Dataset_Sheet_Metal_Bending.pdf",
+      "new_path": "07_bump_hemming_ml_dfm/2025_BenDFM_Taxonomy_and_Synthetic_CAD_Dataset_Sheet_Metal_Bending.pdf",
+      "primary_topic": "07_bump_hemming_ml_dfm",
+      "secondary_topics": [
+        "01_step_brep_aag",
+        "02_unfolding_flat_pattern"
+      ],
+      "page_count": 25,
+      "size_bytes": 5050440,
+      "sha256": "02eec6e33a6cca7b97bbf4dbe91e61c0845d7eaf9bd3ba99b0c6b2ead6ddeef7"
+    },
+    {
+      "paper_id": "P38_Ballegeer2026",
+      "filename": "2026_Ballegeer_CAD_Feature_Enhanced_ML_Sheet_Metal_Bending_Effort_Estimation.pdf",
+      "old_path": "2026_Ballegeer_CAD_Feature_Enhanced_ML_Sheet_Metal_Bending_Effort_Estimation.pdf",
+      "new_path": "07_bump_hemming_ml_dfm/2026_Ballegeer_CAD_Feature_Enhanced_ML_Sheet_Metal_Bending_Effort_Estimation.pdf",
+      "primary_topic": "07_bump_hemming_ml_dfm",
+      "secondary_topics": [
+        "04_bend_sequence_backgauge"
+      ],
+      "page_count": 6,
+      "size_bytes": 680572,
+      "sha256": "b59035a2229ab98248cf40212ee3839f0af356c2095083b32c17cb5703236062"
+    }
+  ]
+}

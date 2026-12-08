@@ -1,0 +1,292 @@
+{
+  "schema": "inspire-loop-state/1.0",
+  "updated_utc": "2026-11-24T16:43:00Z",
+  "repo": "repo-hmi",
+  "branch": "e3/u6-bundles-acceptance-soak",
+  "base_branch": "e3/u6-bundles-acceptance-soak",
+  "base_commit": "8f03ebb4e67472f2df4db36d9ebf83c0c603ca66",
+  "head_commit": "b746fa88779aa04b3e331b670c224375fedf3075",
+  "human_gate": "MERGED_TO_E3_CAMPAIGN_BRANCH_AND_BUNDLED",
+  "screens": {
+    "NAV-MENU": {
+      "baseline_id": "NAV-MENU-B01",
+      "status": "LEVEL-0",
+      "target_unit": "UNIT-0B",
+      "commit_sha": "1d37fd8",
+      "evidence": {
+        "approved_pngs": ["docs/approved/NAV-MENU/B01/comparison-root.png", "docs/approved/NAV-MENU/B01/comparison-more.png", "docs/approved/NAV-MENU/B01/comparison-service.png"],
+        "live_captures": ["golden-live-nav-menu-root-vi.png", "golden-live-nav-menu-more-vi.png", "golden-live-nav-menu-service-vi.png"]
+      }
+    },
+    "PB01": {
+      "baseline_id": "PB01-B03",
+      "status": "LEVEL-0",
+      "target_unit": "UNIT-1+W2-0",
+      "commit_sha": "2ca72d3",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB01/B03/assets/pb01-gap07/overview-vi.png", "docs/approved/PB01/B03/assets/pb01-gap07/overview-en.png"],
+        "live_captures": ["wave2-live-pb01-fullmat-vi.png", "wave2-live-pb01-preview-vi.png", "golden-live-pb01-keypad-x-vi.png"]
+      }
+    },
+    "PB02-PART-MENU": {
+      "baseline_id": "PB02-PART-MENU-B01",
+      "status": "LEVEL-0",
+      "target_unit": "UNIT-1",
+      "commit_sha": "232f60b",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB02-PART-MENU/B01/layout-vi.png"],
+        "live_captures": ["golden-live-pb02-part-menu-vi.png", "wave2-live-pb02-real-vi.png"]
+      }
+    },
+    "PB02": {
+      "baseline_id": "PB02-B02",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1A",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB02/B02/assets/pb02-gap11/export-vi.png"],
+        "live_captures": ["wave2-live-pb02-explorer-vi.png", "repo-hmi/artifacts/screenshots/PB02_VI.png"]
+      }
+    },
+    "PB03": {
+      "baseline_id": "PB03-B03",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1A",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB03/B03/ui/gap08/list-vi.png"],
+        "live_captures": ["wave2-live-pb03-vi.png", "repo-hmi/artifacts/screenshots/PB03_VI.png"]
+      }
+    },
+    "PB04": {
+      "baseline_id": "PB04-B02",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1A",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB04/B02/inherited-ui/ui/overview-vi.png"],
+        "live_captures": ["wave2-live-pb04-vi.png", "repo-hmi/artifacts/screenshots/PB04_VI.png"]
+      }
+    },
+    "PB05": {
+      "baseline_id": "PB05-B04",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1B",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB05/B04/assets/pb02-gap11/export-vi.png"],
+        "live_captures": ["wave2-live-pb05-real-vi.png", "repo-hmi/artifacts/screenshots/PB05_VI.png"]
+      }
+    },
+    "PB06": {
+      "baseline_id": "PB06-B03",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1B",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB06/B03/assets/pb02-gap11/export-vi.png"],
+        "live_captures": ["wave2-live-pb06-vi.png", "repo-hmi/artifacts/screenshots/PB06_VI.png"]
+      }
+    },
+    "PB07": {
+      "baseline_id": "PB07-B02",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1C",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB07/B02/ui/overview-vi.png"],
+        "live_captures": ["wave2-live-pb07-materials-vi.png", "repo-hmi/artifacts/screenshots/PB07_VI.png"]
+      }
+    },
+    "PB07-CUSTOM": {
+      "baseline_id": "PB07-CUSTOM-B02",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1C",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB07-CUSTOM/B02/ui/overview-vi.png"],
+        "live_captures": ["repo-hmi/artifacts/screenshots/PB07-CUSTOM_VI.png", "repo-hmi/artifacts/screenshots/PB07-CUSTOM_EN.png"]
+      }
+    },
+    "PB08": {
+      "baseline_id": "PB08-B01",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1B",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB08/B01/ui/overview-vi.png"],
+        "live_captures": ["wave2-live-pb08-real-vi.png", "repo-hmi/artifacts/screenshots/PB08_VI.png"]
+      }
+    },
+    "PB09": {
+      "baseline_id": "PB09-B04",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1C",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB09/B04/inherited-ui/dual-ready-vi.png"],
+        "live_captures": ["wave2-live-pb09-vi.png", "wave2-live-pb09-menu-vi.png"]
+      }
+    },
+    "PB10": {
+      "baseline_id": "PB10-B02",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R2B",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB10/B02/inherited-ui/dual-sample-vi.png"],
+        "live_captures": ["wave2-live-pb10-status-vi.png", "repo-hmi/artifacts/screenshots/PB10_VI.png"]
+      }
+    },
+    "PB11": {
+      "baseline_id": "PB11-B01",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1D",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB11-P1/B02/ui/p1-vi.png"],
+        "live_captures": ["wave2-live-pb11-vi.png", "repo-hmi/artifacts/screenshots/PB11_VI.png"]
+      }
+    },
+    "PB11-P1": {
+      "baseline_id": "PB11-P1-B02",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1D",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB11-P1/B02/ui/p1-vi.png"],
+        "live_captures": ["wave2-live-pb11-vi.png", "repo-hmi/artifacts/screenshots/PB11-P1_VI.png"]
+      }
+    },
+    "PB11-P2": {
+      "baseline_id": "PB11-P2-B02",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1D",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB11-P2/B02/ui/p2-vi.png"],
+        "live_captures": ["repo-hmi/artifacts/screenshots/PB11-P2_VI.png"]
+      }
+    },
+    "PB11-P3": {
+      "baseline_id": "PB11-P3-B02",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1D",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB11-P3/B01/layout-vi.png"],
+        "live_captures": ["repo-hmi/artifacts/screenshots/PB11-P3_VI.png"]
+      }
+    },
+    "PB11-P4": {
+      "baseline_id": "PB11-P4-B02",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1D",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB11-P4/B01/layout-vi.png"],
+        "live_captures": ["repo-hmi/artifacts/screenshots/PB11-P4_VI.png"]
+      }
+    },
+    "PB11-P5": {
+      "baseline_id": "PB11-P5-B02",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1D",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB11-P5/B02/ui/default-vi.png"],
+        "live_captures": ["wave2-live-pb11-p5-vi.png", "repo-hmi/artifacts/screenshots/PB11-P5_VI.png"]
+      }
+    },
+    "PB11-P6": {
+      "baseline_id": "PB11-P6-B02",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1D",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB11-P6/B01/layout-vi.png"],
+        "live_captures": ["repo-hmi/artifacts/screenshots/PB11-P6_VI.png"]
+      }
+    },
+    "PB11-CLOCK": {
+      "baseline_id": "PB11-CLOCK-B02",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R1D",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB11-CLOCK/B02/ui/clock-vi.png"],
+        "live_captures": ["repo-hmi/artifacts/screenshots/PB11-CLOCK_VI.png"]
+      }
+    },
+    "PB12": {
+      "baseline_id": "PB12-B02",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R2B",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PB12/B02/assets/pb12-gap10/current-vi.png"],
+        "live_captures": ["wave2-live-pb12-vi.png", "repo-hmi/artifacts/screenshots/PB12_VI.png"]
+      }
+    },
+    "TRANSFER": {
+      "baseline_id": "TRANSFER-B01",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R2A",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/TRANSFER/B01/assets/transfer-gap12/export-vi.png"],
+        "live_captures": ["wave2-live-svc-transfer-vi.png", "repo-hmi/artifacts/screenshots/TRANSFER_VI.png"]
+      }
+    },
+    "BACKUP-RESTORE": {
+      "baseline_id": "BACKUP-RESTORE-B01",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R2A",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/BACKUP-RESTORE/B01/assets/backup-gap13/catalog-vi.png"],
+        "live_captures": ["repo-hmi/artifacts/screenshots/BACKUP-RESTORE_VI.png"]
+      }
+    },
+    "INFORMATION": {
+      "baseline_id": "INFORMATION-B01",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R2A",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/INFORMATION/B01/assets/information-gap14/capabilities-vi.png"],
+        "live_captures": ["wave2-live-svc-information-vi.png", "repo-hmi/artifacts/screenshots/INFORMATION_VI.png"]
+      }
+    },
+    "STATISTICS": {
+      "baseline_id": "STATISTICS-B01",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R2C",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/STATISTICS/B01/assets/statistics-gap15/entry-service-vi.png"],
+        "live_captures": ["repo-hmi/artifacts/screenshots/STATISTICS_VI.png"]
+      }
+    },
+    "SERVICE-LOGS": {
+      "baseline_id": "SERVICE-LOGS-B01",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R2C",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/SERVICE-LOGS/B01/assets/service-logs-gap16/list-vi.png"],
+        "live_captures": ["wave2-live-svc-logs-vi.png", "repo-hmi/artifacts/screenshots/SERVICE-LOGS_VI.png"]
+      }
+    },
+    "PARAMETERS-QUIT": {
+      "baseline_id": "PARAMETERS-QUIT-B01",
+      "status": "LEVEL-0",
+      "target_unit": "W2-R2C",
+      "commit_sha": "9944591",
+      "evidence": {
+        "approved_pngs": ["docs/approved/PARAMETERS-QUIT/B01/assets/parameters-gap17/editor-vi.png"],
+        "live_captures": ["repo-hmi/artifacts/screenshots/PARAMETERS-QUIT_VI.png"]
+      }
+    }
+  }
+}

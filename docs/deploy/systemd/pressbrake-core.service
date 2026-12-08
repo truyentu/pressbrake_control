@@ -1,0 +1,44 @@
+[Unit]
+Description=Pressbrake Core Engine Daemon (Offline Simulation Mode --transport=fake)
+Documentation=file:///opt/pressbrake/docs/README.md
+After=local-fs.target
+
+[Service]
+Type=simple
+User=pressbrake-core
+Group=pressbrake-ipc
+UMask=0007
+WorkingDirectory=/opt/pressbrake/core
+RuntimeDirectory=pressbrake
+RuntimeDirectoryMode=0770
+StateDirectory=pressbrake/core
+StateDirectoryMode=0750
+
+# Production must NEVER pass --dev-seed; First-Boot PIN provisioning is enforced via HMI PB11.
+# --transport=fake strictly isolates offline simulation (0 live Modbus/serial/DLL calls).
+# CreateDefaultZoneRoots(--zones-root) resolves isolated sub-roots: local, usb, smb-lan2.
+ExecStart=/opt/pressbrake/core/Pressbrake.Core \
+  --transport=fake \
+  --socket=/run/pressbrake/core.sock \
+  --db=/var/lib/pressbrake/core/pressbrake.sqlite \
+  --machine-id=PB-PANEL-01 \
+  --profile=Y1Y2 \
+  --zones-root=/var/lib/pressbrake/zones
+
+Restart=on-failure
+RestartSec=2s
+MemoryMax=512M
+
+# Strict OS sandboxing (ADR-002 & NO_OS_MOUNT_EXEC_IN_CORE)
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+ReadWritePaths=/var/lib/pressbrake/core -/var/lib/pressbrake/zones /run/pressbrake
+
+[Install]
+WantedBy=multi-user.target

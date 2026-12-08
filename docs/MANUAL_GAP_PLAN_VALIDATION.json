@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "date": "2026-11-10",
+  "task_count": 42,
+  "status_counts": {
+    "READY": 1,
+    "PLANNED": 28,
+    "DEFERRED": 12,
+    "SEPARATE_PHASE": 1
+  },
+  "source_groups_with_concrete_tasks": 30,
+  "gap_groups_with_concrete_tasks": 10,
+  "dependency_graph": "acyclic, all dependencies earlier in order",
+  "plan_task_anchors": 42,
+  "local_links_checked": 1033,
+  "approved_files_unchanged": 1059,
+  "registry_unchanged": true,
+  "audit_and_manual_unchanged": true,
+  "implementation_started": false,
+  "next_task": "PB-GAP-01",
+  "plan_sha256": "930874555b2e0a4be8cc504792b134fd86721846e691c2cfe222a8aa62092227",
+  "tasks_sha256": "0e67ffaa1b8827aa8dab4ae63077d17f81f957ffb206338be0b58e9e765b3e7f",
+  "scope": "Task planning and document integrity only, no product tests or hardware operations."
+}

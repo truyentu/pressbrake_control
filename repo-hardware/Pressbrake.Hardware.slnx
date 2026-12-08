@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Pressbrake.Transport.Fake/Pressbrake.Transport.Fake.csproj" />
+    <Project Path="src/Pressbrake.Transport.Smc606Modbus/Pressbrake.Transport.Smc606Modbus.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Pressbrake.Hardware.Tests/Pressbrake.Hardware.Tests.csproj" />
+  </Folder>
+</Solution>

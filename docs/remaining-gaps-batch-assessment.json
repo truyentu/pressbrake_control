@@ -1,0 +1,540 @@
+{
+  "status": "ASSESSMENT_COMPLETE_NOT_A_DRAFT_BUNDLE",
+  "date": "2026-11-11",
+  "based_on_decision": "C45",
+  "approved_design_tasks": 17,
+  "remaining_tasks": 25,
+  "possible_single_design_plan_review": true,
+  "possible_preapproval_of_results": false,
+  "remaining_bundle_started": false,
+  "hardware_execution_authorized": false,
+  "full_manual_parity": false,
+  "product_acceptance": "60 NOT_RUN",
+  "sources": {
+    "APPROVALS.md": "085ab7babf621c77d7b4ca25c47dc8a4f6963ff967a97114f7a0a117d2483421",
+    "MANUAL_GAP_TASKS.json": "6a9355e635c5542559f3b8a831c69eae60c39032fd01d921c5001cd464591513",
+    "CALCULATION_REQUIREMENTS.md": "d196dfc0a8978759d13dc25e3fac1f33a87bf3187854ca8960eca3c44a3be936",
+    "AIR_BENDING_3MM_REFERENCE.md": "73ffa11148c0ac3f06da7ae7303a5b2a5ca6d654047d9ead9cc5db15e8231d62",
+    "drafts/v0.1/HMI_CRITERIA.md": "828e40b50e3065205dede1696de0696f95e68ec64e2b73d3f8ea59ad56a1f20c",
+    "RESEARCH-SMC606-BAS.md": "0d6310f52f48381ab3a7c39019b32cd3c3946675b9e327d61e60bb65303a4370",
+    "VERIFY-SMC606-Y1-Y2.md": "f627034a51fef7ecf47bcda98de598e5418e24b6f4fec8dab964087fc4f4ebbf"
+  },
+  "tasks": [
+    {
+      "id": "PB-GAP-18",
+      "title": "Rà luồng thiết kế xuyên trang và bàn giao phần delta",
+      "current_status": "PLANNED",
+      "task_kind": "DESIGN",
+      "depends_on": [
+        "PB-GAP-01",
+        "PB-GAP-02",
+        "PB-GAP-03",
+        "PB-GAP-04",
+        "PB-GAP-05",
+        "PB-GAP-06",
+        "PB-GAP-07",
+        "PB-GAP-08",
+        "PB-GAP-09",
+        "PB-GAP-10",
+        "PB-GAP-11",
+        "PB-GAP-12",
+        "PB-GAP-13",
+        "PB-GAP-14",
+        "PB-GAP-15",
+        "PB-GAP-16",
+        "PB-GAP-17"
+      ],
+      "batch_class": "DESIGN",
+      "draft_can_present": "Luồng xuyên trang,ownership/context/revision/invalidation,delta acceptance và handoff",
+      "completion_gate": "Diễn tập theo active baselines;không dùng receipt proxy làm tích hợp thật",
+      "canonical_deliverables": [
+        "docs/drafts/v0.1/NUMERICAL_FLOW_CONTRACT.md",
+        "docs/drafts/v0.1/MANUAL_GAP_ACCEPTANCE.md",
+        "docs/drafts/v0.1/MANUAL_GAP_HANDOFF.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-19",
+      "title": "Bộ tính — Quy ước và hợp đồng đầu vào/đầu ra",
+      "current_status": "PLANNED",
+      "task_kind": "RESEARCH",
+      "depends_on": [
+        "PB-GAP-01",
+        "PB-GAP-02",
+        "PB-GAP-03",
+        "PB-GAP-04",
+        "PB-GAP-05",
+        "PB-GAP-08"
+      ],
+      "batch_class": "RESEARCH_DESIGN",
+      "draft_can_present": "Quy ước góc/depth/datum,dấu/đơn vị,input/output và provenance",
+      "completion_gate": "Thiếu datum/material phải giữ missing;không gán depth thành target Y",
+      "canonical_deliverables": [
+        "docs/research-air-bending-conventions.md",
+        "docs/drafts/v0.1/DATA_AND_CALC_CONTRACT.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-20",
+      "title": "Bộ tính — Góc–độ sâu, springback và Step/Expand",
+      "current_status": "PLANNED",
+      "task_kind": "RESEARCH",
+      "depends_on": [
+        "PB-GAP-19"
+      ],
+      "batch_class": "RESEARCH_DESIGN",
+      "draft_can_present": "So model angle-depth/springback và Step/Expand,chọn miền,forward/inverse và plan engine",
+      "completion_gate": "Cần nguồn phương trình/oracle độc lập;không dùng số fixture làm chuẩn",
+      "canonical_deliverables": [
+        "docs/research-air-bending-model.md",
+        "docs/plan-air-bending-engine.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-21",
+      "title": "Bộ tính — Bù góc, hai phía và chiều dày",
+      "current_status": "PLANNED",
+      "task_kind": "RESEARCH",
+      "depends_on": [
+        "PB-GAP-02",
+        "PB-GAP-19",
+        "PB-GAP-20"
+      ],
+      "batch_class": "RESEARCH_DESIGN",
+      "draft_can_present": "Bù góc/đo chung hoặc hai phía/thickness,Apply/Reset/Copy và plan engine",
+      "completion_gate": "Cần model20 và vị trí đo/setup;giữ miền chưa có dữ liệu",
+      "canonical_deliverables": [
+        "docs/research-angle-correction.md",
+        "docs/plan-correction-engine.md",
+        "docs/drafts/v0.1/PB08_DATA_SOURCES.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-22",
+      "title": "Bộ tính — Lực, crowning và tra tải dụng cụ",
+      "current_status": "PLANNED",
+      "task_kind": "RESEARCH",
+      "depends_on": [
+        "PB-GAP-03",
+        "PB-GAP-04",
+        "PB-GAP-05",
+        "PB-GAP-19"
+      ],
+      "batch_class": "RESEARCH_DESIGN",
+      "draft_can_present": "Lực/crowning/tool-load:đầu ra nào bật,nguồn/miền và plan riêng",
+      "completion_gate": "Không tự mở scope force/crowning;actuator/machine curve chưa có không dựng giả",
+      "canonical_deliverables": [
+        "docs/research-force-crowning-tool-load.md",
+        "docs/plan-force-crowning-engine.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-23",
+      "title": "Bộ tính — Bộ dữ liệu chuẩn và kiểm chứng độc lập",
+      "current_status": "PLANNED",
+      "task_kind": "VALIDATION",
+      "depends_on": [
+        "PB-GAP-19",
+        "PB-GAP-20",
+        "PB-GAP-21"
+      ],
+      "batch_class": "EXECUTION_EVIDENCE",
+      "draft_can_present": "Dataset schema,nguồn ca chuẩn,calibration/holdout,tolerance đề xuất và plan verification",
+      "completion_gate": "Kết quả sai số/PASS phải chạy engine với dữ liệu độc lập sau model19–21",
+      "canonical_deliverables": [
+        "docs/calculation-validation.md",
+        "docs/calculation-reference-cases.json",
+        "docs/plan-calculation-verification.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-24",
+      "title": "Chọn nền tảng HMI và lập implementation plan",
+      "current_status": "PLANNED",
+      "task_kind": "PLATFORM",
+      "depends_on": [
+        "PB-GAP-18",
+        "PB-GAP-19"
+      ],
+      "batch_class": "RESEARCH_DESIGN",
+      "draft_can_present": "So panel/runtime đúng model bằng nguồn chính thức,quyết định nền tảng và implementation plan",
+      "completion_gate": "Đã chọn dedicated panel nhưng chưa model/runtime;phải xác minh tooling/build/interface trước code app",
+      "canonical_deliverables": [
+        "docs/hmi-platform-decision.md",
+        "docs/plan-product-integration.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-25",
+      "title": "Triển khai ứng dụng — Dữ liệu, điều hướng, lưu trữ",
+      "current_status": "PLANNED",
+      "task_kind": "IMPLEMENTATION",
+      "depends_on": [
+        "PB-GAP-18",
+        "PB-GAP-24"
+      ],
+      "batch_class": "EXECUTION_EVIDENCE",
+      "draft_can_present": "Plan app/data/storage/router/roles/file integration với file và lệnh theo24",
+      "completion_gate": "Task25 là triển khai;durable persistence và build chỉ được ghi đạt sau chạy app thật",
+      "canonical_deliverables": [
+        "docs/product-integration-results.md",
+        "Source ứng dụng và tests tại các đường dẫn chính xác được task 24 quyết định trong docs/plan-product-integration.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-26",
+      "title": "Tích hợp bộ tính, Corrections, sự kiện và chu trình mô phỏng",
+      "current_status": "PLANNED",
+      "task_kind": "IMPLEMENTATION",
+      "depends_on": [
+        "PB-GAP-23",
+        "PB-GAP-25"
+      ],
+      "batch_class": "EXECUTION_EVIDENCE",
+      "draft_can_present": "Plan nối calculator/Corrections/event/Logs/Statistics/cycle simulation",
+      "completion_gate": "Task26 là triển khai;phụ thuộc23+25,không trả fixture như kết quả engine",
+      "canonical_deliverables": [
+        "docs/calculation-integration-results.md",
+        "docs/simulation-integration-results.md",
+        "Source và tests theo docs/plan-product-integration.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-27",
+      "title": "Nghiệm thu sản phẩm offline và hồi quy toàn luồng",
+      "current_status": "PLANNED",
+      "task_kind": "VALIDATION",
+      "depends_on": [
+        "PB-GAP-25",
+        "PB-GAP-26"
+      ],
+      "batch_class": "EXECUTION_EVIDENCE",
+      "draft_can_present": "Hòa giải60 ca gốc+delta18,ma trận VI/EN/profile/storage/error/native và cách lưu evidence",
+      "completion_gate": "Product acceptance phải chạy app thật sau25/26;không duyệt trước PASS",
+      "canonical_deliverables": [
+        "docs/product-acceptance-results.md",
+        "docs/product-acceptance-results.json",
+        "docs/drafts/v0.1/MANUAL_GAP_ACCEPTANCE.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-28",
+      "title": "Hợp đồng controller, capability và feedback — offline",
+      "current_status": "PLANNED",
+      "task_kind": "RESEARCH",
+      "depends_on": [
+        "PB-GAP-09",
+        "PB-GAP-10",
+        "PB-GAP-17",
+        "PB-GAP-19",
+        "PB-GAP-24"
+      ],
+      "batch_class": "RESEARCH_DESIGN",
+      "draft_can_present": "Controller interface/capability/feedback/offline-adapter plan từ tài liệu được phép",
+      "completion_gate": "Manual Leadshine bản sao có sẵn;board/firmware/SDK/units mapping cần xác minh;không dùng reference bị loại trừ",
+      "canonical_deliverables": [
+        "docs/controller-interface-contract.md",
+        "docs/controller-capability-matrix.md",
+        "docs/plan-controller-offline-adapter.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-29",
+      "title": "Profile 2D — TouchProfile, L-Alpha, U-W, sections",
+      "current_status": "DEFERRED",
+      "task_kind": "EXTENSION",
+      "depends_on": [
+        "PB-GAP-03",
+        "PB-GAP-04",
+        "PB-GAP-18"
+      ],
+      "batch_class": "DEFERRED_OPTION",
+      "draft_can_present": "Option Profile2D/sketch/table/sections và schema/flow/geometry/plan",
+      "completion_gate": "Giữ DEFERRED;chưa coi bản sơ đồ là geometry editor",
+      "canonical_deliverables": [
+        "docs/drafts/v0.1/PROFILE_2D_REVIEW.md",
+        "docs/plan-profile-2d.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-30",
+      "title": "Sequence / Simulation Criteria / Bend 2D / collision",
+      "current_status": "DEFERRED",
+      "task_kind": "EXTENSION",
+      "depends_on": [
+        "PB-GAP-29"
+      ],
+      "batch_class": "DEFERRED_OPTION",
+      "draft_can_present": "Option sequence/criteria/Bend2D/collision và solver/oracle plan",
+      "completion_gate": "Phụ thuộc29;solver/collision cần geometry đúng,không dùng schematic chứng minh",
+      "canonical_deliverables": [
+        "docs/drafts/v0.1/SEQUENCE_BEND2D_REVIEW.md",
+        "docs/plan-sequence-collision.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-31",
+      "title": "Group — Chuỗi chương trình",
+      "current_status": "DEFERRED",
+      "task_kind": "EXTENSION",
+      "depends_on": [
+        "PB-GAP-11",
+        "PB-GAP-18"
+      ],
+      "batch_class": "DEFERRED_OPTION",
+      "draft_can_present": "Option Group part/order/revision/SaveLoad/Batch link",
+      "completion_gate": "Giữ DEFERRED;Group khác Step group và không tự chạy",
+      "canonical_deliverables": [
+        "docs/drafts/v0.1/GROUP_REVIEW.md",
+        "docs/plan-group.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-32",
+      "title": "Batch — Số lượng, ngắt và tiếp tục",
+      "current_status": "DEFERRED",
+      "task_kind": "EXTENSION",
+      "depends_on": [
+        "PB-GAP-15",
+        "PB-GAP-26",
+        "PB-GAP-31"
+      ],
+      "batch_class": "DEFERRED_OPTION",
+      "draft_can_present": "Option Batch quantity/progress/interrupt/resume/recovery",
+      "completion_gate": "Giữ DEFERRED;phụ thuộc15/26/31,tiến độ cần kiểm không lặp/bỏ sản lượng",
+      "canonical_deliverables": [
+        "docs/drafts/v0.1/BATCH_REVIEW.md",
+        "docs/plan-batch.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-33",
+      "title": "Stations / Advanced tools",
+      "current_status": "DEFERRED",
+      "task_kind": "EXTENSION",
+      "depends_on": [
+        "PB-GAP-03",
+        "PB-GAP-04",
+        "PB-GAP-29"
+      ],
+      "batch_class": "DEFERRED_OPTION",
+      "draft_can_present": "Option Stations/toolpairs/positions/length/assignment và geometry plan",
+      "completion_gate": "Giữ DEFERRED;cần chọn station capability,không bật qua cột trống",
+      "canonical_deliverables": [
+        "docs/drafts/v0.1/STATIONS_REVIEW.md",
+        "docs/plan-stations.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-34",
+      "title": "MPG / Teach / Bend No Axis",
+      "current_status": "DEFERRED",
+      "task_kind": "EXTENSION",
+      "depends_on": [
+        "PB-GAP-09",
+        "PB-GAP-10",
+        "PB-GAP-28"
+      ],
+      "batch_class": "DEFERRED_OPTION",
+      "draft_can_present": "Option MPG/Teach/NoAxis ownership/input/scale/limit và adapter plan",
+      "completion_gate": "Giữ DEFERRED;chưa chọn thiết bị/feedback,ảnh NoAxis không là điều khiển MPG",
+      "canonical_deliverables": [
+        "docs/drafts/v0.1/MPG_TEACH_REVIEW.md",
+        "docs/plan-mpg-teach.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-35",
+      "title": "Slanted bend — Hai X độc lập",
+      "current_status": "DEFERRED",
+      "task_kind": "EXTENSION",
+      "depends_on": [
+        "PB-GAP-19",
+        "PB-GAP-28"
+      ],
+      "batch_class": "DEFERRED_OPTION",
+      "draft_can_present": "Option slanted A-B-C/X1-X2,miền geometry và điều kiện cấu hình",
+      "completion_gate": "Máy đích hiện không có hai X motorized độc lập;giữ unavailable/DEFERRED,không ánh xạ lên X/R/Z",
+      "canonical_deliverables": [
+        "docs/drafts/v0.1/SLANTED_BEND_REVIEW.md",
+        "docs/plan-slanted-bend.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-36",
+      "title": "Bending aids A/H và sheet support",
+      "current_status": "DEFERRED",
+      "task_kind": "EXTENSION",
+      "depends_on": [
+        "PB-GAP-28",
+        "PB-GAP-30"
+      ],
+      "batch_class": "DEFERRED_OPTION",
+      "draft_can_present": "Option support A/H workspace/sync/manual/error và kinematics plan",
+      "completion_gate": "Chưa chọn cơ cấu/capability;giữ DEFERRED,không tự thêm trục",
+      "canonical_deliverables": [
+        "docs/drafts/v0.1/BENDING_AIDS_REVIEW.md",
+        "docs/plan-bending-aids.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-37",
+      "title": "Trace / Beam trace / Scope recorder",
+      "current_status": "DEFERRED",
+      "task_kind": "EXTENSION",
+      "depends_on": [
+        "PB-GAP-09",
+        "PB-GAP-24",
+        "PB-GAP-28"
+      ],
+      "batch_class": "DEFERRED_OPTION",
+      "draft_can_present": "Option Trace channels/units/clock/trigger/zoom/export và recorder plan",
+      "completion_gate": "Giữ DEFERRED;cần nguồn signal/sample clock/buffer cụ thể",
+      "canonical_deliverables": [
+        "docs/drafts/v0.1/TRACE_REVIEW.md",
+        "docs/plan-trace-recorder.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-38",
+      "title": "CAM / 3D viewer và ảnh theo bend",
+      "current_status": "DEFERRED",
+      "task_kind": "EXTENSION",
+      "depends_on": [
+        "PB-GAP-29",
+        "PB-GAP-30"
+      ],
+      "batch_class": "DEFERRED_OPTION",
+      "draft_can_present": "Option CAM/3D import/format/bend correspondence/viewer và plan",
+      "completion_gate": "Giữ DEFERRED;cần chọn plugin/format/license,sau đó kiểm bằng nguồn hiện hành",
+      "canonical_deliverables": [
+        "docs/drafts/v0.1/CAM_3D_REVIEW.md",
+        "docs/plan-cam-3d.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-39",
+      "title": "Manual mở rộng — Y1/Y2 độc lập và capability phụ",
+      "current_status": "DEFERRED",
+      "task_kind": "EXTENSION",
+      "depends_on": [
+        "PB-GAP-09",
+        "PB-GAP-28"
+      ],
+      "batch_class": "DEFERRED_OPTION",
+      "draft_can_present": "Option jog Y1/Y2 riêng và manual capability,delta so P13",
+      "completion_gate": "Giữ DEFERRED;P13 jog dầm đôi theo nhóm vẫn active,không ngầm đổi",
+      "canonical_deliverables": [
+        "docs/drafts/v0.1/MANUAL_EXTENDED_REVIEW.md",
+        "docs/plan-manual-extended.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-40",
+      "title": "Hemming / Bottoming / multi-die output",
+      "current_status": "DEFERRED",
+      "task_kind": "EXTENSION",
+      "depends_on": [
+        "PB-GAP-03",
+        "PB-GAP-04",
+        "PB-GAP-08",
+        "PB-GAP-19",
+        "PB-GAP-22",
+        "PB-GAP-28"
+      ],
+      "batch_class": "DEFERRED_OPTION",
+      "draft_can_present": "Option hemming/bottoming/multi-die UI/data/model/capability và plan",
+      "completion_gate": "Giữ DEFERRED;air bending là scope đầu,không dùng model air cho công nghệ khác",
+      "canonical_deliverables": [
+        "docs/drafts/v0.1/SPECIAL_BENDING_REVIEW.md",
+        "docs/plan-special-bending.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-41",
+      "title": "Rà soát lại độ phủ manual và đóng từng khoảng thiếu",
+      "current_status": "PLANNED",
+      "task_kind": "AUDIT",
+      "depends_on": [
+        "PB-GAP-18",
+        "PB-GAP-23",
+        "PB-GAP-27"
+      ],
+      "batch_class": "EXECUTION_EVIDENCE",
+      "draft_can_present": "Closure matrix30 nhóm nguồn/G01–G10,cách chứng minh closed/open/not-applicable",
+      "completion_gate": "Kết luận đóng gap phải dựa kết quả18/23/27 và extension được chọn;không phê duyệt full parity trước",
+      "canonical_deliverables": [
+        "docs/manual-gap-closure.md",
+        "docs/manual-gap-closure.json"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    },
+    {
+      "id": "PB-GAP-42",
+      "title": "Chuẩn bị nghiệm thu máy thật theo phạm vi riêng",
+      "current_status": "SEPARATE_PHASE",
+      "task_kind": "HARDWARE_PLAN",
+      "depends_on": [
+        "PB-GAP-23",
+        "PB-GAP-27",
+        "PB-GAP-28"
+      ],
+      "batch_class": "SEPARATE_PROCEDURE",
+      "draft_can_present": "Khung procedure máy thật,prerequisites,dữ liệu/giới hạn/thứ tự/điều kiện dừng và evidence",
+      "completion_gate": "Procedure cụ thể cần machine/controller/tool/setup và offline results;review plan không cấp quyền chạy máy",
+      "canonical_deliverables": [
+        "docs/plan-hardware-acceptance.md",
+        "docs/hardware-acceptance-prerequisites.md"
+      ],
+      "approval_now": false,
+      "execution_done": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <CopyOutputSymbolsToPublishDirectory>false</CopyOutputSymbolsToPublishDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Pressbrake.Contracts" Version="1.3.5" />
+    <PackageReference Include="Pressbrake.Transport.Smc606Modbus" Version="1.3.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Pressbrake.Application\Pressbrake.Application.csproj" />
+    <ProjectReference Include="..\Pressbrake.Domain\Pressbrake.Domain.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "campaign": "PHASE2_SMC606_CONTROL_AND_AUTOMATION",
+  "updated_at": "2026-12-04",
+  "hardware_authorized": false,
+  "north_star_specs": [
+    "docs/simulation-handoff/01-CONTROL-ARCHITECTURE-FOR-SIMULATION.md",
+    "docs/simulation-handoff/02-ELECTRIC-SERVO-PRESSBRAKE-MECHANICAL-3D-SPEC.md",
+    "docs/decisions/ADR-006-smc606-iec-pulse-servo-architecture.md",
+    "docs/hardware/smc606-iec-capability-playbook.md"
+  ],
+  "modularity_limits": {
+    "max_lines_per_new_code_file": 280,
+    "max_avg_chars_per_line": 115.0,
+    "max_single_line_chars": 180
+  },
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "Baseline v0.2.0 Release & Phase 2 Governance Bootstrap",
+      "status": "DONE",
+      "units": [
+        { "id": "M0-U1", "title": "Fast-forward merge e6/* Machine Settings into main with tag v0.2.0-machine-settings", "repos": ["pressbrake-docs", "repo-contracts", "repo-hardware", "repo-core", "repo-hmi"], "risk": "R2", "status": "DONE", "work_order": "docs/plans/phase2/M0-U1-work-order.md" }
+      ]
+    },
+    {
+      "id": "M1",
+      "title": "Single-Source 16-Slot Register Map, Codegen & Contracts v1.3.0",
+      "status": "DONE",
+      "units": [
+        { "id": "M1-U1", "title": "Author smc606_register_map.json and C#/ST deterministic codegen + drift tests", "repos": ["pressbrake-docs", "repo-contracts", "repo-hardware"], "risk": "R3", "status": "DONE", "work_order": "docs/plans/phase2/M1-U1-work-order.md" },
+        { "id": "M1-U2", "title": "Upgrade Pressbrake.Contracts to v1.3.0 with 16-slot & Robot Handshake DTOs", "repos": ["repo-contracts"], "risk": "R3", "status": "DONE", "work_order": "docs/plans/phase2/M1-U2-work-order.md" },
+        { "id": "M1-U3", "title": "Update Pressbrake.Core 16-slot staging & 5-axis/7-axis/12-axis profile mapping", "repos": ["repo-core"], "risk": "R2", "status": "DONE", "work_order": "docs/plans/phase2/M1-U3-work-order.md" }
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "Live Smc606ModbusTransport, VirtualPlcModbusTwin & Blackbox Flight Recorder",
+      "status": "DONE",
+      "units": [
+        { "id": "M2-U1", "title": "Pure C# Modbus TCP framing client with Leadshine DINT stride-2 & CRC32 verification", "repos": ["repo-hardware"], "risk": "R2", "status": "DONE", "work_order": "docs/plans/phase2/M2-U1-work-order.md" },
+        { "id": "M2-U2", "title": "Loopback VirtualPlcModbusTwin (10-phase FSM + 16-slot + Deterministic FaultInjector)", "repos": ["repo-hardware"], "risk": "R3", "status": "DONE", "work_order": "docs/plans/phase2/M2-U2-work-order.md" },
+        { "id": "M2-U3", "title": "Smc606ModbusTransport ITransport adapter + Core BlackboxFlightRecorder (.jsonl)", "repos": ["repo-hardware", "repo-core"], "risk": "R3", "status": "DONE", "work_order": "docs/plans/phase2/M2-U3-work-order.md" }
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "Industrial SMC606-IEC PLC Firmware (6 Modular ST/LD POUs + PLCopen XML Export)",
+      "status": "DONE",
+      "units": [
+        { "id": "M3-U1", "title": "PLC scaffold, FB_AxisSlotWrapper (MC_Stop anti-184 guard) & POU_01_SafetyGuard", "repos": ["repo-hardware"], "risk": "R3", "status": "DONE", "work_order": "docs/plans/phase2/M3-U1-work-order.md" },
+        { "id": "M3-U2", "title": "POU_02_ScaleAndLatch (4MHz scale + EzLatch homing) & POU_03_BackgaugeAux + CAN0 Crown", "repos": ["repo-hardware"], "risk": "R3", "status": "DONE", "work_order": "docs/plans/phase2/M3-U2-work-order.md" },
+        { "id": "M3-U3", "title": "POU_04_SheetFollowerCam, POU_05_RamCycleAndCell (10-phase + H1-H3) & POU_06_HardwareCommit", "repos": ["repo-hardware"], "risk": "R3", "status": "DONE", "work_order": "docs/plans/phase2/M3-U3-work-order.md" },
+        { "id": "M3-U4", "title": "PLCopen XML exporter script & SMC IEC Studio Offline Simulation verification guide", "repos": ["pressbrake-docs", "repo-hardware"], "risk": "R2", "status": "DONE", "work_order": "docs/plans/phase2/M3-U4-work-order.md" }
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Zero-Debt Consolidation & External 3D Digital Twin Integration",
+      "status": "DONE",
+      "units": [
+        { "id": "M4-U1", "title": "Backend service modular decomposition closing PB-DEBT-06", "repos": ["repo-core"], "risk": "R2", "status": "DONE", "work_order": "docs/plans/phase2/M4-U1-work-order.md" },
+        { "id": "M4-U2", "title": "HMI ViewModel modular decomposition closing PB-DEBT-08", "repos": ["repo-hmi"], "risk": "R2", "status": "DONE", "work_order": "docs/plans/phase2/M4-U2-work-order.md" },
+        { "id": "M4-U3", "title": "Integrate external 3D Machine Simulation engine with 60 FPS 16-slot Telemetry", "repos": ["pressbrake-docs", "repo-hardware", "repo-core", "repo-hmi"], "risk": "R2", "status": "DONE", "work_order": "docs/plans/phase2/M4-U3-work-order.md" },
+        { "id": "M4-U4", "title": "Embed Native OpenGL 3D Pressbrake Twin, Pressbrake-Only Sidecar & In-Controller 3D Machine Settings", "repos": ["pressbrake-docs", "repo-core", "repo-hmi"], "risk": "R2", "status": "DONE", "work_order": "docs/plans/phase2/M4-U4-work-order.md" }
+      ]
+    },
+    {
+      "id": "M5",
+      "title": "Advanced Automation (Sheet Followers, Robot Cell) & Physical Bench H0-H5",
+      "status": "PLANNED",
+      "units": [
+        { "id": "M5-U1", "title": "SheetFollowerCamCalculator, 6-axis Delta-X solver & AngleCheckReHit offline verification", "repos": ["repo-core", "repo-hmi"], "risk": "R2", "status": "PLANNED", "work_order": null },
+        { "id": "M5-U2", "title": "Physical SMC606-IEC cabinet bench verification H0-H2 (requires hardware_authorized=true)", "repos": ["pressbrake-docs", "repo-hardware"], "risk": "R3", "status": "BLOCKED_AWAITING_HW_AUTH", "work_order": null },
+        { "id": "M5-U3", "title": "Full machine load commissioning H3-H5 & physical bend calibration E5", "repos": ["pressbrake-docs", "repo-core"], "risk": "R3", "status": "BLOCKED_AWAITING_HW_AUTH", "work_order": null }
+      ]
+    }
+  ]
+}

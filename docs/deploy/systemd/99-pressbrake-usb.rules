@@ -1,0 +1,7 @@
+# Sample udev rule delegating removable USB mass-storage mount to systemd-mount
+# directly at /var/lib/pressbrake/zones/usb (avoiding symlinks, which FileTransferService rejects!)
+# with strict nodev,nosuid,noexec flags. Pressbrake.Core never invokes mount/sudo/Process.Start.
+ACTION=="add", SUBSYSTEMS=="usb", SUBSYSTEM=="block", ENV{ID_FS_USAGE}=="filesystem", \
+  RUN+="/usr/bin/systemd-mount --no-block --automount=yes --collect -o nodev,nosuid,noexec,uid=pressbrake-core,gid=pressbrake-core,umask=0027 $devnode /var/lib/pressbrake/zones/usb"
+ACTION=="remove", SUBSYSTEMS=="usb", SUBSYSTEM=="block", ENV{ID_FS_USAGE}=="filesystem", \
+  RUN+="/usr/bin/systemd-mount --umount /var/lib/pressbrake/zones/usb"

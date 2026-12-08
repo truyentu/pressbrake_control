@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "project": "pressbrake",
+  "updated_at": "2026-11-22",
+  "workspace_root": "C:\\Users\\Kamira Industries\\Documents\\pressbrake",
+  "repos": [
+    {
+      "id": "repo-contracts",
+      "path": "repo-contracts",
+      "access": "SHARED_READ_ONLY",
+      "outsource_safe": true,
+      "allowed_repo_deps": []
+    },
+    {
+      "id": "repo-core",
+      "path": "repo-core",
+      "access": "OWNER_ONLY_IP",
+      "outsource_safe": false,
+      "allowed_repo_deps": ["repo-contracts"]
+    },
+    {
+      "id": "repo-hmi",
+      "path": "repo-hmi",
+      "access": "OUTSOURCE_SAFE_UI",
+      "outsource_safe": true,
+      "allowed_repo_deps": ["repo-contracts"]
+    },
+    {
+      "id": "repo-hardware",
+      "path": "repo-hardware",
+      "access": "OUTSOURCE_SAFE_HW",
+      "outsource_safe": true,
+      "allowed_repo_deps": ["repo-contracts"]
+    },
+    {
+      "id": "pressbrake-docs",
+      "path": ".",
+      "access": "OWNER_GOVERNANCE",
+      "outsource_safe": false,
+      "allowed_repo_deps": []
+    }
+  ],
+  "allowed_third_party_licenses": ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause"],
+  "forbidden_static_rules": [
+    {
+      "id": "NO_CORE_IN_HMI",
+      "target_repo": "repo-hmi",
+      "forbid_patterns": ["repo-core", "repo-hardware", "Pressbrake.Domain", "Pressbrake.Calculation", "Pressbrake.Storage.Sqlite", "Pressbrake.Simulation.Geometry", "Pressbrake.Transport.Fake"]
+    },
+    {
+      "id": "NO_CORE_IN_HARDWARE",
+      "target_repo": "repo-hardware",
+      "forbid_patterns": ["repo-core", "repo-hmi", "Pressbrake.Domain", "Pressbrake.Calculation", "Pressbrake.Storage.Sqlite", "Pressbrake.Hmi.Avalonia"]
+    },
+    {
+      "id": "NO_LIVE_IO_IN_FAKE_TRANSPORT",
+      "target_path": "repo-hardware/src/Pressbrake.Transport.Fake",
+      "forbid_patterns": ["System.Net.Sockets", "System.IO.Ports", "DllImport", "LibraryImport", "Process.Start"]
+    },
+    {
+      "id": "NO_OS_MOUNT_EXEC_IN_CORE",
+      "target_path": "repo-core/src",
+      "forbid_patterns": ["mount.cifs", "sudo", "Process.Start"]
+    }
+  ],
+  "modules": [
+    {
+      "id": "M-CON",
+      "repo": "repo-contracts",
+      "assembly": "Pressbrake.Contracts",
+      "access": "SHARED_READ_ONLY",
+      "status": "PLANNED_B0",
+      "baselines": ["GAP18-42-BATCH"],
+      "gap_ids": ["PB-GAP-18", "PB-GAP-28"]
+    },
+    {
+      "id": "M-DOM",
+      "repo": "repo-core",
+      "assembly": "Pressbrake.Domain",
+      "access": "OWNER_ONLY_IP",
+      "status": "PLANNED_B1",
+      "baselines": [],
+      "gap_ids": ["PB-GAP-01", "PB-GAP-02", "PB-GAP-03", "PB-GAP-04", "PB-GAP-18", "PB-GAP-25"]
+    },
+    {
+      "id": "M-CALC",
+      "repo": "repo-core",
+      "assembly": "Pressbrake.Calculation",
+      "access": "OWNER_ONLY_IP",
+      "status": "PLANNED_B1",
+      "baselines": [],
+      "gap_ids": ["PB-GAP-19", "PB-GAP-20", "PB-GAP-21", "PB-GAP-22", "PB-GAP-23", "PB-GAP-26"]
+    },
+    {
+      "id": "M-GEO",
+      "repo": "repo-core",
+      "assembly": "Pressbrake.Simulation.Geometry",
+      "access": "OWNER_ONLY_IP",
+      "status": "PLANNED_B1",
+      "baselines": [],
+      "gap_ids": ["PB-GAP-29", "PB-GAP-30", "PB-GAP-38"]
+    },
+    {
+      "id": "M-STOR",
+      "repo": "repo-core",
+      "assembly": "Pressbrake.Storage.Sqlite",
+      "access": "OWNER_ONLY_IP",
+      "status": "PLANNED_B1",
+      "baselines": [],
+      "gap_ids": ["PB-GAP-15", "PB-GAP-16", "PB-GAP-25"]
+    },
+    {
+      "id": "M-APP",
+      "repo": "repo-core",
+      "assembly": "Pressbrake.Application",
+      "access": "OWNER_ONLY_IP",
+      "status": "PLANNED_B1_B3",
+      "baselines": [],
+      "gap_ids": ["PB-GAP-10", "PB-GAP-14", "PB-GAP-15", "PB-GAP-16", "PB-GAP-17", "PB-GAP-18", "PB-GAP-25", "PB-GAP-26"]
+    },
+    {
+      "id": "M-FILE",
+      "repo": "repo-core",
+      "assembly": "Pressbrake.Application",
+      "access": "OWNER_ONLY_IP",
+      "status": "PLANNED_B3",
+      "baselines": [],
+      "gap_ids": ["PB-GAP-11", "PB-GAP-12", "PB-GAP-13", "PB-GAP-25"]
+    },
+    {
+      "id": "M-CORE",
+      "repo": "repo-core",
+      "assembly": "Pressbrake.Core",
+      "access": "OWNER_ONLY_IP",
+      "status": "PLANNED_B1",
+      "baselines": [],
+      "gap_ids": ["PB-GAP-24", "PB-GAP-25", "PB-GAP-26", "PB-GAP-28"]
+    },
+    {
+      "id": "M-HW-SIM",
+      "repo": "repo-hardware",
+      "assembly": "Pressbrake.Transport.Fake",
+      "access": "OUTSOURCE_SAFE_HW",
+      "status": "PLANNED_B1",
+      "baselines": [],
+      "gap_ids": ["PB-GAP-26", "PB-GAP-28"]
+    },
+    {
+      "id": "M-HW-LIVE",
+      "repo": "repo-hardware",
+      "assembly": "Pressbrake.Transport.Smc606Modbus",
+      "access": "OUTSOURCE_SAFE_HW",
+      "status": "RESERVED_BRANCH_3",
+      "baselines": [],
+      "gap_ids": ["PB-GAP-28", "PB-GAP-42"]
+    },
+    {
+      "id": "M-HMI-SHELL",
+      "repo": "repo-hmi",
+      "assembly": "Pressbrake.Hmi.Avalonia",
+      "access": "OUTSOURCE_SAFE_UI",
+      "status": "PLANNED_B2_B3",
+      "baselines": ["NAV-MENU", "PB11", "PB11-P1", "PB11-P2", "PB11-P3", "PB11-P4", "PB11-P5", "PB11-P6", "PB11-CLOCK"],
+      "gap_ids": ["PB-GAP-05", "PB-GAP-06", "PB-GAP-07", "PB-GAP-24", "PB-GAP-25"]
+    },
+    {
+      "id": "M-HMI-OPS",
+      "repo": "repo-hmi",
+      "assembly": "Pressbrake.Hmi.Avalonia",
+      "access": "OUTSOURCE_SAFE_UI",
+      "status": "PLANNED_B2",
+      "baselines": ["PB01", "PB02", "PB02-PART-MENU", "PB03", "PB04", "PB05", "PB06", "PB07", "PB07-CUSTOM", "PB08", "PB09", "PB10", "PB12"],
+      "gap_ids": ["PB-GAP-01", "PB-GAP-02", "PB-GAP-03", "PB-GAP-04", "PB-GAP-07", "PB-GAP-08", "PB-GAP-09", "PB-GAP-10", "PB-GAP-25", "PB-GAP-26"]
+    },
+    {
+      "id": "M-HMI-SVC",
+      "repo": "repo-hmi",
+      "assembly": "Pressbrake.Hmi.Avalonia",
+      "access": "OUTSOURCE_SAFE_UI",
+      "status": "PLANNED_B2_B3",
+      "baselines": ["TRANSFER", "BACKUP-RESTORE", "INFORMATION", "STATISTICS", "SERVICE-LOGS", "PARAMETERS-QUIT"],
+      "gap_ids": ["PB-GAP-11", "PB-GAP-12", "PB-GAP-13", "PB-GAP-14", "PB-GAP-15", "PB-GAP-16", "PB-GAP-17", "PB-GAP-25"]
+    },
+    {
+      "id": "M-DOC",
+      "repo": "pressbrake-docs",
+      "assembly": null,
+      "access": "OWNER_GOVERNANCE",
+      "status": "ACTIVE",
+      "baselines": ["GAP18-42-BATCH"],
+      "gap_ids": ["PB-GAP-27", "PB-GAP-41", "PB-GAP-31", "PB-GAP-32", "PB-GAP-33", "PB-GAP-34", "PB-GAP-35", "PB-GAP-36", "PB-GAP-37", "PB-GAP-39", "PB-GAP-40"]
+    }
+  ]
+}

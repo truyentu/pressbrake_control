@@ -1,0 +1,308 @@
+{
+  "status": "DRAFT_CLOSURE_PROTOCOL_NOT_AUDIT_RESULT",
+  "full_manual_parity": false,
+  "source_groups": [
+    {
+      "id": "CT-NAV-001",
+      "title": "Điều hướng chung, menu và thanh trạng thái",
+      "source": "docs/ui-reference/screens/CT-NAV-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-INPUT-001",
+      "title": "Bàn phím số, chọn giá trị và Copy to all",
+      "source": "docs/ui-reference/screens/CT-INPUT-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-STATUS-001",
+      "title": "Machine Status, trace và beam trace",
+      "source": "docs/ui-reference/screens/CT-STATUS-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-PREF-001",
+      "title": "User Preferences và bố trí giao diện",
+      "source": "docs/ui-reference/screens/CT-PREF-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-MAT-001",
+      "title": "Thư viện vật liệu và bảng bù vật liệu",
+      "source": "docs/ui-reference/screens/CT-MAT-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-MANUAL-001",
+      "title": "Di chuyển trục thủ công và trục liên kết",
+      "source": "docs/ui-reference/screens/CT-MANUAL-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-SERVICE-001",
+      "title": "Service, Information và Parameter Page được nhắc trong sơ đồ",
+      "source": "docs/ui-reference/screens/CT-SERVICE-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-TRANSFER-001",
+      "title": "Transfer theo gói import/export",
+      "source": "docs/ui-reference/screens/CT-TRANSFER-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-STATS-001",
+      "title": "Statistics / Counters",
+      "source": "docs/ui-reference/screens/CT-STATS-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-BACKUP-001",
+      "title": "Backup / Restore tham số máy",
+      "source": "docs/ui-reference/screens/CT-BACKUP-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-NUM-001",
+      "title": "Bend Numerical: màn hình làm việc chính và lập trình dạng số",
+      "source": "docs/ui-reference/screens/CT-NUM-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-ATTR-001",
+      "title": "Bending Attributes, step bending và các chế độ bend đặc biệt",
+      "source": "docs/ui-reference/screens/CT-ATTR-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-PUNCH-001",
+      "title": "Thư viện punch: xem, sửa, lưu và thay thế",
+      "source": "docs/ui-reference/screens/CT-PUNCH-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-DIE-001",
+      "title": "Thư viện die: hình học, tải theo góc và hemming",
+      "source": "docs/ui-reference/screens/CT-DIE-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-PROFILE-001",
+      "title": "Tạo profile 2D: TouchProfile, L-Alpha, U-W và nhiều section",
+      "source": "docs/ui-reference/screens/CT-PROFILE-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-SEQUENCE-001",
+      "title": "Thứ tự chấn và Simulation Criteria",
+      "source": "docs/ui-reference/screens/CT-SEQUENCE-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-BEND2D-001",
+      "title": "Bend 2D và thao tác/hướng cữ theo từng bend",
+      "source": "docs/ui-reference/screens/CT-BEND2D-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-BENDLIST-001",
+      "title": "Bảng danh sách bend và các tính năng VisiTouch mở rộng",
+      "source": "docs/ui-reference/screens/CT-BENDLIST-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-RUN-001",
+      "title": "Trạng thái Index / Position / Ready và lặp bước",
+      "source": "docs/ui-reference/screens/CT-RUN-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-CORR-001",
+      "title": "Bù góc, Y1/Y2, pinch point, chiều dày và cữ",
+      "source": "docs/ui-reference/screens/CT-CORR-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-PARTS-001",
+      "title": "Menu Part, New, Save, Save as và Load",
+      "source": "docs/ui-reference/screens/CT-PARTS-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-FILES-001",
+      "title": "File management: import, export, move và thư mục",
+      "source": "docs/ui-reference/screens/CT-FILES-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-GROUP-001",
+      "title": "Group: danh sách part theo thứ tự",
+      "source": "docs/ui-reference/screens/CT-GROUP-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-BATCH-001",
+      "title": "Batch: số lượng, tạm ngắt và tiếp tục",
+      "source": "docs/ui-reference/screens/CT-BATCH-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-STATION-001",
+      "title": "Station management và Advanced tools",
+      "source": "docs/ui-reference/screens/CT-STATION-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-AIDS-001",
+      "title": "Bending aids A/H và sheet support",
+      "source": "docs/ui-reference/screens/CT-AIDS-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-HANDWHEEL-001",
+      "title": "Handwheel, Teach và Bend No Axis",
+      "source": "docs/ui-reference/screens/CT-HANDWHEEL-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-SLANT-001",
+      "title": "Slanted bend và template A-B-C",
+      "source": "docs/ui-reference/screens/CT-SLANT-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-VIEW3D-001",
+      "title": "3D Viewer và ảnh CAM theo bend",
+      "source": "docs/ui-reference/screens/CT-VIEW3D-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    },
+    {
+      "id": "CT-ALARM-001",
+      "title": "Thông báo, warning và danh mục lỗi",
+      "source": "docs/ui-reference/screens/CT-ALARM-001.md",
+      "state": "NOT_AUDITED_PRODUCT",
+      "evidence": [],
+      "historical_audit_date": "2026-11-09"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G01",
+      "title": "Thư viện vật liệu chưa đủ thao tác",
+      "state": "OPEN_EVIDENCE_REQUIRED",
+      "evidence": []
+    },
+    {
+      "id": "G02",
+      "title": "Các trang Service và trao đổi dữ liệu mới có đường vào",
+      "state": "OPEN_EVIDENCE_REQUIRED",
+      "evidence": []
+    },
+    {
+      "id": "G03",
+      "title": "Quản lý file còn thiếu nhánh mở rộng",
+      "state": "OPEN_EVIDENCE_REQUIRED",
+      "evidence": []
+    },
+    {
+      "id": "G04",
+      "title": "Chày/cối chưa bao phủ hết trường và nghiệp vụ nguồn",
+      "state": "OPEN_EVIDENCE_REQUIRED",
+      "evidence": []
+    },
+    {
+      "id": "G05",
+      "title": "Góc–độ sâu, lực, crowning và bù vẫn là mẫu",
+      "state": "OPEN_EVIDENCE_REQUIRED",
+      "evidence": []
+    },
+    {
+      "id": "G06",
+      "title": "Preferences còn nhiều lựa chọn và nhãn chưa chốt",
+      "state": "OPEN_EVIDENCE_REQUIRED",
+      "evidence": []
+    },
+    {
+      "id": "G07",
+      "title": "Một số control Numerical và Manual chưa có đủ nghĩa",
+      "state": "OPEN_EVIDENCE_REQUIRED",
+      "evidence": []
+    },
+    {
+      "id": "G08",
+      "title": "Messages còn wizard, hình No Axis và dữ liệu vận hành",
+      "state": "OPEN_EVIDENCE_REQUIRED",
+      "evidence": []
+    },
+    {
+      "id": "G09",
+      "title": "Các chức năng đồ họa và tùy chọn OEM chưa được dựng đầy đủ",
+      "state": "OPEN_EVIDENCE_REQUIRED",
+      "evidence": []
+    },
+    {
+      "id": "G10",
+      "title": "Các bản thiết kế chưa tạo thành ứng dụng tích hợp",
+      "state": "OPEN_EVIDENCE_REQUIRED",
+      "evidence": []
+    }
+  ]
+}

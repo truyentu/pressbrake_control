@@ -1,0 +1,539 @@
+{
+  "schema_version": 2,
+  "scope": "Source-derived catalogue v0.1; no product implementation approval",
+  "source": "R01",
+  "pdf": "../references/manuals/cybtouch-v16.pdf",
+  "pdf_sha256": "AC02C5BCF1E370F368A8852103F0DA98CB2A8D6EBF16EB10484680DD5879E5D4",
+  "families": [
+    {
+      "screen_id": "CT-NAV-001",
+      "spec": "screens/CT-NAV-001.md",
+      "pdf_pages": [
+        10,
+        11,
+        12,
+        13,
+        32
+      ],
+      "images": [
+        "R01-X00043",
+        "R01-X00045"
+      ]
+    },
+    {
+      "screen_id": "CT-INPUT-001",
+      "spec": "screens/CT-INPUT-001.md",
+      "pdf_pages": [
+        29,
+        31,
+        33,
+        34,
+        37,
+        43,
+        63
+      ],
+      "images": [
+        "R01-X00338",
+        "R01-X00392",
+        "R01-X00393",
+        "R01-X00328",
+        "R01-X00477",
+        "R01-X00736"
+      ]
+    },
+    {
+      "screen_id": "CT-STATUS-001",
+      "spec": "screens/CT-STATUS-001.md",
+      "pdf_pages": [
+        13,
+        17
+      ],
+      "images": [
+        "R01-X00064",
+        "R01-X00113",
+        "R01-X00114"
+      ]
+    },
+    {
+      "screen_id": "CT-PREF-001",
+      "spec": "screens/CT-PREF-001.md",
+      "pdf_pages": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "images": [
+        "R01-X00080",
+        "R01-X00131",
+        "R01-X00134",
+        "R01-X00146",
+        "R01-X00155"
+      ]
+    },
+    {
+      "screen_id": "CT-MAT-001",
+      "spec": "screens/CT-MAT-001.md",
+      "pdf_pages": [
+        15,
+        16,
+        33
+      ],
+      "images": [
+        "R01-X00094",
+        "R01-X00105",
+        "R01-X00328"
+      ]
+    },
+    {
+      "screen_id": "CT-MANUAL-001",
+      "spec": "screens/CT-MANUAL-001.md",
+      "pdf_pages": [
+        22
+      ],
+      "images": [
+        "R01-X00161"
+      ]
+    },
+    {
+      "screen_id": "CT-SERVICE-001",
+      "spec": "screens/CT-SERVICE-001.md",
+      "pdf_pages": [
+        11,
+        23
+      ],
+      "images": [
+        "R01-X00036",
+        "R01-X00182"
+      ]
+    },
+    {
+      "screen_id": "CT-TRANSFER-001",
+      "spec": "screens/CT-TRANSFER-001.md",
+      "pdf_pages": [
+        13,
+        24,
+        25,
+        26
+      ],
+      "images": [
+        "R01-X00189",
+        "R01-X00221",
+        "R01-X00223",
+        "R01-X00224"
+      ]
+    },
+    {
+      "screen_id": "CT-STATS-001",
+      "spec": "screens/CT-STATS-001.md",
+      "pdf_pages": [
+        27
+      ],
+      "images": [
+        "R01-X00229"
+      ]
+    },
+    {
+      "screen_id": "CT-BACKUP-001",
+      "spec": "screens/CT-BACKUP-001.md",
+      "pdf_pages": [
+        28
+      ],
+      "images": [
+        "R01-X00235"
+      ]
+    },
+    {
+      "screen_id": "CT-NUM-001",
+      "spec": "screens/CT-NUM-001.md",
+      "pdf_pages": [
+        19,
+        29,
+        30,
+        31,
+        32,
+        57,
+        60,
+        62,
+        65,
+        66
+      ],
+      "images": [
+        "R01-X00246",
+        "R01-X00249",
+        "R01-X00285",
+        "R01-X00689"
+      ]
+    },
+    {
+      "screen_id": "CT-ATTR-001",
+      "spec": "screens/CT-ATTR-001.md",
+      "pdf_pages": [
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "images": [
+        "R01-X00328",
+        "R01-X00335",
+        "R01-X00338",
+        "R01-X00373"
+      ]
+    },
+    {
+      "screen_id": "CT-PUNCH-001",
+      "spec": "screens/CT-PUNCH-001.md",
+      "pdf_pages": [
+        38,
+        39,
+        40,
+        41,
+        45
+      ],
+      "images": [
+        "R01-X00401",
+        "R01-X00402",
+        "R01-X00428",
+        "R01-X00433",
+        "R01-X00440"
+      ]
+    },
+    {
+      "screen_id": "CT-DIE-001",
+      "spec": "screens/CT-DIE-001.md",
+      "pdf_pages": [
+        42,
+        43,
+        44,
+        45
+      ],
+      "images": [
+        "R01-X00449",
+        "R01-X00448",
+        "R01-X00473",
+        "R01-X00479",
+        "R01-X00476",
+        "R01-X00477"
+      ]
+    },
+    {
+      "screen_id": "CT-PROFILE-001",
+      "spec": "screens/CT-PROFILE-001.md",
+      "pdf_pages": [
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "images": [
+        "R01-X00511",
+        "R01-X00532",
+        "R01-X00568",
+        "R01-X00575",
+        "R01-X00576",
+        "R01-X00586"
+      ]
+    },
+    {
+      "screen_id": "CT-SEQUENCE-001",
+      "spec": "screens/CT-SEQUENCE-001.md",
+      "pdf_pages": [
+        51,
+        52,
+        53,
+        54
+      ],
+      "images": [
+        "R01-X00593",
+        "R01-X00610",
+        "R01-X00606",
+        "R01-X00617",
+        "R01-X00618",
+        "R01-X00623"
+      ]
+    },
+    {
+      "screen_id": "CT-BEND2D-001",
+      "spec": "screens/CT-BEND2D-001.md",
+      "pdf_pages": [
+        55,
+        56,
+        58,
+        59
+      ],
+      "images": [
+        "R01-X00636",
+        "R01-X00634",
+        "R01-X00637",
+        "R01-X00648",
+        "R01-X00649",
+        "R01-X00671",
+        "R01-X00673",
+        "R01-X00683",
+        "R01-X00684"
+      ]
+    },
+    {
+      "screen_id": "CT-BENDLIST-001",
+      "spec": "screens/CT-BENDLIST-001.md",
+      "pdf_pages": [
+        20,
+        21,
+        57
+      ],
+      "images": [
+        "R01-X00152",
+        "R01-X00146",
+        "R01-X00660"
+      ]
+    },
+    {
+      "screen_id": "CT-RUN-001",
+      "spec": "screens/CT-RUN-001.md",
+      "pdf_pages": [
+        29,
+        32,
+        36,
+        61
+      ],
+      "images": [
+        "R01-X00689",
+        "R01-X00373"
+      ]
+    },
+    {
+      "screen_id": "CT-CORR-001",
+      "spec": "screens/CT-CORR-001.md",
+      "pdf_pages": [
+        37,
+        62,
+        63,
+        64
+      ],
+      "images": [
+        "R01-X00715",
+        "R01-X00736",
+        "R01-X00749"
+      ]
+    },
+    {
+      "screen_id": "CT-PARTS-001",
+      "spec": "screens/CT-PARTS-001.md",
+      "pdf_pages": [
+        65,
+        66,
+        69
+      ],
+      "images": [
+        "R01-X00756",
+        "R01-X00758",
+        "R01-X00777",
+        "R01-X00778"
+      ]
+    },
+    {
+      "screen_id": "CT-FILES-001",
+      "spec": "screens/CT-FILES-001.md",
+      "pdf_pages": [
+        67,
+        68,
+        69
+      ],
+      "images": [
+        "R01-X00787",
+        "R01-X00801",
+        "R01-X00799",
+        "R01-X00805"
+      ]
+    },
+    {
+      "screen_id": "CT-GROUP-001",
+      "spec": "screens/CT-GROUP-001.md",
+      "pdf_pages": [
+        70
+      ],
+      "images": [
+        "R01-X00808"
+      ]
+    },
+    {
+      "screen_id": "CT-BATCH-001",
+      "spec": "screens/CT-BATCH-001.md",
+      "pdf_pages": [
+        71,
+        72
+      ],
+      "images": [
+        "R01-X00812",
+        "R01-X00815",
+        "R01-X00817",
+        "R01-X00821"
+      ]
+    },
+    {
+      "screen_id": "CT-STATION-001",
+      "spec": "screens/CT-STATION-001.md",
+      "pdf_pages": [
+        73,
+        74
+      ],
+      "images": [
+        "R01-X00825",
+        "R01-X00842"
+      ]
+    },
+    {
+      "screen_id": "CT-AIDS-001",
+      "spec": "screens/CT-AIDS-001.md",
+      "pdf_pages": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "images": [
+        "R01-X00849",
+        "R01-X00858",
+        "R01-X00860",
+        "R01-X00863",
+        "R01-X00864",
+        "R01-X00867",
+        "R01-X00872",
+        "R01-X00884",
+        "R01-X00888",
+        "R01-X00891",
+        "R01-X00896"
+      ]
+    },
+    {
+      "screen_id": "CT-HANDWHEEL-001",
+      "spec": "screens/CT-HANDWHEEL-001.md",
+      "pdf_pages": [
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "images": [
+        "R01-X00904",
+        "R01-X00901",
+        "R01-X00913",
+        "R01-X00923",
+        "R01-X00926",
+        "R01-X00927",
+        "R01-X00928",
+        "R01-X00934",
+        "R01-X00935"
+      ]
+    },
+    {
+      "screen_id": "CT-SLANT-001",
+      "spec": "screens/CT-SLANT-001.md",
+      "pdf_pages": [
+        86,
+        87
+      ],
+      "images": [
+        "R01-X00944",
+        "R01-X00945",
+        "R01-X00942",
+        "R01-X00943",
+        "R01-X00950",
+        "R01-X00949",
+        "R01-X00957"
+      ]
+    },
+    {
+      "screen_id": "CT-VIEW3D-001",
+      "spec": "screens/CT-VIEW3D-001.md",
+      "pdf_pages": [
+        88,
+        89
+      ],
+      "images": [
+        "R01-X00962",
+        "R01-X00965",
+        "R01-X00966",
+        "R01-X00967"
+      ]
+    },
+    {
+      "screen_id": "CT-ALARM-001",
+      "spec": "screens/CT-ALARM-001.md",
+      "pdf_pages": [
+        19,
+        36,
+        71,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "images": [
+        "R01-X00134",
+        "R01-X00373"
+      ]
+    }
+  ],
+  "legacy_pilot": {
+    "scope": "Packaging example only; not a complete UI catalogue",
+    "screen_id": "CT-NAV-001",
+    "source_pdf": "../references/manuals/cybtouch-v16.pdf",
+    "source_pdf_sha256": "AC02C5BCF1E370F368A8852103F0DA98CB2A8D6EBF16EB10484680DD5879E5D4",
+    "source_version": "V1.6 January 2024",
+    "pdf_page_1based": 12,
+    "pdf_page_index_0based": 11,
+    "printed_page_label": "13/97",
+    "section": "GENERAL NAVIGATION",
+    "bbox_coordinate_system": "PDF points, top-left origin, x right, y down",
+    "page_render": {
+      "image": "assets/pages/R01/pdf-012.png",
+      "dpi": 144,
+      "sha256": "40153BCAEFFCD147CF657E3D7DBB5A5FDD410286F42808C87E466BEAA4E4CEB9"
+    },
+    "screenshots": [
+      {
+        "state": "base",
+        "image": "assets/crops/CT-NAV-001-base.png",
+        "method": "embedded-image exported as PNG without enlargement",
+        "pdf_image_xref": 43,
+        "bbox_pdf_points": [
+          192.0,
+          123.44998168945312,
+          503.79998779296875,
+          298.5999755859375
+        ],
+        "pixel_width": 952,
+        "pixel_height": 535,
+        "sha256": "417DB1F67404BACA525578F88AC6A6C36157F6E3609B4DABFC3B86E6B893D59D"
+      },
+      {
+        "state": "context-menu-open",
+        "image": "assets/crops/CT-NAV-001-menu.png",
+        "method": "embedded-image exported as PNG without enlargement",
+        "pdf_image_xref": 45,
+        "bbox_pdf_points": [
+          192.0,
+          382.9199523925781,
+          503.79998779296875,
+          558.0699462890625
+        ],
+        "pixel_width": 866,
+        "pixel_height": 486,
+        "sha256": "7ED752F10EFA975C3D7C4807334518A057FA26D88BE2A8A7CC4F9518501A47EF"
+      }
+    ]
+  }
+}

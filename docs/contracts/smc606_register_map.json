@@ -1,0 +1,1109 @@
+{
+  "schema_version": 1,
+  "schema_id": "SMC606_REGISTER_MAP/1",
+  "hardware_authorized": false,
+  "schema_fingerprint_crc32": 3892214400,
+  "schema_fingerprint_crc32_hex": "0xE7FE7A80",
+  "protocol": {
+    "magic_header": 1346516528,
+    "magic_header_hex": "0x50423630",
+    "modbus_word_base_0": 10000,
+    "modbus_hmi_base_1": 10001,
+    "dds_stride_words": 2,
+    "dds_min_index": 0,
+    "dds_max_index": 4999,
+    "max_modbus_words_per_frame": 120,
+    "max_dints_per_frame": 60,
+    "dint_word_order": "LowWordFirst"
+  },
+  "slots": [
+    "Y1",
+    "Y2",
+    "X",
+    "R",
+    "Z1",
+    "Z2",
+    "CROWN",
+    "X2",
+    "R2",
+    "SF1",
+    "SF2",
+    "Y3",
+    "Y4",
+    "AUX1",
+    "AUX2",
+    "AUX3"
+  ],
+  "regions": [
+    {
+      "name": "SystemHeader",
+      "start_dds": 0,
+      "end_dds": 63,
+      "direction": "Bidirectional",
+      "st_prefix": "REGION_SYS_HEADER",
+      "fields": [
+        {
+          "name": "MagicHeader",
+          "dds": 0,
+          "count": 1,
+          "st": "DDS_MAGIC_HEADER",
+          "unit": "magic"
+        },
+        {
+          "name": "MapSchemaVersion",
+          "dds": 1,
+          "count": 1,
+          "st": "DDS_MAP_SCHEMA_VERSION",
+          "unit": "version"
+        },
+        {
+          "name": "BootCounter",
+          "dds": 2,
+          "count": 1,
+          "st": "DDS_BOOT_COUNTER",
+          "unit": "count"
+        },
+        {
+          "name": "CoreHeartbeatSeq",
+          "dds": 3,
+          "count": 1,
+          "st": "DDS_CORE_HEARTBEAT_SEQ",
+          "unit": "seq"
+        },
+        {
+          "name": "PlcAckSeq",
+          "dds": 4,
+          "count": 1,
+          "st": "DDS_PLC_ACK_SEQ",
+          "unit": "seq"
+        },
+        {
+          "name": "CyclePhaseCode",
+          "dds": 5,
+          "count": 1,
+          "st": "DDS_CYCLE_PHASE_CODE",
+          "unit": "enum"
+        },
+        {
+          "name": "SubPhaseCode",
+          "dds": 6,
+          "count": 1,
+          "st": "DDS_SUB_PHASE_CODE",
+          "unit": "enum"
+        },
+        {
+          "name": "TriggerModeCode",
+          "dds": 7,
+          "count": 1,
+          "st": "DDS_TRIGGER_MODE_CODE",
+          "unit": "enum"
+        },
+        {
+          "name": "PedalStateCode",
+          "dds": 8,
+          "count": 1,
+          "st": "DDS_PEDAL_STATE_CODE",
+          "unit": "enum"
+        },
+        {
+          "name": "SafetyFlags",
+          "dds": 9,
+          "count": 1,
+          "st": "DDS_SAFETY_FLAGS",
+          "unit": "bitmask"
+        },
+        {
+          "name": "AutomationHandshakeBits",
+          "dds": 10,
+          "count": 1,
+          "st": "DDS_AUTOMATION_HANDSHAKE_BITS",
+          "unit": "bitmask"
+        },
+        {
+          "name": "ActiveFaultBitmask",
+          "dds": 11,
+          "count": 1,
+          "st": "DDS_ACTIVE_FAULT_BITMASK",
+          "unit": "bitmask"
+        },
+        {
+          "name": "Y1Y2SkewNm",
+          "dds": 12,
+          "count": 1,
+          "st": "DDS_Y1Y2_SKEW_NM",
+          "unit": "nm"
+        },
+        {
+          "name": "TelemetryFrameSeqHead",
+          "dds": 13,
+          "count": 1,
+          "st": "DDS_TELEMETRY_FRAME_SEQ_HEAD",
+          "unit": "seq"
+        },
+        {
+          "name": "SchemaFingerprintCrc32",
+          "dds": 14,
+          "count": 1,
+          "st": "DDS_SCHEMA_FINGERPRINT_CRC32",
+          "unit": "crc32"
+        },
+        {
+          "name": "HostCmdCode",
+          "dds": 15,
+          "count": 1,
+          "st": "DDS_HOST_CMD_CODE",
+          "unit": "enum"
+        },
+        {
+          "name": "HostCmdSeq",
+          "dds": 16,
+          "count": 1,
+          "st": "DDS_HOST_CMD_SEQ",
+          "unit": "seq"
+        },
+        {
+          "name": "HostCmdParam0",
+          "dds": 17,
+          "count": 1,
+          "st": "DDS_HOST_CMD_PARAM0",
+          "unit": "raw"
+        },
+        {
+          "name": "HostCmdParam1",
+          "dds": 18,
+          "count": 1,
+          "st": "DDS_HOST_CMD_PARAM1",
+          "unit": "raw"
+        },
+        {
+          "name": "HostSimPedalCode",
+          "dds": 19,
+          "count": 1,
+          "st": "DDS_HOST_SIM_PEDAL_CODE",
+          "unit": "enum"
+        },
+        {
+          "name": "HostSimRobotBits",
+          "dds": 20,
+          "count": 1,
+          "st": "DDS_HOST_SIM_ROBOT_BITS",
+          "unit": "bitmask"
+        },
+        {
+          "name": "HostCmdResultCode",
+          "dds": 21,
+          "count": 1,
+          "st": "DDS_HOST_CMD_RESULT_CODE",
+          "unit": "enum"
+        },
+        {
+          "name": "PlcMonoMs",
+          "dds": 22,
+          "count": 1,
+          "st": "DDS_PLC_MONO_MS",
+          "unit": "ms"
+        }
+      ]
+    },
+    {
+      "name": "AxisTelemetry",
+      "start_dds": 64,
+      "end_dds": 192,
+      "direction": "PlcToPc",
+      "st_prefix": "REGION_AXIS_TELEM",
+      "slots_start_dds": 64,
+      "slots_end_dds": 191,
+      "slot_stride_dints": 8,
+      "slot_fields": [
+        {
+          "name": "CmdPosUm",
+          "offset": 0,
+          "st": "AXIS_OFF_CMD_POS_UM",
+          "unit": "um"
+        },
+        {
+          "name": "ActPosUm",
+          "offset": 1,
+          "st": "AXIS_OFF_ACT_POS_UM",
+          "unit": "um"
+        },
+        {
+          "name": "MotorEquivUm",
+          "offset": 2,
+          "st": "AXIS_OFF_MOTOR_EQUIV_UM",
+          "unit": "um"
+        },
+        {
+          "name": "ActVelUmS",
+          "offset": 3,
+          "st": "AXIS_OFF_ACT_VEL_UM_S",
+          "unit": "um/s"
+        },
+        {
+          "name": "ActTorquePermille",
+          "offset": 4,
+          "st": "AXIS_OFF_ACT_TORQUE_PERMILLE",
+          "unit": "permille"
+        },
+        {
+          "name": "AxisStateCode",
+          "offset": 5,
+          "st": "AXIS_OFF_AXIS_STATE_CODE",
+          "unit": "enum"
+        },
+        {
+          "name": "AxisErrorCode",
+          "offset": 6,
+          "st": "AXIS_OFF_AXIS_ERROR_CODE",
+          "unit": "code"
+        },
+        {
+          "name": "SlotFlags",
+          "offset": 7,
+          "st": "AXIS_OFF_SLOT_FLAGS",
+          "unit": "bitmask"
+        }
+      ],
+      "fields": [
+        {
+          "name": "AxisTelemetryBase",
+          "dds": 64,
+          "count": 128,
+          "st": "DDS_AXIS_TELEMETRY_BASE",
+          "unit": "slot_array"
+        },
+        {
+          "name": "TelemetryFrameSeqTail",
+          "dds": 192,
+          "count": 1,
+          "st": "DDS_TELEMETRY_FRAME_SEQ_TAIL",
+          "unit": "seq"
+        }
+      ]
+    },
+    {
+      "name": "ActiveStepRecipe",
+      "start_dds": 300,
+      "end_dds": 459,
+      "direction": "PcToPlcStopped",
+      "st_prefix": "REGION_STEP_RECIPE",
+      "fields": [
+        {
+          "name": "RecipeSeqId",
+          "dds": 300,
+          "count": 1,
+          "st": "DDS_RECIPE_SEQ_ID",
+          "unit": "seq"
+        },
+        {
+          "name": "RecipeExpectedCrc32",
+          "dds": 301,
+          "count": 1,
+          "st": "DDS_RECIPE_EXPECTED_CRC32",
+          "unit": "crc32"
+        },
+        {
+          "name": "RecipeTriggerMode",
+          "dds": 302,
+          "count": 1,
+          "st": "DDS_RECIPE_TRIGGER_MODE",
+          "unit": "enum"
+        },
+        {
+          "name": "RecipeMuteYUm",
+          "dds": 303,
+          "count": 1,
+          "st": "DDS_RECIPE_MUTE_Y_UM",
+          "unit": "um"
+        },
+        {
+          "name": "RecipePinchPointYUm",
+          "dds": 304,
+          "count": 1,
+          "st": "DDS_RECIPE_PINCH_POINT_Y_UM",
+          "unit": "um"
+        },
+        {
+          "name": "RecipePinchPauseEnable",
+          "dds": 305,
+          "count": 1,
+          "st": "DDS_RECIPE_PINCH_PAUSE_ENABLE",
+          "unit": "bool_dint"
+        },
+        {
+          "name": "RecipeBackgaugeRetractXUm",
+          "dds": 306,
+          "count": 1,
+          "st": "DDS_RECIPE_BACKGAUGE_RETRACT_X_UM",
+          "unit": "um"
+        },
+        {
+          "name": "RecipePressSpeedUmS",
+          "dds": 307,
+          "count": 1,
+          "st": "DDS_RECIPE_PRESS_SPEED_UM_S",
+          "unit": "um/s"
+        },
+        {
+          "name": "RecipeDwellMs",
+          "dds": 308,
+          "count": 1,
+          "st": "DDS_RECIPE_DWELL_MS",
+          "unit": "ms"
+        },
+        {
+          "name": "RecipeDecompDistUm",
+          "dds": 309,
+          "count": 1,
+          "st": "DDS_RECIPE_DECOMP_DIST_UM",
+          "unit": "um"
+        },
+        {
+          "name": "RecipeDecompSpeedUmS",
+          "dds": 310,
+          "count": 1,
+          "st": "DDS_RECIPE_DECOMP_SPEED_UM_S",
+          "unit": "um/s"
+        },
+        {
+          "name": "RecipeReturnYUm",
+          "dds": 311,
+          "count": 1,
+          "st": "DDS_RECIPE_RETURN_Y_UM",
+          "unit": "um"
+        },
+        {
+          "name": "RecipeTorqueLimitPermille",
+          "dds": 312,
+          "count": 1,
+          "st": "DDS_RECIPE_TORQUE_LIMIT_PERMILLE",
+          "unit": "permille"
+        },
+        {
+          "name": "RecipeSheetThicknessUm",
+          "dds": 313,
+          "count": 1,
+          "st": "DDS_RECIPE_SHEET_THICKNESS_UM",
+          "unit": "um"
+        },
+        {
+          "name": "RecipeDieVOpeningUm",
+          "dds": 314,
+          "count": 1,
+          "st": "DDS_RECIPE_DIE_V_OPENING_UM",
+          "unit": "um"
+        },
+        {
+          "name": "RecipeOptionFlags",
+          "dds": 315,
+          "count": 1,
+          "st": "DDS_RECIPE_OPTION_FLAGS",
+          "unit": "bitmask"
+        },
+        {
+          "name": "RecipeTargetPosUmBase",
+          "dds": 316,
+          "count": 16,
+          "st": "DDS_RECIPE_TARGET_POS_UM_BASE",
+          "unit": "um"
+        },
+        {
+          "name": "RecipeCommitCmdSeq",
+          "dds": 459,
+          "count": 1,
+          "st": "DDS_RECIPE_COMMIT_CMD_SEQ",
+          "unit": "seq"
+        }
+      ]
+    },
+    {
+      "name": "MachineConfigStaging",
+      "start_dds": 500,
+      "end_dds": 755,
+      "direction": "PcToPlcStoppedService",
+      "st_prefix": "REGION_CFG_STAGING",
+      "fields": [
+        {
+          "name": "ConfigRevision",
+          "dds": 500,
+          "count": 1,
+          "st": "DDS_CONFIG_REVISION",
+          "unit": "rev"
+        },
+        {
+          "name": "ConfigExpectedCrc32",
+          "dds": 501,
+          "count": 1,
+          "st": "DDS_CONFIG_EXPECTED_CRC32",
+          "unit": "crc32"
+        },
+        {
+          "name": "ConfigRehomeRequired",
+          "dds": 502,
+          "count": 1,
+          "st": "DDS_CONFIG_REHOME_REQUIRED",
+          "unit": "bool_dint"
+        },
+        {
+          "name": "ConfigPayloadDintCount",
+          "dds": 503,
+          "count": 1,
+          "st": "DDS_CONFIG_PAYLOAD_DINT_COUNT",
+          "unit": "count"
+        },
+        {
+          "name": "ConfigPayloadDintsBase",
+          "dds": 504,
+          "count": 240,
+          "st": "DDS_CONFIG_PAYLOAD_DINTS_BASE",
+          "unit": "dint"
+        },
+        {
+          "name": "ConfigCommitCmdSeq",
+          "dds": 744,
+          "count": 1,
+          "st": "DDS_CONFIG_COMMIT_CMD_SEQ",
+          "unit": "seq"
+        },
+        {
+          "name": "ConfigReadbackActiveRevision",
+          "dds": 753,
+          "count": 1,
+          "st": "DDS_CONFIG_READBACK_ACTIVE_REVISION",
+          "unit": "rev"
+        },
+        {
+          "name": "ConfigReadbackActiveCrc32",
+          "dds": 754,
+          "count": 1,
+          "st": "DDS_CONFIG_READBACK_ACTIVE_CRC32",
+          "unit": "crc32"
+        },
+        {
+          "name": "ConfigReadbackSyncState",
+          "dds": 755,
+          "count": 1,
+          "st": "DDS_CONFIG_READBACK_SYNC_STATE",
+          "unit": "enum"
+        }
+      ]
+    }
+  ],
+  "code_groups": [
+    {
+      "name": "CyclePhase",
+      "st_prefix": "PHASE",
+      "values": [
+        {
+          "name": "Idle",
+          "value": 0,
+          "st": "IDLE"
+        },
+        {
+          "name": "Preparing",
+          "value": 1,
+          "st": "PREPARING"
+        },
+        {
+          "name": "Positioning",
+          "value": 2,
+          "st": "POSITIONING"
+        },
+        {
+          "name": "Bending",
+          "value": 3,
+          "st": "BENDING"
+        },
+        {
+          "name": "Returning",
+          "value": 4,
+          "st": "RETURNING"
+        },
+        {
+          "name": "Completed",
+          "value": 5,
+          "st": "COMPLETED"
+        },
+        {
+          "name": "StopRequested",
+          "value": 6,
+          "st": "STOP_REQUESTED"
+        },
+        {
+          "name": "Stopped",
+          "value": 7,
+          "st": "STOPPED"
+        },
+        {
+          "name": "FaultStopped",
+          "value": 8,
+          "st": "FAULT_STOPPED"
+        }
+      ]
+    },
+    {
+      "name": "SubPhase",
+      "st_prefix": "SUBPHASE",
+      "values": [
+        {
+          "name": "None",
+          "value": 0,
+          "st": "NONE"
+        },
+        {
+          "name": "WaitLoadAndTrigger",
+          "value": 1,
+          "st": "WAIT_LOAD_AND_TRIGGER"
+        },
+        {
+          "name": "FastApproach",
+          "value": 2,
+          "st": "FAST_APPROACH"
+        },
+        {
+          "name": "MuteTransition",
+          "value": 3,
+          "st": "MUTE_TRANSITION"
+        },
+        {
+          "name": "PinchPointClamp",
+          "value": 4,
+          "st": "PINCH_POINT_CLAMP"
+        },
+        {
+          "name": "BendingPress",
+          "value": 5,
+          "st": "BENDING_PRESS"
+        },
+        {
+          "name": "Dwell",
+          "value": 6,
+          "st": "DWELL"
+        },
+        {
+          "name": "AngleCheckReHit",
+          "value": 7,
+          "st": "ANGLE_CHECK_REHIT"
+        },
+        {
+          "name": "WaitUnloadHold",
+          "value": 8,
+          "st": "WAIT_UNLOAD_HOLD"
+        },
+        {
+          "name": "Decompression",
+          "value": 9,
+          "st": "DECOMPRESSION"
+        },
+        {
+          "name": "FastReturn",
+          "value": 10,
+          "st": "FAST_RETURN"
+        },
+        {
+          "name": "Homing",
+          "value": 11,
+          "st": "HOMING"
+        },
+        {
+          "name": "Jogging",
+          "value": 12,
+          "st": "JOGGING"
+        }
+      ]
+    },
+    {
+      "name": "TriggerMode",
+      "st_prefix": "TRIGGER",
+      "values": [
+        {
+          "name": "OperatorPedal",
+          "value": 0,
+          "st": "OPERATOR_PEDAL"
+        },
+        {
+          "name": "RobotAutoCell",
+          "value": 1,
+          "st": "ROBOT_AUTO_CELL"
+        }
+      ]
+    },
+    {
+      "name": "PedalCode",
+      "st_prefix": "PEDAL",
+      "values": [
+        {
+          "name": "Unknown",
+          "value": 0,
+          "st": "UNKNOWN"
+        },
+        {
+          "name": "Released",
+          "value": 1,
+          "st": "RELEASED"
+        },
+        {
+          "name": "ReadyMid",
+          "value": 2,
+          "st": "READY_MID"
+        },
+        {
+          "name": "DownBend",
+          "value": 3,
+          "st": "DOWN_BEND"
+        },
+        {
+          "name": "EmergencyStop",
+          "value": 4,
+          "st": "EMERGENCY_STOP"
+        }
+      ]
+    },
+    {
+      "name": "HostCmd",
+      "st_prefix": "CMD",
+      "values": [
+        {
+          "name": "None",
+          "value": 0,
+          "st": "NONE"
+        },
+        {
+          "name": "Heartbeat",
+          "value": 1,
+          "st": "HEARTBEAT"
+        },
+        {
+          "name": "StartCycle",
+          "value": 2,
+          "st": "START_CYCLE"
+        },
+        {
+          "name": "RequestStop",
+          "value": 3,
+          "st": "REQUEST_STOP"
+        },
+        {
+          "name": "ResetFaults",
+          "value": 4,
+          "st": "RESET_FAULTS"
+        },
+        {
+          "name": "HomeAllAxes",
+          "value": 5,
+          "st": "HOME_ALL_AXES"
+        },
+        {
+          "name": "JogAxis",
+          "value": 6,
+          "st": "JOG_AXIS"
+        },
+        {
+          "name": "CommitRecipe",
+          "value": 7,
+          "st": "COMMIT_RECIPE"
+        },
+        {
+          "name": "CommitConfig",
+          "value": 8,
+          "st": "COMMIT_CONFIG"
+        },
+        {
+          "name": "SetSimPedal",
+          "value": 9,
+          "st": "SET_SIM_PEDAL"
+        },
+        {
+          "name": "SetSimRobotBits",
+          "value": 10,
+          "st": "SET_SIM_ROBOT_BITS"
+        }
+      ]
+    },
+    {
+      "name": "HostCmdResult",
+      "st_prefix": "CMDRES",
+      "values": [
+        {
+          "name": "Ok",
+          "value": 0,
+          "st": "OK"
+        },
+        {
+          "name": "InvalidParameters",
+          "value": 1,
+          "st": "INVALID_PARAMETERS"
+        },
+        {
+          "name": "AxisMoving",
+          "value": 2,
+          "st": "AXIS_MOVING"
+        },
+        {
+          "name": "AxesNotHomed",
+          "value": 3,
+          "st": "AXES_NOT_HOMED"
+        },
+        {
+          "name": "PedalNotReady",
+          "value": 4,
+          "st": "PEDAL_NOT_READY"
+        },
+        {
+          "name": "StoLatched",
+          "value": 5,
+          "st": "STO_LATCHED"
+        },
+        {
+          "name": "HeartbeatFault",
+          "value": 6,
+          "st": "HEARTBEAT_FAULT"
+        },
+        {
+          "name": "CycleBusy",
+          "value": 7,
+          "st": "CYCLE_BUSY"
+        },
+        {
+          "name": "AxisUnmapped",
+          "value": 8,
+          "st": "AXIS_UNMAPPED"
+        },
+        {
+          "name": "IndependentYJogForbidden",
+          "value": 9,
+          "st": "INDEPENDENT_Y_JOG_FORBIDDEN"
+        },
+        {
+          "name": "ResetPreconditionFailed",
+          "value": 10,
+          "st": "RESET_PRECONDITION_FAILED"
+        },
+        {
+          "name": "RecipeCrcMismatch",
+          "value": 11,
+          "st": "RECIPE_CRC_MISMATCH"
+        },
+        {
+          "name": "ConfigCrcMismatch",
+          "value": 12,
+          "st": "CONFIG_CRC_MISMATCH"
+        },
+        {
+          "name": "ConfigLengthInvalid",
+          "value": 13,
+          "st": "CONFIG_LENGTH_INVALID"
+        },
+        {
+          "name": "UnknownCommand",
+          "value": 14,
+          "st": "UNKNOWN_COMMAND"
+        }
+      ]
+    },
+    {
+      "name": "ConfigSyncState",
+      "st_prefix": "CFGSYNC",
+      "values": [
+        {
+          "name": "DefaultBoot",
+          "value": 0,
+          "st": "DEFAULT_BOOT"
+        },
+        {
+          "name": "RetainVerified",
+          "value": 1,
+          "st": "RETAIN_VERIFIED"
+        },
+        {
+          "name": "RejectedCrc",
+          "value": 2,
+          "st": "REJECTED_CRC"
+        },
+        {
+          "name": "RejectedMoving",
+          "value": 3,
+          "st": "REJECTED_MOVING"
+        },
+        {
+          "name": "RejectedInvalid",
+          "value": 4,
+          "st": "REJECTED_INVALID"
+        },
+        {
+          "name": "RehomePending",
+          "value": 5,
+          "st": "REHOME_PENDING"
+        }
+      ]
+    },
+    {
+      "name": "AxisState",
+      "st_prefix": "AXIS_STATE",
+      "values": [
+        {
+          "name": "Disabled",
+          "value": 0,
+          "st": "DISABLED"
+        },
+        {
+          "name": "Standstill",
+          "value": 1,
+          "st": "STANDSTILL"
+        },
+        {
+          "name": "Homing",
+          "value": 2,
+          "st": "HOMING"
+        },
+        {
+          "name": "DiscreteMotion",
+          "value": 3,
+          "st": "DISCRETE_MOTION"
+        },
+        {
+          "name": "SynchronizedMotion",
+          "value": 4,
+          "st": "SYNCHRONIZED_MOTION"
+        },
+        {
+          "name": "Stopping",
+          "value": 5,
+          "st": "STOPPING"
+        },
+        {
+          "name": "ErrorStop",
+          "value": 6,
+          "st": "ERROR_STOP"
+        }
+      ]
+    }
+  ],
+  "bitmask_groups": [
+    {
+      "name": "SafetyFlags",
+      "st_prefix": "SAFE_BIT",
+      "bits": [
+        {
+          "name": "StoppedEvidence",
+          "bit": 0,
+          "st": "STOPPED_EVIDENCE"
+        },
+        {
+          "name": "AllAxesHomed",
+          "bit": 1,
+          "st": "ALL_AXES_HOMED"
+        },
+        {
+          "name": "HeartbeatHealthy",
+          "bit": 2,
+          "st": "HEARTBEAT_HEALTHY"
+        },
+        {
+          "name": "SafetyStoLatched",
+          "bit": 3,
+          "st": "SAFETY_STO_LATCHED"
+        },
+        {
+          "name": "EStopActive",
+          "bit": 4,
+          "st": "ESTOP_ACTIVE"
+        },
+        {
+          "name": "AopdBeamBlocked",
+          "bit": 5,
+          "st": "AOPD_BEAM_BLOCKED"
+        },
+        {
+          "name": "GuardDoorOpen",
+          "bit": 6,
+          "st": "GUARD_DOOR_OPEN"
+        },
+        {
+          "name": "LinearScaleActive",
+          "bit": 7,
+          "st": "LINEAR_SCALE_ACTIVE"
+        },
+        {
+          "name": "DualScrewMode",
+          "bit": 8,
+          "st": "DUAL_SCREW_MODE"
+        }
+      ]
+    },
+    {
+      "name": "HandshakeBits",
+      "st_prefix": "HS_BIT",
+      "bits": [
+        {
+          "name": "ReadyToLoad",
+          "bit": 0,
+          "st": "READY_TO_LOAD"
+        },
+        {
+          "name": "PartSeated",
+          "bit": 1,
+          "st": "PART_SEATED"
+        },
+        {
+          "name": "AtPinchPoint",
+          "bit": 2,
+          "st": "AT_PINCH_POINT"
+        },
+        {
+          "name": "AtBdcWaitGrip",
+          "bit": 3,
+          "st": "AT_BDC_WAIT_GRIP"
+        },
+        {
+          "name": "RobotPermitApproach",
+          "bit": 8,
+          "st": "ROBOT_PERMIT_APPROACH"
+        },
+        {
+          "name": "RobotReadyToBend",
+          "bit": 9,
+          "st": "ROBOT_READY_TO_BEND"
+        },
+        {
+          "name": "RobotHoldingPart",
+          "bit": 10,
+          "st": "ROBOT_HOLDING_PART"
+        }
+      ]
+    },
+    {
+      "name": "FaultBits",
+      "st_prefix": "FAULT_BIT",
+      "bits": [
+        {
+          "name": "SafetySto",
+          "bit": 0,
+          "st": "SAFETY_STO"
+        },
+        {
+          "name": "PedalEmergencyStop",
+          "bit": 1,
+          "st": "PEDAL_EMERGENCY_STOP"
+        },
+        {
+          "name": "Y1Y2SkewFault",
+          "bit": 2,
+          "st": "Y1Y2_SKEW_FAULT"
+        },
+        {
+          "name": "BeltSlipFault",
+          "bit": 3,
+          "st": "BELT_SLIP_FAULT"
+        },
+        {
+          "name": "HeartbeatTimeout",
+          "bit": 4,
+          "st": "HEARTBEAT_TIMEOUT"
+        },
+        {
+          "name": "AopdViolation",
+          "bit": 5,
+          "st": "AOPD_VIOLATION"
+        },
+        {
+          "name": "HardLimitTripped",
+          "bit": 6,
+          "st": "HARD_LIMIT_TRIPPED"
+        },
+        {
+          "name": "DriveAlarm",
+          "bit": 7,
+          "st": "DRIVE_ALARM"
+        },
+        {
+          "name": "ThermalI2tFault",
+          "bit": 8,
+          "st": "THERMAL_I2T_FAULT"
+        },
+        {
+          "name": "RecipeCrcFault",
+          "bit": 9,
+          "st": "RECIPE_CRC_FAULT"
+        },
+        {
+          "name": "ConfigCrcFault",
+          "bit": 10,
+          "st": "CONFIG_CRC_FAULT"
+        },
+        {
+          "name": "GuardDoorFault",
+          "bit": 11,
+          "st": "GUARD_DOOR_FAULT"
+        }
+      ]
+    },
+    {
+      "name": "SlotFlags",
+      "st_prefix": "SLOT_BIT",
+      "bits": [
+        {
+          "name": "Enabled",
+          "bit": 0,
+          "st": "ENABLED"
+        },
+        {
+          "name": "Mapped",
+          "bit": 1,
+          "st": "MAPPED"
+        },
+        {
+          "name": "ServoOn",
+          "bit": 2,
+          "st": "SERVO_ON"
+        },
+        {
+          "name": "Homed",
+          "bit": 3,
+          "st": "HOMED"
+        },
+        {
+          "name": "InPosition",
+          "bit": 4,
+          "st": "IN_POSITION"
+        },
+        {
+          "name": "Moving",
+          "bit": 5,
+          "st": "MOVING"
+        },
+        {
+          "name": "Fault",
+          "bit": 6,
+          "st": "FAULT"
+        },
+        {
+          "name": "ScaleFeedbackActive",
+          "bit": 7,
+          "st": "SCALE_FEEDBACK_ACTIVE"
+        }
+      ]
+    },
+    {
+      "name": "RecipeOptions",
+      "st_prefix": "RECIPE_OPT",
+      "bits": [
+        {
+          "name": "AngleCheckReHitEnable",
+          "bit": 0,
+          "st": "ANGLE_CHECK_REHIT_ENABLE"
+        },
+        {
+          "name": "SheetFollowerEnable",
+          "bit": 1,
+          "st": "SHEET_FOLLOWER_ENABLE"
+        },
+        {
+          "name": "BackgaugeRetractEnable",
+          "bit": 2,
+          "st": "BACKGAUGE_RETRACT_ENABLE"
+        }
+      ]
+    }
+  ]
+}

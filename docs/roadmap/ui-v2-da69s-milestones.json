@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "campaign": "CAMPAIGN_UI_V2_DA69S_1080P_RESPONSIVE",
+  "updated_at": "2026-12-06",
+  "hardware_authorized": false,
+  "v1_immutable_authority_preserved": true,
+  "v2_inspire_project_root": "docs/ui-v2-da69s",
+  "master_roadmap_doc": "docs/plans/UI-V2-DA69S-MASTER-ROADMAP.md",
+  "reference_index": "docs/references/manuals/DELEM_SOURCE_INDEX.json",
+  "modularity_limits": {
+    "max_lines_per_new_code_file": 280,
+    "max_avg_chars_per_line": 115.0,
+    "max_single_line_chars": 180
+  },
+  "target_resolutions": [
+    {
+      "tier": "TIER-XL",
+      "width": 1920,
+      "height": 1080,
+      "aspect": "16:9",
+      "role": "PRIMARY_DESIGN_CANVAS",
+      "archetype": "DA69S_3ZONE_WIDESCREEN",
+      "min_touch_px": 48
+    },
+    {
+      "tier": "TIER-L1",
+      "width": 1600,
+      "height": 900,
+      "aspect": "16:9",
+      "role": "SECONDARY_WIDESCREEN",
+      "archetype": "DA69S_3ZONE_SCALED",
+      "min_touch_px": 44
+    },
+    {
+      "tier": "TIER-L2",
+      "width": 1366,
+      "height": 768,
+      "aspect": "16:9",
+      "role": "COMPACT_WIDESCREEN",
+      "archetype": "DA69S_3ZONE_DENSE",
+      "min_touch_px": 44
+    },
+    {
+      "tier": "TIER-M1",
+      "width": 1280,
+      "height": 800,
+      "aspect": "16:10",
+      "role": "EXISTING_PANEL_KIOSK",
+      "archetype": "DA69T_COMPACT_STACK",
+      "min_touch_px": 44
+    },
+    {
+      "tier": "TIER-M2",
+      "width": 1280,
+      "height": 1024,
+      "aspect": "5:4",
+      "role": "CLASSIC_SXGA_PANEL",
+      "archetype": "DA69T_NATIVE_TALL_STACK",
+      "min_touch_px": 44
+    }
+  ],
+  "modes_inventory": [
+    { "id": "DM-SHELL",        "label_en": "Global Chrome, Chevron Bar & Overlays", "label_vi": "Khung Vỏ, Thanh Bước Chấn & Hộp Thoại Chung", "wave": "G1-W1", "design_status": "APPROVED_B01", "impl_status": "DONE", "audit_5res_status": "LEVEL0_5RES_VERIFIED" },
+    { "id": "DM01-PRODUCTS",   "label_en": "Products",      "label_vi": "Sản phẩm",       "wave": "G1-W2", "design_status": "APPROVED_B01", "impl_status": "DONE", "audit_5res_status": "LEVEL0_5RES_VERIFIED" },
+    { "id": "DM02-DRAWING",    "label_en": "Drawing",       "label_vi": "Bản vẽ 2D/3D",   "wave": "G1-W2", "design_status": "APPROVED_B01", "impl_status": "DONE", "audit_5res_status": "LEVEL0_5RES_VERIFIED" },
+    { "id": "DM03-TOOL-SETUP", "label_en": "Tool setup",    "label_vi": "Gá lắp dao",     "wave": "G1-W2", "design_status": "APPROVED_B01", "impl_status": "DONE", "audit_5res_status": "LEVEL0_5RES_VERIFIED" },
+    { "id": "DM04-BEND-SEQ",   "label_en": "Bend sequence", "label_vi": "Thứ tự chấn",    "wave": "G1-W2", "design_status": "APPROVED_B01", "impl_status": "DONE", "audit_5res_status": "LEVEL0_5RES_VERIFIED" },
+    { "id": "DM05-PROGRAM",    "label_en": "Program",       "label_vi": "Chương trình",   "wave": "G1-W1", "design_status": "APPROVED_B01", "impl_status": "DONE", "audit_5res_status": "LEVEL0_5RES_VERIFIED" },
+    { "id": "DM06-AUTO",       "label_en": "Auto",          "label_vi": "Tự động",        "wave": "G1-W1", "design_status": "APPROVED_B01", "impl_status": "DONE", "audit_5res_status": "LEVEL0_5RES_VERIFIED" },
+    { "id": "DM07-MANUAL",     "label_en": "Manual",        "label_vi": "Bằng tay",       "wave": "G1-W1", "design_status": "APPROVED_B01", "impl_status": "DONE", "audit_5res_status": "LEVEL0_5RES_VERIFIED" },
+    { "id": "DM08-SETTINGS",   "label_en": "Settings",      "label_vi": "Cài đặt",        "wave": "G1-W3", "design_status": "APPROVED_B01", "impl_status": "DONE", "audit_5res_status": "LEVEL0_5RES_VERIFIED" },
+    { "id": "DM09-MACHINE",    "label_en": "Machine",       "label_vi": "Cấu hình máy",   "wave": "G1-W3", "design_status": "APPROVED_B01", "impl_status": "DONE", "audit_5res_status": "LEVEL0_5RES_VERIFIED" },
+    { "id": "DM10-HELP",       "label_en": "Help",          "label_vi": "Trợ giúp & Lỗi", "wave": "G1-W3", "design_status": "APPROVED_B01", "impl_status": "DONE", "audit_5res_status": "LEVEL0_5RES_VERIFIED" }
+  ],
+  "stages": [
+    {
+      "id": "G0",
+      "title": "Architecture Reference, Zero-Omission Parity Matrix & Responsive Specification",
+      "skill": "inspire",
+      "status": "APPROVED",
+      "approval_record": {
+        "date": "2026-12-06",
+        "user_statement": "xác nhận duyệt Gate G0"
+      },
+      "units": [
+        {
+          "id": "G0-U1",
+          "title": "Author Master Roadmap, PB01..PB12 to DM01..DM10 mapping, ADOPT/UPGRADE/ADAPT/DEFER matrix, Responsive Tokens & seeded 6-Axis Discrepancy Ledger",
+          "repos": [
+            "pressbrake-docs"
+          ],
+          "risk": "R1",
+          "status": "DONE",
+          "deliverables": [
+            "docs/plans/UI-V2-DA69S-MASTER-ROADMAP.md",
+            "docs/roadmap/ui-v2-da69s-milestones.json",
+            "docs/plans/ui-v2-da69s/G0-ARCHITECTURE-AND-PARITY-SPEC.md",
+            "docs/plans/ui-v2-da69s/G0-PARITY-DISPOSITION-MATRIX.json",
+            "docs/plans/ui-v2-da69s/DISCREPANCY_LEDGER_UI_V2.md"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "title": "Interactive 5-Resolution HTML Mockups & V2 Baseline Freeze",
+      "skill": "inspire",
+      "status": "DONE",
+      "units": [
+        {
+          "id": "G1-W1",
+          "title": "Draft & approve Global Shell + Auto + Program + Manual (5-res + VI/EN)",
+          "repos": [
+            "pressbrake-docs"
+          ],
+          "risk": "R1",
+          "status": "DONE",
+          "approval_record": {
+            "date": "2026-12-06",
+            "decision_ids": [
+              "V2-APR-G1W1-01",
+              "V2-APR-G1W1-02",
+              "V2-APR-G1W1-03",
+              "V2-APR-G1W1-04"
+            ],
+            "user_statement": "xác nhận duyệt,chuyển tiếp sang G1-W2 (Products .DXF/.STEP + Drawing 2D/3D/Unfolded + Tool setup + Bend sequence 3D)!"
+          },
+          "deliverables": [
+            "docs/ui-v2-da69s/docs/APPROVALS.md",
+            "docs/ui-v2-da69s/OPEN-REVIEW-G1-W1.html",
+            "docs/ui-v2-da69s/docs/drafts/g1-w1/G1-W1-PROTOTYPE.html",
+            "docs/ui-v2-da69s/docs/drafts/g1-w1/REVIEW-G1-W1.html"
+          ]
+        },
+        {
+          "id": "G1-W2",
+          "title": "Draft & approve Products (.DXF/.STEP) + Drawing (2D/3D/Unfolded) + Tool setup + Bend sequence (3D + Mosaic)",
+          "repos": [
+            "pressbrake-docs"
+          ],
+          "risk": "R2",
+          "status": "DONE",
+          "approval_record": {
+            "date": "2026-12-06",
+            "decision_ids": [
+              "V2-APR-G1W2-01",
+              "V2-APR-G1W2-02",
+              "V2-APR-G1W2-03",
+              "V2-APR-G1W2-04"
+            ],
+            "user_statement": "duyệt ,hoàn thiện nốt đợt cuối cùng của chặng thiết kế là G1-W3 (Settings + Machine 3D/SMC606 + Help/Alarms)!"
+          },
+          "deliverables": [
+            "docs/ui-v2-da69s/OPEN-REVIEW-G1-W2.html",
+            "docs/ui-v2-da69s/docs/drafts/g1-w2/G1-W2-PROTOTYPE.html",
+            "docs/ui-v2-da69s/docs/drafts/g1-w2/REVIEW-G1-W2.html",
+            "docs/ui-v2-da69s/docs/drafts/g1-w2/review.json"
+          ]
+        },
+        {
+          "id": "G1-W3",
+          "title": "Draft & approve Settings + Machine (3D Geometry & SMC606) + Help/Alarms & freeze all V2 baselines",
+          "repos": [
+            "pressbrake-docs"
+          ],
+          "risk": "R1",
+          "status": "DONE",
+          "approval_record": {
+            "date": "2026-12-06",
+            "decision_ids": ["V2-APR-G1W3-01", "V2-APR-G1W3-02", "V2-APR-G1W3-03"],
+            "user_statement": "duyệt,sẵn sàng bật boost"
+          },
+          "deliverables": [
+            "docs/ui-v2-da69s/OPEN-REVIEW-G1-W3.html",
+            "docs/ui-v2-da69s/docs/drafts/g1-w3/G1-W3-PROTOTYPE.html",
+            "docs/ui-v2-da69s/docs/drafts/g1-w3/REVIEW-G1-W3.html",
+            "docs/ui-v2-da69s/docs/drafts/g1-w3/review.json",
+            "docs/ui-v2-da69s/docs/drafts/INDEX.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "title": "3D Runtime Bugfixes & STEP/Unfold/Multi-Station Collision Backend Upgrades",
+      "skill": "systematic-debugging + test-driven-development",
+      "status": "DONE",
+      "units": [
+        {
+          "id": "G2-U1",
+          "title": "Fix live 3D HUD post-PLAY state & E22 dynamic mesh VRAM telemetry accounting",
+          "repos": [
+            "pressbrake-docs",
+            "repo-core",
+            "repo-hmi"
+          ],
+          "risk": "R2",
+          "status": "DONE",
+          "deliverables": [
+            "sidecar-g2-overlay/backend/src/machine_sim/plugins/pressbrake_g2_hooks.py",
+            "scripts/sync_pressbrake_sim_engine.py",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Rendering/NativePressbrakeSceneStore.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Rendering/OpenGlScene3DControl.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Features/Numerical/Pb01Preview2D3DSurfaceView.cs",
+            "repo-hmi/tests/Pressbrake.Hmi.Tests/UiV2G2RuntimeHudAndVramTests.cs"
+          ]
+        },
+        {
+          "id": "G2-U2",
+          "title": "Implement on-controller .STEP sheet-metal import & flat-pattern unfolding pipeline (UP-01)",
+          "repos": [
+            "pressbrake-docs",
+            "repo-contracts",
+            "repo-core",
+            "repo-hmi"
+          ],
+          "risk": "R2",
+          "status": "DONE",
+          "deliverables": [
+            "sidecar-g2-overlay/backend/src/machine_sim/builder/step_sheet_unfolder.py",
+            "sidecar-g2-overlay/backend/src/machine_sim/builder/step_sheet_unfolder_clustering.py",
+            "repo-contracts/src/Pressbrake.Contracts/Dto/UiV2StepAndSequenceDtos.cs",
+            "repo-core/src/Pressbrake.Simulation.Geometry/StepSheetMetalUnfolder.cs",
+            "repo-core/src/Pressbrake.Simulation.Geometry/StepSheetMetalUnfolder.BrepParser.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Shell/DelemV2/DelemStepBrepClientEngine.cs"
+          ]
+        },
+        {
+          "id": "G2-U3",
+          "title": "Implement multi-station tool segmentation, step collision matrix & mosaic thumbnail APIs (UP-02, UP-03)",
+          "repos": [
+            "pressbrake-docs",
+            "repo-contracts",
+            "repo-core",
+            "repo-hmi"
+          ],
+          "risk": "R2",
+          "status": "DONE",
+          "deliverables": [
+            "sidecar-g2-overlay/backend/src/machine_sim/routers/pressbrake_v2.py",
+            "sidecar-g2-overlay/backend/tests/test_g2_sidecar_step_and_sequence.py",
+            "repo-core/src/Pressbrake.Simulation.Geometry/MultiStationCollisionEvaluator.cs",
+            "repo-core/src/Pressbrake.Application/UiV2CadCamService.cs",
+            "repo-core/src/Pressbrake.Application/Core/CoreApplicationService.UiV2.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Shell/DelemV2/DelemShellViewModel.CadCam.cs",
+            "repo-core/tests/Pressbrake.Simulation.Tests/UiV2StepAndCollisionBenchmarksTests.cs",
+            "repo-core/tests/Pressbrake.Application.Tests/UiV2CadCamIpcTests.cs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "title": "Responsive Avalonia 11 HMI Implementation (<= 280 lines/file)",
+      "skill": "inspire-implement",
+      "status": "DONE",
+      "units": [
+        {
+          "id": "G3-U1",
+          "title": "Implement DA-69S DesignSystem Tokens, ResponsiveViewportService (5 tiers) & 10-Mode Shell",
+          "repos": [
+            "repo-hmi"
+          ],
+          "risk": "R2",
+          "status": "DONE",
+          "deliverables": [
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/DesignSystem/DelemV2/DelemV2Palette.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/DesignSystem/DelemV2/ResponsiveViewportService.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/DesignSystem/DelemV2/DelemV2Icons.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/DesignSystem/DelemV2/DelemV2Localizer.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/DesignSystem/DelemV2/DelemV2Widgets.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Shell/DelemV2/DelemShellViewModel.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Shell/DelemV2/DelemShellWindow.cs"
+          ]
+        },
+        {
+          "id": "G3-U2",
+          "title": "Implement Production Modes (DM06-AUTO, DM05-PROGRAM, DM07-MANUAL) with live 3D + 2D Tool Dock",
+          "repos": [
+            "repo-hmi"
+          ],
+          "risk": "R2",
+          "status": "DONE",
+          "deliverables": [
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Shell/DelemV2/DelemRight3DAndToolDock.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Features/DelemProduction/Dm06AutoModeView.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Features/DelemProduction/Dm05ProgramModeView.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Features/DelemProduction/Dm07ManualModeView.cs"
+          ]
+        },
+        {
+          "id": "G3-U3",
+          "title": "Implement DM01-PRODUCTS (.DXF/.STEP wizard) & DM02-DRAWING (2D/3D/Unfolded interactive canvas)",
+          "repos": [
+            "repo-hmi"
+          ],
+          "risk": "R2",
+          "status": "DONE",
+          "deliverables": [
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Features/DelemCad/Dm01ProductsModeView.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Features/DelemCad/Dm01StepAndDxfModalsView.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Features/DelemCad/Dm02DrawingModeView.cs"
+          ]
+        },
+        {
+          "id": "G3-U4",
+          "title": "Implement DM03-TOOL-SETUP (segmented stations) & DM04-BEND-SEQ (3D sim, mosaic swap, Tooling Focus)",
+          "repos": [
+            "repo-hmi"
+          ],
+          "risk": "R2",
+          "status": "DONE",
+          "deliverables": [
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Features/DelemToolAndSeq/Dm03ToolSetupModeView.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Features/DelemToolAndSeq/Dm04BendSeqModeView.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Features/DelemToolAndSeq/Dm04SequenceMosaicModalView.cs"
+          ]
+        },
+        {
+          "id": "G3-U5",
+          "title": "Implement DM08-SETTINGS, DM09-MACHINE (3D frame, fingers, SMC606 diagnostics) & DM10-HELP",
+          "repos": [
+            "repo-hmi"
+          ],
+          "risk": "R2",
+          "status": "DONE",
+          "deliverables": [
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Features/DelemSystem/Dm08SettingsModeView.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Features/DelemSystem/Dm09MachineModeView.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Features/DelemSystem/Dm09MachineModeView.ServiceTabs.cs",
+            "repo-hmi/src/Pressbrake.Hmi.Avalonia/Features/DelemSystem/Dm10HelpModeView.cs",
+            "repo-hmi/tests/Pressbrake.Hmi.Tests/DelemUiV2ResponsiveAndBenchmarksTests.cs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G4",
+      "title": "Independent 5-Resolution Live Desktop Audit & v0.3.0 Bundle Release",
+      "skill": "inspire-debug + windows-desktop-use",
+      "status": "DONE",
+      "units": [
+        {
+          "id": "G4-U1",
+          "title": "Cold end-to-end visual & behavioral audit across 5 resolutions x VI/EN to 100% LEVEL-0",
+          "repos": [
+            "pressbrake-docs",
+            "repo-hmi"
+          ],
+          "risk": "R2",
+          "status": "DONE",
+          "deliverables": [
+            "docs/plans/ui-v2-da69s/DISCREPANCY_LEDGER_UI_V2.md",
+            "debug_output/ui-v2-audit/live-dm06-auto-1600x900-vi.png",
+            "debug_output/ui-v2-audit/live-dm06-auto-1366x768-vi.png",
+            "debug_output/ui-v2-audit/live-dm06-auto-1280x800-en.png",
+            "debug_output/ui-v2-audit/live-dm03-tool-setup-1280x800-vi.png",
+            "debug_output/ui-v2-audit/live-dm08-settings-1280x800-vi.png",
+            "debug_output/ui-v2-audit/live-dm04-mosaic-1600x900-vi.png",
+            "debug_output/ui-v2-audit/matrix-5res"
+          ]
+        },
+        {
+          "id": "G4-U2",
+          "title": "Publish win-x64 & linux-x64 self-contained bundles, zero-leak verification & soak check",
+          "repos": [
+            "pressbrake-docs",
+            "repo-core",
+            "repo-hmi"
+          ],
+          "risk": "R2",
+          "status": "DONE",
+          "deliverables": [
+            "artifacts/bundles/win-x64",
+            "artifacts/bundles/linux-x64",
+            "repo-core/artifacts/publish",
+            "debug_output/bundles-manifest.json"
+          ]
+        }
+      ]
+    }
+  ]
+}

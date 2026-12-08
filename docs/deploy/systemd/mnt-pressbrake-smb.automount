@@ -1,0 +1,9 @@
+[Unit]
+Description=Automount Isolated Shop-Floor LAN2 SMB3 Transfer Zone
+
+[Automount]
+Where=/var/lib/pressbrake/zones/smb-lan2
+TimeoutIdleSec=60
+
+[Install]
+WantedBy=multi-user.target

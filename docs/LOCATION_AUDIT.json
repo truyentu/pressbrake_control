@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "canonical_root": "E:\\DEV_CONTEXT_PROJECTs\\pressbrake",
+  "latest_task_before_location_edit": {
+    "same": 30,
+    "different": 0,
+    "missing": 0
+  },
+  "old_C_mirror": {
+    "same": 427,
+    "different": 10,
+    "missing": 0
+  },
+  "old_differences_retained": [
+    "docs/APPROVALS.md",
+    "docs/APPROVALS_CHECK.md",
+    "docs/PROJECT_STATUS.md",
+    "docs/tools/verify_approvals.py",
+    "docs/ui-reference/NAVIGATION.md",
+    "docs/ui-spec/v0.1/DECISIONS.md",
+    "docs/ui-spec/v0.1/INDEX.md",
+    "docs/ui-spec/v0.1/SCREEN_SPECS.md",
+    "docs/ui-spec/v0.1/SOURCE_REVIEW_LOG.md",
+    "docs/ui-spec/v0.1/WORK_PLAN.md"
+  ],
+  "four_sent_images_match_project": true,
+  "C_launchers_only_redirect_to_E": true,
+  "archive": {
+    "path": "archives/session-preferences-work-2026-11-08.zip",
+    "files_with_verified_hashes": 81,
+    "sha256": "D9196D83CB3A3C155329259F691A841339090379D2296082DA420500E56B69DD"
+  },
+  "review_entry_files": [
+    "OPEN-REVIEW.html",
+    "OPEN-PREFERENCES.html",
+    "OPEN-PB11-P2.html",
+    "OPEN-PB11-P1.html"
+  ],
+  "html_files_checked": 14,
+  "local_references_checked": 187,
+  "all_local_review_references_within_project": true,
+  "approved_files_unchanged": 96,
+  "approval_registry": "PASS",
+  "scope": "Location consistency only; no approval or product/hardware change",
+  "errors": []
+}

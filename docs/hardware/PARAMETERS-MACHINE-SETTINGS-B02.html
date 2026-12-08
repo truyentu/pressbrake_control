@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parameters · Machine Settings (B02 Draft — SMC606-IEC)</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#dce7e2;color:#243e43;font:17px 'Segoe UI',Arial,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:7px 15px;background:#e7eeea;border:1px solid #8ba6a9;border-radius:3px;cursor:pointer}
+button:hover:not(:disabled){background:#d8e6e8}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d29a20;outline-offset:2px}
+select,input[type="text"],input[type="number"]{padding:7px 10px;background:white;border:1px solid #8ba6a9;border-radius:2px;min-height:40px}
+#stage{width:1280px;float:left;margin:16px}
+#panel{width:1280px;height:800px;background:#dce9ef;position:relative;overflow:hidden;box-shadow:0 4px 18px rgba(24,52,60,.18)}
+#bench{margin:16px 16px 16px 1312px;min-width:290px;max-width:370px;padding:16px;background:white;border:1px solid #b6cdd1}
+#bench h2{font-size:20px;margin:0 0 8px}
+#bench p{font-size:14px;line-height:1.45;color:#4a666d;margin:6px 0 12px}
+#bench label{display:block;margin:10px 0;font-size:14px;font-weight:600}
+#bench select,#bench button{display:block;width:100%;margin:5px 0;font-size:14px;min-height:38px}
+.native #stage{margin:0;float:none}
+.native #bench{display:none}
+.topline{height:28px;background:#4d99a9;color:white;padding:4px 16px;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.rail{position:absolute;left:0;top:28px;bottom:28px;width:64px;background:#4d99a9;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:10px 7px}
+.rail button{font-size:22px;background:transparent;color:white;border-color:#d9eaec;padding:4px;min-width:48px;min-height:44px}
+.rail .lang-btn{font-size:13px;font-weight:700}
+.content{position:absolute;left:84px;right:24px;top:38px;bottom:96px;display:flex;flex-direction:column}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+.head h1{font-size:27px;margin:0;flex:1}
+.stamp{background:#e3efe2;color:#2c5e3f;padding:7px 12px;font-size:14px;border:1px solid #9ec3a8;font-weight:600}
+.stamp.warn{background:#fff2ce;color:#785c16;border-color:#cbb26a}
+.subtabs{display:flex;gap:8px;margin-bottom:10px}
+.subtabs button{min-width:175px;min-height:42px;font-size:15px;font-weight:600;padding:6px 12px}
+.subtabs .selected{background:#4d99a9;color:white;border-color:#357785}
+.axis-bar{display:flex;gap:6px;align-items:center;margin-bottom:8px;padding:6px 10px;background:#cde0e6;border-radius:3px}
+.axis-bar span{font-size:14px;font-weight:700;color:#33555d;margin-right:6px}
+.axis-bar button{min-height:34px;padding:4px 13px;font-size:14px;font-weight:700}
+.axis-bar .selected{background:#2d6c7a;color:white;border-color:#1f525d}
+.message{padding:8px 12px;background:#eef5f6;border-left:4px solid #4d99a9;font-size:14.5px;margin-bottom:10px;line-height:1.35}
+.message.warn{background:#fff2ce;border-color:#b19b46}
+.message.error{background:#ffe4d9;border-color:#b3543e;color:#7c2717}
+.editor-main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;flex:1;min-height:0}
+.scroll-pane{overflow-y:auto;padding-right:4px}
+.inventory{width:100%;border-collapse:collapse;table-layout:fixed;font-size:17px}
+.inventory th{font-size:13.5px;background:#c6dce2;color:#355860;padding:10px 12px;text-align:left}
+.inventory td{padding:13px 12px;border-bottom:1px solid #b8d0d7;vertical-align:middle}
+.inventory small{display:block;font-size:12.5px;color:#58757c;margin-top:4px}
+.badge{display:inline-block;padding:3px 8px;font-size:12px;font-weight:700;border-radius:2px;background:#d6e9d7;color:#275f3b}
+.badge.rehome{background:#ffe8c2;color:#7d5311}
+.badge.hot{background:#d7ecf2;color:#215b6d}
+.badge.ro{background:#e4ecee;color:#5a7278}
+.param-table{width:100%;border-collapse:collapse;table-layout:fixed}
+.param-table th{background:#c6dce2;color:#355860;font-size:13px;text-align:left;padding:8px 10px;position:sticky;top:0}
+.param-table td{padding:8px 10px;border-bottom:1px solid #bdd3da;vertical-align:middle;font-size:15.5px}
+.param-table small{display:block;color:#58757c;font-size:12px;margin-top:2px;line-height:1.3}
+.param-table input,.param-table select{width:100%;font-size:15.5px}
+.inline-pair{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
+.metadata{border-left:1px solid #abc5cb;padding:10px 14px;background:#e5eff2;display:flex;flex-direction:column;justify-content:space-between;font-size:14.5px}
+.metadata h2{font-size:18px;margin:0 0 8px;color:#23444b}
+.calc-card{background:white;border:1px solid #b4cdd4;padding:10px 12px;border-radius:3px;margin-bottom:10px}
+.calc-card h3{font-size:13.5px;text-transform:uppercase;color:#4a6b73;margin:0 0 6px;letter-spacing:.3px}
+.calc-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #d7e5e8;font-size:14px}
+.calc-row:last-child{border-bottom:none}
+.calc-row strong{font-family:Consolas,monospace;color:#1b4d5a}
+.metadata dl{margin:0}
+.metadata dt{font-size:12px;color:#5d7880;margin-top:7px}
+.metadata dd{margin:1px 0;font-weight:600;font-size:13.5px}
+.bottom{position:absolute;left:84px;right:24px;bottom:36px;height:52px;display:flex;align-items:center;gap:10px;border-top:1px solid #aac4ce;padding-top:7px}
+.bottom .hint{flex:1;font-size:13.5px;color:#3d5c63}
+.primary{background:#2f7b52;color:white;border-color:#23603f;font-weight:600}
+.primary:hover:not(:disabled){background:#276845}
+.foot{position:absolute;left:0;right:0;bottom:0;height:28px;background:#4d99a9;color:white;padding:5px 16px;display:flex;justify-content:space-between;font-size:12.5px}
+.overlay{position:absolute;inset:28px 0;background:rgba(34,62,70,.42);display:flex;align-items:center;justify-content:center;padding:24px;z-index:20}
+.dialog{width:960px;max-height:670px;overflow:auto;background:#eef4f1;border:2px solid #6b939b;padding:22px;box-shadow:0 8px 26px rgba(20,45,52,.35)}
+.dialog h2{margin:0 0 10px;font-size:23px}
+.dialog table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+.dialog th{background:#cfe0e3;padding:8px 10px;text-align:left;font-size:13px}
+.dialog td{padding:8px 10px;border-bottom:1px solid #bfd2d6}
+.mono{font-family:Consolas,monospace}
+@media(max-width:1450px){body:not(.native) #stage{float:none}body:not(.native) #bench{margin:16px;max-width:1280px}}
+</style>
+</head>
+<body>
+<main id="stage">
+  <section id="panel" aria-label="Parameters Machine Settings B02"></section>
+</main>
+<aside id="bench">
+  <h2>Bộ điều khiển Review (B02 Draft)</h2>
+  <p>Thử nghiệm trực tiếp giao diện <strong>1280×800</strong> mở khóa <code>Controller / Drive</code> &amp; <code>Calibration / Limits</code> cho <strong>Leadshine SMC606-IEC</strong> (Xung chiều 6+1 trục).</p>
+  <label>Ngôn ngữ giao diện (Language)
+    <select id="bLang"><option value="vi">Tiếng Việt (VI)</option><option value="en">English (EN)</option></select>
+  </label>
+  <label>Màn hình xem nhanh
+    <select id="bScreen">
+      <option value="inventory">0. Danh mục Parameters (Inventory)</option>
+      <option value="drive">1. Controller / Drive (4 Sub-tabs)</option>
+      <option value="calib">2. Calibration / Limits (4 Sub-tabs)</option>
+    </select>
+  </label>
+  <label>Preset cấu hình máy thử nhanh
+    <select id="bPreset">
+      <option value="dual_scale">Máy 2 Vitme (Y1+Y2) · Có Thước Quang · 6+1 Trục</option>
+      <option value="dual_noscale">Máy 2 Vitme (Y1+Y2) · Không Thước Quang (Bù Đàn Hồi)</option>
+      <option value="single_noscale">Máy Mini 1 Vitme Giữa (Y) · Không Thước Quang</option>
+    </select>
+  </label>
+  <label>Vai trò đăng nhập (USR-06 Role)
+    <select id="bRole"><option value="SERVICE">SERVICE (Toàn quyền OEM)</option><option value="OPERATOR">OPERATOR (Khóa sửa OEM)</option></select>
+  </label>
+  <label>Trạng thái dừng vật lý (CP11 Gate)
+    <select id="bStopped"><option value="STOPPED">STOPPED · Mới (age 120 ms)</option><option value="MOVING">MOVING · Đang chạy trục (Khóa Apply)</option></select>
+  </label>
+  <button id="bNative" type="button">Bật/Tắt chế độ chụp chuẩn 1280×800</button>
+</aside>
+
+<script>
+const S = {
+  lang: 'vi',
+  screen: 'inventory',
+  driveTab: 0,
+  calibTab: 0,
+  selAxis: 'Y1',
+  role: 'SERVICE',
+  stopped: 'STOPPED',
+  showDiff: false,
+  syncStatus: 'VERIFIED_RUNTIME',
+  rev: 12,
+  saved: null,
+  cfg: {
+    ramTopology: 'DUAL_SCREW_Y1_Y2',
+    bendingLen: 2500,
+    screwDist: 2150,
+    scaleDist: 2050,
+    daylight: 420,
+    maxStroke: 200,
+    auxX: true, auxR: true, auxZ1: true, auxZ2: true, auxCrown: true,
+    crownBus: 'ETHERCAT_EM02DP_0',
+    feedbackMode: 'WITH_LINEAR_SCALE',
+    scaleResUm: 1.0,
+    servoOaObPpr: 10000,
+    homingMode: 'ORG_AND_EZ_LATCH',
+    aopdInstalled: false,
+    forceTier: 'TIER_2_RS485_MODBUS',
+    rs485Baud: 115200, y1Slave: 1, y2Slave: 2,
+    ratedRpm: 2000, maxRpm: 3000, ratedTorqueNm: 19.1, peakTorquePct: 250,
+    brakeRelMs: 80, brakeEngMs: 150,
+    axes: {
+      Y1: { port: 'DB25_AXIS_0', ppr: 10000, ng: 5, dg: 1, zm: 24, zs: 48, leadUm: 16000, inv: false, mode: 'P+D (Mode 0)', refMm: 350.000, backlash: 0 },
+      Y2: { port: 'DB25_AXIS_1', ppr: 10000, ng: 5, dg: 1, zm: 24, zs: 48, leadUm: 16000, inv: false, mode: 'P+D (Mode 0)', refMm: 350.000, backlash: 0 },
+      X:  { port: 'DB25_AXIS_2', ppr: 10000, ng: 1, dg: 1, zm: 20, zs: 40, leadUm: 10000, inv: false, mode: 'P+D (Mode 0)', refMm: 600.000, backlash: 0.020 },
+      R:  { port: 'DB25_AXIS_3', ppr: 10000, ng: 5, dg: 1, zm: 20, zs: 20, leadUm: 5000,  inv: false, mode: 'P+D (Mode 0)', refMm: 150.000, backlash: 0.015 },
+      Z1: { port: 'DB25_AXIS_4', ppr: 10000, ng: 1, dg: 1, zm: 20, zs: 30, leadUm: 20000, inv: false, mode: 'P+D (Mode 0)', refMm: 200.000, backlash: 0.030 },
+      Z2: { port: 'DB25_AXIS_5', ppr: 10000, ng: 1, dg: 1, zm: 20, zs: 30, leadUm: 20000, inv: true,  mode: 'P+D (Mode 0)', refMm: 2300.000, backlash: 0.030 },
+      CROWN: { port: 'EM02DP_CH0', ppr: 10000, ng: 10, dg: 1, zm: 1, zs: 1, leadUm: 4000, inv: false, mode: 'P+D (Mode 0)', refMm: 0.000, backlash: 0.010 }
+    },
+    complianceMmPerTon: 0.014,
+    maxCompCapMm: 2.00,
+    maxBeltSlipMm: 1.50,
+    approachSpeed: 100.0,
+    muteOffsetMm: 4.0,
+    workingSpeed: 10.0,
+    decompDistMm: 0.60,
+    decompSpeed: 4.0,
+    returnSpeed: 110.0,
+    accMmS2: 800,
+    jerkMs: 60,
+    efficiency: 0.85,
+    maxTonnage: 32.0,
+    maxSingleScrewTon: 18.0,
+    dwellHighPct: 130,
+    maxDwellSec: 1.50,
+    crownGain: 0.045,
+    swMinY: 5.0, swMaxY: 355.0,
+    inPosMm: 0.005,
+    maxTiltMm: 1.50,
+    skewWarnMm: 0.30,
+    skewTripMm: 1.00,
+    autoLubeStrokes: 300
+  }
+};
+S.saved = JSON.parse(JSON.stringify(S.cfg));
+
+function gcd(a, b) { a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b)); while (b) { const t = b; b = a % b; a = t; } return a || 1; }
+
+function calcAxis(ax) {
+  const iTotal = (ax.ng / ax.dg) * (ax.zs / ax.zm);
+  const effLeadMm = (ax.leadUm / 1000.0) / iTotal;
+  const rawNum = 1000 * ax.ppr * ax.ng * ax.zs;
+  const rawDen = ax.leadUm * ax.dg * ax.zm;
+  const g = gcd(rawNum, rawDen);
+  const nume = rawNum / g, denom = rawDen / g;
+  const pulsesPerMm = rawNum / rawDen;
+  const vRatedMmS = (S.cfg.ratedRpm / 60.0) * effLeadMm;
+  const vMaxMmS = (S.cfg.maxRpm / 60.0) * effLeadMm;
+  const maxFreqHz = S.cfg.approachSpeed * pulsesPerMm;
+  const singleScrewPeakTon = (2 * Math.PI * (S.cfg.ratedTorqueNm * S.cfg.peakTorquePct / 100.0) * iTotal * S.cfg.efficiency) / (ax.leadUm * 1e-6) / 9806.65;
+  return { iTotal, effLeadMm, nume, denom, pulsesPerMm, vRatedMmS, vMaxMmS, maxFreqHz, singleScrewPeakTon };
+}
+
+function getDiffs() {
+  const diffs = [];
+  const walk = (a, b, p) => {
+    for (const k of Object.keys(a)) {
+      const path = p ? p + '.' + k : k;
+      if (typeof a[k] === 'object' && a[k] !== null) walk(a[k], b[k], path);
+      else if (a[k] !== b[k]) {
+        const rehome = S.screen === 'drive' || path.endsWith('refMm') || path.includes('ramTopology') || path.includes('feedbackMode') || path.startsWith('axes.');
+        diffs.push({ path, before: b[k], after: a[k], impact: rehome ? 'REHOME_REQUIRED' : 'HOT_APPLY_STOPPED' });
+      }
+    }
+  };
+  walk(S.cfg, S.saved, '');
+  return diffs;
+}
+
+function t(vi, en) { return S.lang === 'vi' ? vi : en; }
+
+function activeAxesList() {
+  const list = S.cfg.ramTopology === 'DUAL_SCREW_Y1_Y2' ? ['Y1', 'Y2'] : ['Y1'];
+  if (S.cfg.auxX) list.push('X');
+  if (S.cfg.auxR) list.push('R');
+  if (S.cfg.auxZ1) list.push('Z1');
+  if (S.cfg.auxZ2) list.push('Z2');
+  if (S.cfg.auxCrown) list.push('CROWN');
+  if (!list.includes(S.selAxis)) S.selAxis = list[0];
+  return list;
+}
+
+function render() {
+  const panel = document.getElementById('panel');
+  const diffs = getDiffs();
+  const canEdit = S.role === 'SERVICE';
+  const aopdWarn = !S.cfg.aopdInstalled && S.cfg.workingSpeed > 10.0;
+  const yCalc = calcAxis(S.cfg.axes.Y1);
+  const freqErr = yCalc.maxFreqHz > 1800000;
+  const hasErr = aopdWarn || freqErr || (S.cfg.skewTripMm <= S.cfg.skewWarnMm);
+
+  const profileTag = S.cfg.ramTopology === 'DUAL_SCREW_Y1_Y2' ? 'Y1/Y2' : 'Single Y';
+  const fbTag = S.cfg.feedbackMode === 'WITH_LINEAR_SCALE' ? t('Có thước quang', 'Linear Scale') : t('Không thước (Bù đàn hồi)', 'No-Scale (Comp)');
+
+  let bodyHtml = '';
+  if (S.screen === 'inventory') {
+    bodyHtml = `
+      <div class="head">
+        <h1>${t('Parameters · Danh mục Tham số Máy', 'Parameters · Machine Settings Inventory')}</h1>
+        <span class="stamp">SMC606-IEC · Pulse/Dir · Rev ${S.rev}</span>
+      </div>
+      <div class="message">${t(
+        'Hai phân khu OEM (Controller/Drive & Calibration/Limits) đã mở khóa cho cấu hình Servo Xung Chiều + Hộp số + Đai răng + Vitme trên Leadshine SMC606-IEC.',
+        'OEM sections (Controller/Drive & Calibration/Limits) unlocked for Pulse/Dir Servo + Gearbox + Belt + Ball Screw on Leadshine SMC606-IEC.'
+      )}</div>
+      <table class="inventory">
+        <thead><tr>
+          <th style="width:24%">${t('Phân khu', 'Section')}</th>
+          <th style="width:28%">${t('Schema / Chủ sở hữu', 'Schema / Owner')}</th>
+          <th style="width:28%">${t('Phạm vi & Tác động', 'Scope & Impact')}</th>
+          <th style="width:20%">${t('Thao tác', 'Action')}</th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>HMI Preferences</strong></td>
+            <td>PB11 P1–P4 · C33<small>${t('Ngôn ngữ, đơn vị hiển thị, cột & nút', 'Language, display units, columns & buttons')}</small></td>
+            <td><span class="badge ro">${t('Chỉ đọc tại đây', 'Read-only here')}</span><small>${t('Sửa tại trang User Preferences', 'Edit in User Preferences')}</small></td>
+            <td><button disabled>${t('Xem tại PB11', 'View in PB11')}</button></td>
+          </tr>
+          <tr>
+            <td><strong>Controller / Drive</strong></td>
+            <td>MACHINE_DRIVE/1 · SQLite + SMC606<small>${profileTag} · ${activeAxesList().length} ${t('trục', 'axes')} · ${fbTag}</small></td>
+            <td><span class="badge rehome">REHOME_REQUIRED</span><small>${t('Khung máy, hộp số/puly/vitme, thước quang & kênh lực', 'Topology, gear/belt/screw, linear scale & force bus')}</small></td>
+            <td><button onclick="openScreen('drive')" ${!canEdit?'disabled':''}>${t('Mở cấu hình máy', 'Open Setup')}</button></td>
+          </tr>
+          <tr>
+            <td><strong>Calibration / Limits</strong></td>
+            <td>MACHINE_CALIB/1 · SQLite + SMC606<small>Approach ${S.cfg.approachSpeed} / Work ${S.cfg.workingSpeed} mm/s · Max ${S.cfg.maxTonnage}T</small></td>
+            <td><span class="badge hot">HOT_APPLY_STOPPED</span><small>${t('Gốc chuẩn, bù giãn đai/khung, xả nén, I²t & lệch Y1–Y2', 'Reference datum, deflection comp, decomp, I²t & skew')}</small></td>
+            <td><button onclick="openScreen('calib')" ${!canEdit?'disabled':''}>${t('Mở hiệu chuẩn', 'Open Calibration')}</button></td>
+          </tr>
+          <tr>
+            <td><strong>DEMO_EDITOR/1</strong></td>
+            <td>Target contract · C45 Regression<small>${t('Giữ nguyên 3 field kiểm thử hợp đồng gốc', 'Retains 3 fields for C45 contract regression')}</small></td>
+            <td><span class="badge ro">SIM_FIXTURE</span><small>${t('Không tác động phần cứng SMC606-IEC', 'Does not affect SMC606-IEC hardware')}</small></td>
+            <td><button disabled>${t('Hợp đồng C45', 'C45 Fixture')}</button></td>
+          </tr>
+        </tbody>
+      </table>`;
+  } else if (S.screen === 'drive') {
+    const tabs = [
+      t('1. Khung & Trục (6+1)', '1. Frame & Axes (6+1)'),
+      t('2. Chuỗi Truyền Động', '2. Drivetrain Math'),
+      t('3. Phản Hồi & I/O', '3. Feedback & I/O'),
+      t('4. Kênh Lực & Phanh', '4. Force Bus & Brake')
+    ];
+    bodyHtml = `
+      <div class="head">
+        <h1>Parameters · Controller / Drive</h1>
+        <span class="stamp warn">MACHINE_DRIVE/1 · REHOME_REQUIRED</span>
+      </div>
+      <div class="subtabs">${tabs.map((lb,i)=>`<button class="${S.driveTab===i?'selected':''}" onclick="setDriveTab(${i})">${lb}</button>`).join('')}</div>
+      ${freqErr ? `<div class="message error">${t('LỖI PHẦN CỨNG: Tần số xung đỉnh vượt ngưỡng an toàn 1.80 MHz của SMC606-IEC! Hãy giảm Xung/vòng trên Servo Drive hoặc tốc độ chạy nhanh.', 'HARDWARE LIMIT: Peak pulse frequency exceeds 1.80 MHz safe limit of SMC606-IEC!')}</div>` : ''}
+      <div class="editor-main">
+        <div class="scroll-pane">${renderDriveTab()}</div>
+        ${renderRightSidebar(diffs)}
+      </div>`;
+  } else if (S.screen === 'calib') {
+    const tabs = [
+      t('1. Gốc & Bù Đàn Hồi', '1. Datum & Deflection'),
+      t('2. Tốc Độ & Xả Nén', '2. Speeds & Decomp'),
+      t('3. Lực, Nhiệt I²t & Crown', '3. Force, I²t & Crown'),
+      t('4. Đồng Bộ Y1–Y2 & Lube', '4. Gantry Sync & Lube')
+    ];
+    bodyHtml = `
+      <div class="head">
+        <h1>Parameters · Calibration / Limits</h1>
+        <span class="stamp">MACHINE_CALIB/1 · HOT_APPLY_STOPPED</span>
+      </div>
+      <div class="subtabs">${tabs.map((lb,i)=>`<button class="${S.calibTab===i?'selected':''}" onclick="setCalibTab(${i})">${lb}</button>`).join('')}</div>
+      ${aopdWarn ? `<div class="message error">${t('CHẶN AN TOÀN ISO 12622: Chưa khai báo lắp Laser AOPD (Tab Phản Hồi & I/O) nên Tốc độ chấn làm việc bắt buộc ≤ 10.0 mm/s!', 'ISO 12622 SAFETY GATE: Working speed must be ≤ 10.0 mm/s when AOPD Laser Guard is not installed!')}</div>` : ''}
+      <div class="editor-main">
+        <div class="scroll-pane">${renderCalibTab()}</div>
+        ${renderRightSidebar(diffs)}
+      </div>`;
+  }
+
+  panel.innerHTML = `
+    <header class="topline">
+      <span>Menu → Service → Parameters${S.screen==='drive'?' → Controller / Drive':S.screen==='calib'?' → Calibration / Limits':''}</span>
+      <span>SMC606-IEC (192.168.1.3) · ${S.stopped} · Role: ${S.role}</span>
+    </header>
+    <nav class="rail">
+      <button class="lang-btn" onclick="toggleLang()" title="VI/EN">${S.lang.toUpperCase()}</button>
+      <button onclick="goBack()" title="Back">↶</button>
+    </nav>
+    <section class="content">${bodyHtml}</section>
+    <footer class="bottom">
+      <div class="hint">${
+        !canEdit ? t('Đang ở quyền OPERATOR: chỉ xem danh mục, khóa chỉnh sửa tham số OEM.', 'OPERATOR role: read-only access, OEM editing locked.') :
+        diffs.length > 0 ? t(`Có ${diffs.length} thay đổi bản nháp chưa lưu (${S.syncStatus}). Bấm "Xem thay đổi" để kiểm tra trước khi nạp.`, `${diffs.length} unsaved draft change(s). Open "Review Diff" before applying.`) :
+        t('Bản lưu SQLite và bộ nhớ Retain trên SMC606-IEC đang đồng bộ (CRC32 khớp).', 'SQLite store and SMC606-IEC Retain memory are synchronized (CRC32 matched).')
+      }</div>
+      ${S.screen !== 'inventory' ? `
+        <button class="primary" onclick="openDiff()" ${(!canEdit || diffs.length===0 || hasErr)?'disabled':''}>${t('Xem thay đổi & Lưu', 'Review Diff & Save')} (${diffs.length})</button>
+        <button onclick="discardDraft()" ${(!canEdit || diffs.length===0)?'disabled':''}>${t('Hủy bản nháp', 'Discard Draft')}</button>
+        <button onclick="openScreen('inventory')">${t('Danh mục', 'Inventory')}</button>
+      ` : `<button onclick="openScreen('drive')" ${!canEdit?'disabled':''}>Controller / Drive</button><button onclick="openScreen('calib')" ${!canEdit?'disabled':''}>Calibration / Limits</button>`}
+    </footer>
+    <div class="foot">
+      <span>PB-SMC606-01 · ${profileTag} · ${fbTag} · ${S.cfg.forceTier}</span>
+      <span>Stored Rev ${S.rev} · ${S.syncStatus}</span>
+      <span>Win-x64 / Linux-x64 Native · Modbus TCP :502</span>
+    </div>
+    ${S.showDiff ? renderDiffModal(diffs) : ''}
+  `;
+}
+
+function renderDriveTab() {
+  const c = S.cfg;
+  if (S.driveTab === 0) {
+    const isDual = c.ramTopology === 'DUAL_SCREW_Y1_Y2';
+    return `<table class="param-table">
+      <thead><tr><th style="width:42%">${t('Thông số Khung & Trục', 'Topology Parameter')}</th><th style="width:34%">${t('Giá trị cấu hình', 'Configured Value')}</th><th style="width:24%">${t('Ghi chú vật lý', 'Engineering Note')}</th></tr></thead>
+      <tbody>
+        <tr><td><strong>${t('Cấu trúc Vitme Dầm Chấn', 'Ram Screw Topology')}</strong><small>RamTopology · MachineProfile</small></td>
+          <td><select onchange="upd('ramTopology',this.value)"><option value="DUAL_SCREW_Y1_Y2" ${isDual?'selected':''}>2 Vitme 2 bên (Dual Y1 + Y2)</option><option value="SINGLE_SCREW_Y" ${!isDual?'selected':''}>1 Vitme giữa (Single Central Y)</option></select></td>
+          <td>${isDual ? t('Axis_0 = Y1, Axis_1 = Y2', 'Axis_0 = Y1, Axis_1 = Y2') : t('Axis_0 = Y (Dư Axis_5 cho Crown!)', 'Axis_0 = Y (Axis_5 free for Crown)')}</td></tr>
+        <tr><td><strong>${t('Chiều dài bàn chấn / Khoảng cách 2 Vitme', 'Bending Length / Screw Spacing')}</strong><small>BendingLengthMm · ScrewCenterDistanceMm</small></td>
+          <td><div class="inline-pair"><input type="number" value="${c.bendingLen}" onchange="updNum('bendingLen',this.value)"><span>/</span><input type="number" value="${c.screwDist}" ${!isDual?'disabled':''} onchange="updNum('screwDist',this.value)"></div></td>
+          <td>mm · ${isDual ? t('Tính góc Tilt & tải lệch tâm', 'Used for Tilt & eccentric load') : t('Máy 1 vitme trung tâm', 'Central single screw')}</td></tr>
+        <tr><td><strong>${t('Khoảng sáng tối đa (Daylight) / Hành trình (Stroke)', 'Max Daylight / Max Ram Stroke')}</strong><small>MaxDaylightMm · MaxStrokeMm</small></td>
+          <td><div class="inline-pair"><input type="number" value="${c.daylight}" onchange="updNum('daylight',this.value)"><span>/</span><input type="number" value="${c.maxStroke}" onchange="updNum('maxStroke',this.value)"></div></td>
+          <td>mm (Stroke &lt; Daylight)</td></tr>
+        <tr><td><strong>${t('Các trục cử sau kích hoạt (DB25)', 'Enabled Backgauge Axes (DB25)')}</strong><small>Axis_2..Axis_5 On-Board</small></td>
+          <td>
+            <label><input type="checkbox" ${c.auxX?'checked':''} onchange="updBool('auxX',this.checked)"> X </label>&nbsp;
+            <label><input type="checkbox" ${c.auxR?'checked':''} onchange="updBool('auxR',this.checked)"> R </label>&nbsp;
+            <label><input type="checkbox" ${c.auxZ1?'checked':''} onchange="updBool('auxZ1',this.checked)"> Z1 </label>&nbsp;
+            <label><input type="checkbox" ${c.auxZ2?'checked':''} onchange="updBool('auxZ2',this.checked)"> Z2 </label>
+          </td>
+          <td>${t('Khít 6 cổng DB25 on-board', 'Fits 6 on-board DB25 ports')}</td></tr>
+        <tr><td><strong>${t('Trục thứ 7: Bàn Nêm Bù Võng (Crowning)', '7th Axis: Motorized Crowning')}</strong><small>EnabledAuxAxes.Crowning · Channel</small></td>
+          <td><div class="inline-pair" style="grid-template-columns:auto 1fr">
+            <input type="checkbox" ${c.auxCrown?'checked':''} onchange="updBool('auxCrown',this.checked)">
+            <select ${!c.auxCrown?'disabled':''} onchange="upd('crownBus',this.value)">
+              ${!isDual ? `<option value="DB25_AXIS_5" ${c.crownBus==='DB25_AXIS_5'?'selected':''}>DB25 On-board Axis_5 (Free)</option>` : ''}
+              <option value="ETHERCAT_EM02DP_0" ${c.crownBus==='ETHERCAT_EM02DP_0'?'selected':''}>Module xung EM02DP-E1 (eth1)</option>
+              <option value="CANOPEN_STEP_SERVO" ${c.crownBus==='CANOPEN_STEP_SERVO'?'selected':''}>CANopen Step/Servo (CAN0)</option>
+              <option value="RS485_ACTUATOR" ${c.crownBus==='RS485_ACTUATOR'?'selected':''}>RS485 Modbus Actuator</option>
+            </select></div></td>
+          <td>${c.auxCrown ? t('Mở khóa tự tính bù võng', 'Unlocks auto crowning calc') : t('Tắt (Bù võng tay / Không có)', 'Disabled / Manual')}</td></tr>
+      </tbody></table>`;
+  }
+  if (S.driveTab === 1) {
+    const list = activeAxesList();
+    const ax = c.axes[S.selAxis];
+    return `
+      <div class="axis-bar"><span>${t('Chọn trục:', 'Select Axis:')}</span>
+        ${list.map(k => `<button class="${S.selAxis===k?'selected':''}" onclick="selAx('${k}')">${k==='Y1'&&c.ramTopology==='SINGLE_SCREW_Y'?'Y (Center)':k}</button>`).join('')}
+      </div>
+      <table class="param-table">
+        <thead><tr><th style="width:42%">${t('Khâu cơ khí / xung ('+S.selAxis+')', 'Drivetrain Stage ('+S.selAxis+')')}</th><th style="width:34%">${t('Thông số bản vẽ', 'Blueprint Value')}</th><th style="width:24%">${t('Đơn vị / Ý nghĩa', 'Unit / Meaning')}</th></tr></thead>
+        <tbody>
+          <tr><td><strong>${t('Cổng vật lý & Kiểu phát xung', 'Hardware Port & Pulse Mode')}</strong><small>ChannelBinding · Axis_SetPulseMode</small></td>
+            <td><select onchange="updAx('mode',this.value)"><option ${ax.mode.includes('0')?'selected':''}>P+D (Mode 0)</option><option ${ax.mode.includes('4')?'selected':''}>CW/CCW (Mode 4)</option></select></td>
+            <td><span class="mono">${ax.port}</span></td></tr>
+          <tr><td><strong>${t('Số xung lệnh / 1 vòng Motor', 'Command Pulses / Motor Rev')}</strong><small>MotorPulsesPerRev (trên Servo Drive)</small></td>
+            <td><input type="number" step="100" value="${ax.ppr}" onchange="updAxNum('ppr',this.value)"></td>
+            <td>pulses/rev (≤ 1.8 MHz)</td></tr>
+          <tr><td><strong>${t('Tỉ số Hộp số giảm tốc (N : D)', 'Planetary Gearbox Ratio (N : D)')}</strong><small>GearboxRatioNum : Denom</small></td>
+            <td><div class="inline-pair"><input type="number" min="1" value="${ax.ng}" onchange="updAxNum('ng',this.value)"><span>:</span><input type="number" min="1" value="${ax.dg}" onchange="updAxNum('dg',this.value)"></div></td>
+            <td>i_gear = ${(ax.ng/ax.dg).toFixed(3)}</td></tr>
+          <tr><td><strong>${t('Số răng Puly Hộp số (Z1) : Puly Vitme (Z2)', 'Timing Belt Pulley Teeth Z1 : Z2')}</strong><small>PulleyTeethMotor : PulleyTeethScrew</small></td>
+            <td><div class="inline-pair"><input type="number" min="8" value="${ax.zm}" onchange="updAxNum('zm',this.value)"><span>:</span><input type="number" min="8" value="${ax.zs}" onchange="updAxNum('zs',this.value)"></div></td>
+            <td>i_belt = ${(ax.zs/ax.zm).toFixed(3)}</td></tr>
+          <tr><td><strong>${t('Bước xoắn Vitme & Chiều quay', 'Ball Screw Lead & Direction')}</strong><small>ScrewLeadMm · InvertPulseDir</small></td>
+            <td><div class="inline-pair" style="grid-template-columns:1fr auto"><input type="number" step="0.5" value="${(ax.leadUm/1000).toFixed(3)}" onchange="updAxLead(this.value)"><label style="font-size:13px"><input type="checkbox" ${ax.inv?'checked':''} onchange="updAxBool('inv',this.checked)"> Invert</label></div></td>
+            <td>mm/rev (${ax.leadUm} µm)</td></tr>
+        </tbody></table>`;
+  }
+  if (S.driveTab === 2) {
+    const isScale = c.feedbackMode === 'WITH_LINEAR_SCALE';
+    return `<table class="param-table">
+      <thead><tr><th style="width:42%">${t('Phản hồi vị trí & I/O An toàn', 'Feedback & Safety I/O')}</th><th style="width:34%">${t('Cấu hình', 'Setting')}</th><th style="width:24%">${t('Đấu nối DB25', 'DB25 Wiring')}</th></tr></thead>
+      <tbody>
+        <tr><td><strong>${t('Chế độ phản hồi trục chấn đứng (Y/Y1–Y2)', 'Ram Position Feedback Mode')}</strong><small>YFeedbackMode (2 chế độ chuyển đổi)</small></td>
+          <td><select onchange="upd('feedbackMode',this.value)">
+            <option value="WITH_LINEAR_SCALE" ${isScale?'selected':''}>1. Có Thước Quang (Linear Scale RS-422)</option>
+            <option value="WITHOUT_LINEAR_SCALE_SERVO_OAOB" ${!isScale?'selected':''}>2. Không Thước Quang (Servo OA/OB + Bù Đàn Hồi)</option>
+          </select></td>
+          <td>${isScale ? t('Chân A±/B±/Z± nhận Thước quang', 'DB25 A±/B±/Z± ← Linear Scale') : t('Chân A±/B±/Z± nhận OA/OB từ Drive', 'DB25 A±/B±/Z± ← Drive OA/OB')}</td></tr>
+        ${isScale ? `
+        <tr><td><strong>${t('Độ phân giải Thước quang (sau giải mã 4×)', 'Linear Scale Resolution (after 4×)')}</strong><small>YScaleResolutionUm · Givi Misure / Heidenhain</small></td>
+          <td><select onchange="updNum('scaleResUm',this.value)">
+            <option value="0.5" ${c.scaleResUm===0.5?'selected':''}>0.5 µm (0.0005 mm)</option>
+            <option value="1" ${c.scaleResUm===1?'selected':''}>1.0 µm (0.001 mm — Chuẩn)</option>
+            <option value="5" ${c.scaleResUm===5?'selected':''}>5.0 µm (0.005 mm)</option>
+          </select></td>
+          <td>${(S.cfg.approachSpeed/(c.scaleResUm*0.001)/1000).toFixed(1)} kHz &ll; 4000 kHz</td></tr>` : `
+        <tr><td><strong>${t('Xung chia phản hồi OA/OB từ Servo Drive', 'Servo Divided Output Pulses (OA/OB 4×)')}</strong><small>ServoFeedbackPulsesPerRev · Chuẩn MG08</small></td>
+          <td><input type="number" step="500" value="${c.servoOaObPpr}" onchange="updNum('servoOaObPpr',this.value)"></td>
+          <td>pulses/rev (Bắt kẹt trục & pha Z)</td></tr>`}
+        <tr><td><strong>${t('Phương pháp lấy gốc chuẩn (Homing)', 'Reference Homing Method')}</strong><small>HomingMethod · SMC606 EzLatch</small></td>
+          <td><select onchange="upd('homingMode',this.value)"><option value="ORG_AND_EZ_LATCH" ${c.homingMode==='ORG_AND_EZ_LATCH'?'selected':''}>Cảm biến ORG + Chốt cứng pha Z (EzLatch)</option><option value="ORG_SWITCH_ONLY" ${c.homingMode==='ORG_SWITCH_ONLY'?'selected':''}>Chỉ cảm biến gốc ORG (ZeroLatch)</option></select></td>
+          <td>NOT Axis_Org[n] + Z±</td></tr>
+        <tr><td><strong>${t('Hệ thống Laser bảo vệ ngón tay (AOPD)', 'Finger Protection Laser Guard (AOPD)')}</strong><small>AopdLaserGuardInstalled · ISO 12622</small></td>
+          <td><select onchange="updBool('aopdInstalled',this.value==='true')"><option value="false" ${!c.aopdInstalled?'selected':''}>Không lắp (Khóa cứng Work ≤ 10 mm/s)</option><option value="true" ${c.aopdInstalled?'selected':''}>Có lắp AOPD hợp chuẩn (Mở tới 25 mm/s)</option></select></td>
+          <td>Safety Relay + Muting DI</td></tr>
+      </tbody></table>`;
+  }
+  return `<table class="param-table">
+    <thead><tr><th style="width:42%">${t('Kênh Khống chế Lực, Servo & Phanh Từ', 'Force Bus, Servo & Vertical Brake')}</th><th style="width:34%">${t('Cấu hình', 'Setting')}</th><th style="width:24%">${t('Vai trò bảo vệ', 'Protection Role')}</th></tr></thead>
+    <tbody>
+      <tr><td><strong>${t('Cấp khống chế Moment & Đọc Lực Chấn', 'Torque Limit & Tonnage Readback Tier')}</strong><small>ForceControlTier (hỗ trợ đủ 3 cấp)</small></td>
+        <td><select onchange="upd('forceTier',this.value)">
+          <option value="TIER_1_DRIVE_FIXED" ${c.forceTier==='TIER_1_DRIVE_FIXED'?'selected':''}>Cấp 1: Cố định trong Drive (+ DO 2 mức)</option>
+          <option value="TIER_2_RS485_MODBUS" ${c.forceTier==='TIER_2_RS485_MODBUS'?'selected':''}>Cấp 2: RS485 Modbus tới Servo Drive (0đ phụ)</option>
+          <option value="TIER_3_ANALOG_EM06AX" ${c.forceTier==='TIER_3_ANALOG_EM06AX'?'selected':''}>Cấp 3: Module Analog 0–10V (EM06AX)</option>
+        </select></td>
+        <td>${c.forceTier==='TIER_2_RS485_MODBUS' ? `Baud ${c.rs485Baud} · ID ${c.y1Slave},${c.y2Slave}` : c.forceTier==='TIER_3_ANALOG_EM06AX' ? 'T-REF & MON (1–4 ms)' : 'ESTIMATED_ADVISORY'}</td></tr>
+      <tr><td><strong>${t('Tốc độ Định mức / Cực đại Servo', 'Servo Rated / Max Speed')}</strong><small>ServoRatedRpm · ServoMaxRpm</small></td>
+        <td><div class="inline-pair"><input type="number" step="100" value="${c.ratedRpm}" onchange="updNum('ratedRpm',this.value)"><span>/</span><input type="number" step="100" value="${c.maxRpm}" onchange="updNum('maxRpm',this.value)"></div></td>
+        <td>rpm</td></tr>
+      <tr><td><strong>${t('Moment Định mức (Nm) / Trần Quá tải Đỉnh (%)', 'Rated Torque (Nm) / Max Peak Overload (%)')}</strong><small>ServoRatedTorqueNm · MaxPeakTorquePercent</small></td>
+        <td><div class="inline-pair"><input type="number" step="0.5" value="${c.ratedTorqueNm}" onchange="updNum('ratedTorqueNm',this.value)"><span>/</span><input type="number" step="10" value="${c.peakTorquePct}" onchange="updNum('peakTorquePct',this.value)"></div></td>
+        <td>Nm / % (200–300%)</td></tr>
+      <tr><td><strong>${t('Trễ Nhả / Đóng Phanh Từ Trục Đứng (24V)', 'Vertical Holding Brake Release / Engage Delay')}</strong><small>BrakeReleaseDelayMs · BrakeEngageDelayMs</small></td>
+        <td><div class="inline-pair"><input type="number" step="10" value="${c.brakeRelMs}" onchange="updNum('brakeRelMs',this.value)"><span>/</span><input type="number" step="10" value="${c.brakeEngMs}" onchange="updNum('brakeEngMs',this.value)"></div></td>
+        <td>ms (${t('Chống sụt dầm khi bật/tắt', 'Anti-sag sequence')})</td></tr>
+    </tbody></table>`;
+}
+
+function renderCalibTab() {
+  const c = S.cfg;
+  const isScale = c.feedbackMode === 'WITH_LINEAR_SCALE';
+  const isDual = c.ramTopology === 'DUAL_SCREW_Y1_Y2';
+  if (S.calibTab === 0) {
+    return `<table class="param-table">
+      <thead><tr><th style="width:44%">${t('Chuẩn Gốc & Bù Sai Lệch Cơ Khí', 'Reference Datum & Deflection Comp')}</th><th style="width:32%">${t('Giá trị', 'Value')}</th><th style="width:24%">${t('Chế độ áp dụng', 'Active Mode')}</th></tr></thead>
+      <tbody>
+        <tr><td><strong>${t('Tọa độ chuẩn tại vạch gốc Y1 / Y2 (Reference)', 'Y1 / Y2 Reference Datum at Z-Index')}</strong><small>ReferencePositionMm[Y1, Y2] · REHOME_REQUIRED</small></td>
+          <td><div class="inline-pair"><input type="number" step="0.01" value="${c.axes.Y1.refMm.toFixed(3)}" onchange="updRef('Y1',this.value)"><span>/</span><input type="number" step="0.01" value="${c.axes.Y2.refMm.toFixed(3)}" ${!isDual?'disabled':''} onchange="updRef('Y2',this.value)"></div></td>
+          <td>mm (${t('Đo bằng căn chuẩn', 'Gauge-block calibrated')})</td></tr>
+        <tr><td><strong>${t('Bù rơ đảo chiều cử sau X / R (Backlash)', 'Backgauge Backlash Compensation X / R')}</strong><small>BacklashCompMm[X, R]</small></td>
+          <td><div class="inline-pair"><input type="number" step="0.005" value="${c.axes.X.backlash.toFixed(3)}" onchange="updBl('X',this.value)"><span>/</span><input type="number" step="0.005" value="${c.axes.R.backlash.toFixed(3)}" onchange="updBl('R',this.value)"></div></td>
+          <td>mm (ST compensation)</td></tr>
+        ${!isScale ? `
+        <tr style="background:#eef7ea"><td><strong>${t('Hệ số Bù Giãn Đai + Banh Khung Chữ C', 'Belt Stretch + C-Frame Deflection Gain')}</strong><small>NoScaleComplianceMmPerTon (Đang BẬT cho Không Thước Quang)</small></td>
+          <td><input type="number" step="0.001" value="${c.complianceMmPerTon}" onchange="updNum('complianceMmPerTon',this.value)"></td>
+          <td>mm / Tấn (+${(c.complianceMmPerTon*20).toFixed(3)} mm @ 20T)</td></tr>
+        <tr style="background:#eef7ea"><td><strong>${t('Trần Cứng Tối Đa cho Lượng Bù Đàn Hồi', 'Hard Safety Cap on Deflection Compensation')}</strong><small>MaxCompensationCapMm (Chống bù lố hỏng cối)</small></td>
+          <td><input type="number" step="0.1" value="${c.maxCompCapMm}" onchange="updNum('maxCompCapMm',this.value)"></td>
+          <td>mm (Max cap)</td></tr>` : `
+        <tr style="background:#e6f2f6"><td><strong>${t('Ngưỡng Cắt Khẩn Nhảy Răng / Đứt Dây Đai', 'Belt Tooth-Jump / Breakage Trip Window')}</strong><small>MaxMotorToScaleSlipMm = |Pos_Motor - Pos_Scale|</small></td>
+          <td><input type="number" step="0.1" value="${c.maxBeltSlipMm}" onchange="updNum('maxBeltSlipMm',this.value)"></td>
+          <td>mm (${t('Thước quang tự bù giãn đai', 'Scale auto-compensates stretch')})</td></tr>`}
+      </tbody></table>`;
+  }
+  if (S.calibTab === 1) {
+    return `<table class="param-table">
+      <thead><tr><th style="width:44%">${t('Chu Trình Tốc Độ & Xả Nén Đàn Hồi', 'Cycle Speeds & Decompression')}</th><th style="width:32%">${t('Giá trị', 'Value')}</th><th style="width:24%">${t('Ràng buộc an toàn', 'Safety Constraint')}</th></tr></thead>
+      <tbody>
+        <tr><td><strong>${t('Tốc độ Lao xuống nhanh / Rút về nhanh', 'Fast Approach / Fast Return Speed')}</strong><small>FastApproachSpeedMmS · FastReturnSpeedMmS</small></td>
+          <td><div class="inline-pair"><input type="number" value="${c.approachSpeed}" onchange="updNum('approachSpeed',this.value)"><span>/</span><input type="number" value="${c.returnSpeed}" onchange="updNum('returnSpeed',this.value)"></div></td>
+          <td>mm/s</td></tr>
+        <tr><td><strong>${t('Khoảng cách Điểm Đổi Tốc trên mặt tôn (Mute)', 'Mute / Speed-Change Offset Above Sheet')}</strong><small>DefaultMuteOffsetMm</small></td>
+          <td><input type="number" step="0.5" value="${c.muteOffsetMm}" onchange="updNum('muteOffsetMm',this.value)"></td>
+          <td>mm (2.0 – 6.0 mm)</td></tr>
+        <tr><td><strong>${t('Tốc độ Chấn làm việc tối đa (Working Speed)', 'Max Bending Working Speed')}</strong><small>MaxWorkingSpeedMmS · ISO 12622 Gate</small></td>
+          <td><input type="number" step="0.5" value="${c.workingSpeed}" onchange="updNum('workingSpeed',this.value)"></td>
+          <td>${c.aopdInstalled ? 'AOPD ON (≤ 25 mm/s)' : '<strong>No AOPD: ≤ 10.0 mm/s!</strong>'}</td></tr>
+        <tr><td><strong>${t('Quãng đường & Tốc độ Xả Nén Đáy (Decompression)', 'Bottom Decompression Distance & Speed')}</strong><small>DecompressionDistanceMm · SpeedMmS (Chống dội đai & DC Bus)</small></td>
+          <td><div class="inline-pair"><input type="number" step="0.1" value="${c.decompDistMm}" onchange="updNum('decompDistMm',this.value)"><span>@</span><input type="number" step="0.5" value="${c.decompSpeed}" onchange="updNum('decompSpeed',this.value)"></div></td>
+          <td>mm @ mm/s (S-Curve)</td></tr>
+        <tr><td><strong>${t('Gia tốc dầm & Độ mượt S-Curve Jerk', 'Ram Acceleration & S-Curve Jerk Time')}</strong><small>RamAccMmS2 · SCurveJerkMs (&gt; 0 bắt buộc)</small></td>
+          <td><div class="inline-pair"><input type="number" step="50" value="${c.accMmS2}" onchange="updNum('accMmS2',this.value)"><span>/</span><input type="number" step="10" value="${c.jerkMs}" onchange="updNum('jerkMs',this.value)"></div></td>
+          <td>mm/s² · ms</td></tr>
+      </tbody></table>`;
+  }
+  if (S.calibTab === 2) {
+    return `<table class="param-table">
+      <thead><tr><th style="width:44%">${t('Giới Hạn Lực, Bảo Vệ Nhiệt I²t & Bù Võng', 'Tonnage, I²t Thermal & Crowning')}</th><th style="width:32%">${t('Giá trị', 'Value')}</th><th style="width:24%">${t('Ghi chú cơ–điện', 'Electro-Mechanical Note')}</th></tr></thead>
+      <tbody>
+        <tr><td><strong>${t('Hiệu suất chuỗi truyền động thực nghiệm (η)', 'Calibrated Drivetrain Efficiency (η)')}</strong><small>DrivetrainEfficiency (Hộp số × Đai × Vitme)</small></td>
+          <td><input type="number" step="0.01" value="${c.efficiency}" onchange="updNum('efficiency',this.value)"></td>
+          <td>0.50 – 0.98 (Load-cell cal)</td></tr>
+        <tr><td><strong>${t('Trần lực Toàn máy / Trần lực 1 bên Vitme', 'Max Machine Tonnage / Max Single-Screw Tonnage')}</strong><small>MaxMachineTonnageTon · MaxSingleScrewTonnageTon</small></td>
+          <td><div class="inline-pair"><input type="number" step="1" value="${c.maxTonnage}" onchange="updNum('maxTonnage',this.value)"><span>/</span><input type="number" step="1" value="${c.maxSingleScrewTon}" onchange="updNum('maxSingleScrewTon',this.value)"></div></td>
+          <td>Tấn (Bảo vệ chấn lệch tâm)</td></tr>
+        <tr><td><strong>${t('Bảo vệ Nhiệt I²t khi Ngâm Đáy (Ngưỡng % / Max Giây)', 'BDC Dwell I²t Thermal Cap (Threshold % / Max Sec)')}</strong><small>HighLoadDwellThresholdPct · MaxHighLoadDwellSec</small></td>
+          <td><div class="inline-pair"><input type="number" step="10" value="${c.dwellHighPct}" onchange="updNum('dwellHighPct',this.value)"><span>/</span><input type="number" step="0.1" value="${c.maxDwellSec}" onchange="updNum('maxDwellSec',this.value)"></div></td>
+          <td>% Rated / s (Chống cháy cuộn dây)</td></tr>
+        <tr><td><strong>${t('Hệ số Bàn Nêm Bù Võng Điện (Crowning Gain)', 'Motorized Crowning Gain')}</strong><small>CrowningGainMmPerTonPerM</small></td>
+          <td><input type="number" step="0.005" value="${c.crownGain}" ${!c.auxCrown?'disabled':''} onchange="updNum('crownGain',this.value)"></td>
+          <td>${c.auxCrown ? 'mm / (Tấn/m)' : t('Trục Crowning đang tắt', 'Crowning disabled')}</td></tr>
+      </tbody></table>`;
+  }
+  return `<table class="param-table">
+    <thead><tr><th style="width:44%">${t('Đồng Bộ Song Song Y1–Y2 & Bảo Trì Vitme', 'Y1–Y2 Gantry Sync & Screw Lube')}</th><th style="width:32%">${t('Giá trị', 'Value')}</th><th style="width:24%">${t('Hành động PLC ST', 'PLC ST Interlock')}</th></tr></thead>
+    <tbody>
+      <tr><td><strong>${t('Giới hạn hành trình mềm Y (SW Min / SW Max)', 'Y Software Travel Limits (Min / Max)')}</strong><small>SoftLimitMinMm · SoftLimitMaxMm</small></td>
+        <td><div class="inline-pair"><input type="number" value="${c.swMinY}" onchange="updNum('swMinY',this.value)"><span>..</span><input type="number" value="${c.swMaxY}" onchange="updNum('swMaxY',this.value)"></div></td>
+        <td>mm</td></tr>
+      <tr><td><strong>${t('Cửa sổ xác nhận tới đích BDC & Độ nghiêng côn tối đa', 'BDC In-Position Window & Max Conical Tilt')}</strong><small>InPositionWindowMm · MaxAllowedTiltMm</small></td>
+        <td><div class="inline-pair"><input type="number" step="0.001" value="${c.inPosMm}" onchange="updNum('inPosMm',this.value)"><span>/</span><input type="number" step="0.1" value="${c.maxTiltMm}" ${!isDual?'disabled':''} onchange="updNum('maxTiltMm',this.value)"></div></td>
+        <td>mm (±Tilt bảo vệ ray trượt)</td></tr>
+      <tr><td><strong>${t('Ngưỡng lệch Y1–Y2: Cảnh báo / Cắt khẩn (Critical Trip)', 'Y1–Y2 Skew: Warning / Critical Hard Trip')}</strong><small>DynamicSkewWarningMm · CriticalSkewTripMm</small></td>
+        <td><div class="inline-pair"><input type="number" step="0.05" value="${c.skewWarnMm}" ${!isDual?'disabled':''} onchange="updNum('skewWarnMm',this.value)"><span>/</span><input type="number" step="0.1" value="${c.skewTripMm}" ${!isDual?'disabled':''} onchange="updNum('skewTripMm',this.value)"></div></td>
+        <td>mm → MC_GearOut + MC_Stop!</td></tr>
+      <tr><td><strong>${t('Chu kỳ Mở hết hành trình Bôi trơn Vitme tự động', 'Full-Stroke Wipe & Auto-Grease Interval')}</strong><small>AutoLubeWipeEveryStrokes (Chống khô mỡ điểm đáy BDC)</small></td>
+        <td><input type="number" step="50" value="${c.autoLubeStrokes}" onchange="updNum('autoLubeStrokes',this.value)"></td>
+        <td>${t('nhát chấn (0 = tắt)', 'strokes (0 = off)')}</td></tr>
+    </tbody></table>`;
+}
+
+function renderRightSidebar(diffs) {
+  const axKey = S.screen === 'drive' && S.driveTab === 1 ? S.selAxis : 'Y1';
+  const k = calcAxis(S.cfg.axes[axKey]);
+  const nScrews = S.cfg.ramTopology === 'DUAL_SCREW_Y1_Y2' ? 2 : 1;
+  return `<aside class="metadata">
+    <div>
+      <h2>${t('Kiểm chứng Tự động ('+axKey+')', 'Auto-Derived Check ('+axKey+')')}</h2>
+      <div class="calc-card">
+        <h3>${t('Động học & Tỉ số Phân số PLC', 'Kinematics & Exact PLC Ratio')}</h3>
+        <div class="calc-row"><span>i_total (Gear×Belt)</span><strong>${k.iTotal.toFixed(4)} : 1</strong></div>
+        <div class="calc-row"><span>${t('Bước hiệu dụng', 'Effective Lead')}</span><strong>${k.effLeadMm.toFixed(4)} mm/rev</strong></div>
+        <div class="calc-row"><span>Pulses / mm</span><strong>${k.pulsesPerMm.toFixed(2)}</strong></div>
+        <div class="calc-row"><span>SMC606 Nume/Denom</span><strong>${k.nume} / ${k.denom}</strong></div>
+        <div class="calc-row"><span>V_max @ ${S.cfg.maxRpm} rpm</span><strong>${k.vMaxMmS.toFixed(1)} mm/s</strong></div>
+        <div class="calc-row"><span>F_pulse @ Approach</span><strong style="color:${k.maxFreqHz>1800000?'#b33a24':'#1b5a39'}">${(k.maxFreqHz/1000).toFixed(1)} kHz</strong></div>
+      </div>
+      <div class="calc-card">
+        <h3>${t('Khả năng Lực Cơ–Điện (Dầm Y)', 'Ram Force Capability')}</h3>
+        <div class="calc-row"><span>${t('Đỉnh 1 vitme ('+S.cfg.peakTorquePct+'%)', '1-Screw Peak')}</span><strong>${calcAxis(S.cfg.axes.Y1).singleScrewPeakTon.toFixed(1)} T</strong></div>
+        <div class="calc-row"><span>${t('Tổng lý thuyết ('+nScrews+' vitme)', 'Total Theoretical')}</span><strong>${(calcAxis(S.cfg.axes.Y1).singleScrewPeakTon * nScrews).toFixed(1)} T</strong></div>
+      </div>
+    </div>
+    <dl>
+      <dt>${t('Trạng thái cổng an toàn (CP11/CP12)', 'Safety Gate (CP11/CP12)')}</dt>
+      <dd>${S.stopped} · OWNED / ${S.role}</dd>
+      <dt>${t('Đồng bộ SMC606-IEC', 'SMC606-IEC Sync')}</dt>
+      <dd>${S.syncStatus} · Draft Δ = ${diffs.length}</dd>
+    </dl>
+  </aside>`;
+}
+
+function renderDiffModal(diffs) {
+  const needRehome = diffs.some(d => d.impact === 'REHOME_REQUIRED');
+  const blockedStop = S.stopped !== 'STOPPED';
+  return `<div class="overlay"><div class="dialog">
+    <h2>${t('Đối chiếu Thay đổi Trước Khi Nạp (2-Phase Commit)', 'Review Configuration Diff Before Commit')}</h2>
+    <p style="margin:4px 0 10px;font-size:15px">${
+      needRehome
+      ? t('⚠️ Thay đổi này có trường REHOME_REQUIRED: Sau khi nạp xuống SMC606-IEC, cờ Homed sẽ hạ xuống FALSE và bắt buộc lấy gốc lại trước khi chấn.', '⚠️ Contains REHOME_REQUIRED changes: Machine Homed state will reset and require re-homing.')
+      : t('Tất cả thay đổi đều thuộc nhóm HOT_APPLY_STOPPED: Giữ nguyên gốc tọa độ sau khi đối chiếu CRC32 thành công.', 'All changes are HOT_APPLY_STOPPED: Coordinate reference is preserved after CRC32 readback.')
+    }</p>
+    ${blockedStop ? `<div class="message error">${t('CHẶN NẠP (CP11): Máy chưa có bằng chứng STOPPED tươi! Không thể ghi xuống SMC606-IEC khi trục đang chuyển động.', 'BLOCKED (CP11): Fresh STOPPED evidence missing! Cannot commit while axes are moving.')}</div>` : ''}
+    <table>
+      <thead><tr><th>${t('Trường thông số', 'Field Path')}</th><th>${t('Đang lưu (Before)', 'Stored (Before)')}</th><th>${t('Bản mới (After)', 'Candidate (After)')}</th><th>${t('Tác động', 'Impact')}</th></tr></thead>
+      <tbody>${diffs.map(d => `<tr>
+        <td class="mono">${d.path}</td>
+        <td class="mono">${String(d.before)}</td>
+        <td class="mono"><strong>${String(d.after)}</strong></td>
+        <td><span class="badge ${d.impact==='REHOME_REQUIRED'?'rehome':'hot'}">${d.impact}</span></td>
+      </tr>`).join('')}</tbody>
+    </table>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
+      <button onclick="closeDiff()">${t('Quay lại sửa tiếp', 'Keep Editing')}</button>
+      <button class="primary" onclick="commitSave()" ${blockedStop?'disabled':''}>${t('Xác nhận Ghi SQLite & Đồng bộ SMC606-IEC', 'Commit SQLite & Sync SMC606-IEC')}</button>
+    </div>
+  </div></div>`;
+}
+
+function openScreen(sc) { S.screen = sc; document.getElementById('bScreen').value = sc; render(); }
+function goBack() { S.screen = 'inventory'; document.getElementById('bScreen').value = 'inventory'; render(); }
+function setDriveTab(i) { S.driveTab = i; render(); }
+function setCalibTab(i) { S.calibTab = i; render(); }
+function selAx(k) { S.selAxis = k; render(); }
+function toggleLang() { S.lang = S.lang === 'vi' ? 'en' : 'vi'; document.getElementById('bLang').value = S.lang; render(); }
+function upd(k, v) { S.cfg[k] = v; if (k==='ramTopology' && v==='SINGLE_SCREW_Y') S.cfg.crownBus='DB25_AXIS_5'; S.syncStatus='DRAFT_MODIFIED'; render(); }
+function updNum(k, v) { const n = parseFloat(v); if (!isNaN(n)) { S.cfg[k] = n; S.syncStatus='DRAFT_MODIFIED'; render(); } }
+function updBool(k, v) { S.cfg[k] = !!v; S.syncStatus='DRAFT_MODIFIED'; render(); }
+function updAx(k, v) { S.cfg.axes[S.selAxis][k] = v; S.syncStatus='DRAFT_MODIFIED'; render(); }
+function updAxNum(k, v) { const n = parseInt(v,10); if (!isNaN(n) && n>0) { S.cfg.axes[S.selAxis][k] = n; S.syncStatus='DRAFT_MODIFIED'; render(); } }
+function updAxLead(v) { const n = parseFloat(v); if (!isNaN(n) && n>0) { S.cfg.axes[S.selAxis].leadUm = Math.round(n*1000); S.syncStatus='DRAFT_MODIFIED'; render(); } }
+function updAxBool(k, v) { S.cfg.axes[S.selAxis][k] = !!v; S.syncStatus='DRAFT_MODIFIED'; render(); }
+function updRef(ax, v) { const n = parseFloat(v); if (!isNaN(n)) { S.cfg.axes[ax].refMm = n; S.syncStatus='DRAFT_MODIFIED'; render(); } }
+function updBl(ax, v) { const n = parseFloat(v); if (!isNaN(n) && n>=0) { S.cfg.axes[ax].backlash = n; S.syncStatus='DRAFT_MODIFIED'; render(); } }
+function openDiff() { S.showDiff = true; render(); }
+function closeDiff() { S.showDiff = false; render(); }
+function discardDraft() { S.cfg = JSON.parse(JSON.stringify(S.saved)); S.syncStatus = 'VERIFIED_RUNTIME'; render(); }
+function commitSave() {
+  const rehome = getDiffs().some(d => d.impact === 'REHOME_REQUIRED');
+  S.saved = JSON.parse(JSON.stringify(S.cfg));
+  S.rev += 1;
+  S.showDiff = false;
+  S.syncStatus = rehome ? 'VERIFIED_PLC_REHOME_NEEDED' : 'VERIFIED_RUNTIME';
+  render();
+}
+
+document.getElementById('bLang').onchange = e => { S.lang = e.target.value; render(); };
+document.getElementById('bScreen').onchange = e => { S.screen = e.target.value; render(); };
+document.getElementById('bRole').onchange = e => { S.role = e.target.value; render(); };
+document.getElementById('bStopped').onchange = e => { S.stopped = e.target.value; render(); };
+document.getElementById('bNative').onclick = () => document.body.classList.toggle('native');
+document.getElementById('bPreset').onchange = e => {
+  const p = e.target.value;
+  if (p === 'dual_scale') { S.cfg.ramTopology = 'DUAL_SCREW_Y1_Y2'; S.cfg.feedbackMode = 'WITH_LINEAR_SCALE'; S.cfg.auxCrown = true; S.cfg.crownBus = 'ETHERCAT_EM02DP_0'; }
+  if (p === 'dual_noscale') { S.cfg.ramTopology = 'DUAL_SCREW_Y1_Y2'; S.cfg.feedbackMode = 'WITHOUT_LINEAR_SCALE_SERVO_OAOB'; S.cfg.auxCrown = true; S.cfg.crownBus = 'ETHERCAT_EM02DP_0'; }
+  if (p === 'single_noscale') { S.cfg.ramTopology = 'SINGLE_SCREW_Y'; S.cfg.feedbackMode = 'WITHOUT_LINEAR_SCALE_SERVO_OAOB'; S.cfg.auxCrown = true; S.cfg.crownBus = 'DB25_AXIS_5'; }
+  S.syncStatus = 'DRAFT_MODIFIED';
+  render();
+};
+const qp = new URLSearchParams(location.search);
+if (qp.get('native') === '1') document.body.classList.add('native');
+if (qp.get('lang')) S.lang = qp.get('lang');
+if (qp.get('preset')) { document.getElementById('bPreset').value = qp.get('preset'); document.getElementById('bPreset').onchange({target:{value:qp.get('preset')}}); }
+if (qp.get('screen')) S.screen = qp.get('screen');
+if (qp.get('dtab')) S.driveTab = parseInt(qp.get('dtab'), 10);
+if (qp.get('ctab')) S.calibTab = parseInt(qp.get('ctab'), 10);
+if (qp.get('diff') === '1') { S.cfg.approachSpeed = 120.0; S.showDiff = true; }
+render();
+</script>
+</body>
+</html>

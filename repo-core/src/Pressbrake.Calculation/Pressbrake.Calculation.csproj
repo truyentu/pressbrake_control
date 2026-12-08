@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Pressbrake.Contracts" Version="1.3.5" />
+    <ProjectReference Include="..\Pressbrake.Domain\Pressbrake.Domain.csproj" />
+  </ItemGroup>
+</Project>

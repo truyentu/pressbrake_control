@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "campaign_id": "CAMPAIGN-E1-E3",
+  "roadmap_milestone_ids": ["E1", "E2", "E3"],
+  "batch_ids": ["B1", "B2", "B3"],
+  "status": "APPROVED_BY_USER",
+  "user_approval_evidence": "ok,chọn A",
+  "approved_at": "2026-11-22",
+  "target_duration_hours": "10-13",
+  "authority": {
+    "spec": "docs/superpowers/specs/2026-11-22-offline-hmi-mvp-design.md",
+    "spec_version": "v2.1",
+    "milestones_registry": "docs/roadmap/milestones.json",
+    "modules_registry": "docs/structure/modules.json",
+    "execution_roadmap": "docs/roadmap/execution-roadmap.md"
+  },
+  "prerequisites_verified_done": ["PHASE-0", "E0"],
+  "base_main_heads": {
+    "pressbrake-docs": "abfed9ecdb2da728d6f77d0b7678bd4e91e6814d",
+    "repo-contracts": "2f6a6a1c5ab4f50f24a75b538c2e53be35fbffb0",
+    "repo-core": "d01c56e0c08982ae2ac2c47c2971bf7f6bbd9ed9",
+    "repo-hmi": "9f661a9a755b59d36e47a2159c93d37b6897c9c0",
+    "repo-hardware": "2af51385ead8f5603f7e65901b5271d48fe70754"
+  },
+  "permissions": {
+    "local_commit": true,
+    "allow_subunit_splitting": true,
+    "allow_additive_contracts_minor_bump": "1.1.0",
+    "delegated_subagents": [
+      "brand-implementer",
+      "brand-spec-reviewer",
+      "brand-code-reviewer",
+      "research"
+    ],
+    "allowed_nuget_families_mit_apache_bsd": [
+      "Pressbrake.Contracts",
+      "Microsoft.Data.Sqlite",
+      "Avalonia",
+      "SkiaSharp",
+      "Silk.NET.OpenGL",
+      "Microsoft.NET.Test.Sdk",
+      "xunit"
+    ],
+    "git_push": false,
+    "git_merge_to_main": false,
+    "delete_files": false,
+    "hardware_authorized": false
+  },
+  "limits": {
+    "max_product_diff_lines_per_commit": 800,
+    "exclude_lockfiles_from_product_diff_cap": true,
+    "stop_on_exception": true
+  },
+  "stages": [
+    {
+      "milestone_id": "E1",
+      "batch_id": "B1",
+      "units": ["B1-U0", "B1-U1", "B1-U2", "B1-U3", "B1-U4", "B1-U5", "B1-U6"],
+      "r3_units": ["B1-U3", "B1-U6"],
+      "gate_command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/gate_local.ps1 --strict"
+    },
+    {
+      "milestone_id": "E2",
+      "batch_id": "B2",
+      "units": ["B2-U1", "B2-U2", "B2-U3", "B2-U4", "B2-U5", "B2-U6"],
+      "r3_units": [],
+      "gate_command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/gate_local.ps1 --strict"
+    },
+    {
+      "milestone_id": "E3",
+      "batch_id": "B3",
+      "units": ["B3-U1", "B3-U2", "B3-U3", "B3-U4", "B3-U5", "B3-U6"],
+      "r3_units": ["B3-U2"],
+      "gate_command": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/gate_local.ps1 --strict"
+    }
+  ],
+  "scope_out": [
+    "docs/approved/** (5675 immutable files)",
+    "13 sealed files in .audit/protected_checksums.sha256",
+    "docs/MANUAL_GAP_TASKS.json",
+    "E4 (TouchProfile 2D), E5 (GAP23 physical dataset), E6 (live SMC606 H0-H5), GAP31-40 (DEFERRED)",
+    "Excluded directory E:/DEV_CONTEXT_PROJECTs/dmc_motion/606bas/docs",
+    "Any false claim of 110/110 PASS or real Ubuntu hardware 48-72h soak completion on Windows"
+  ]
+}

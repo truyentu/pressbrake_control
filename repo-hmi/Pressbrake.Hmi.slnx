@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Pressbrake.Hmi.Avalonia/Pressbrake.Hmi.Avalonia.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Pressbrake.IpcMockServer/Pressbrake.IpcMockServer.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Pressbrake.Hmi.Tests/Pressbrake.Hmi.Tests.csproj" />
+  </Folder>
+</Solution>

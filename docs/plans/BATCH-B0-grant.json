@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "batch_id": "B0",
+  "roadmap_milestone_id": "E0",
+  "status": "APPROVED_BY_USER",
+  "user_approval_evidence": "ok,duyệt",
+  "approved_at": "2026-11-22",
+  "ratified_exceptions": [
+    {
+      "unit": "B0-U1",
+      "id": "EXC-01",
+      "summary": "winget absent & non-admin -> official user-local Microsoft dotnet-install.ps1 (.NET SDK 10.0.404, Authenticode Valid) & official MinGit-2.56.1-64-bit.zip (SHA-256 exact match, git.exe Authenticode Valid)",
+      "user_evidence": "đồng ý",
+      "ratified_at": "2026-11-22"
+    },
+    {
+      "unit": "B0-U1",
+      "id": "EXC-02",
+      "summary": "Root .gitignore excludes heavy immutable binary stores (/archives/, /docs/approved/, /docs/drafts/, /docs/references/, /docs/ui-reference/assets/) plus /debug.log & /logchat.md; verify_approvals/gate_local run in primary pressbrake workspace (ADR-001 constraint)",
+      "user_evidence": "đồng ý",
+      "ratified_at": "2026-11-22"
+    }
+  ],
+  "created_at": "2026-11-22",
+  "authority": {
+    "spec": "docs/superpowers/specs/2026-11-22-offline-hmi-mvp-design.md",
+    "spec_version": "v2.1",
+    "milestones_registry": "docs/roadmap/milestones.json",
+    "modules_registry": "docs/structure/modules.json",
+    "plan": "docs/plans/2026-11-22-offline-hmi-mvp-plan.md"
+  },
+  "prerequisites_required": ["PHASE-0"],
+  "toolchain_install_requested": [
+    "Git.Git",
+    "Microsoft.DotNet.SDK.10"
+  ],
+  "permissions": {
+    "local_commit": true,
+    "subagent_readonly_review": ["brand-spec-reviewer", "brand-code-reviewer"],
+    "git_push": false,
+    "git_merge_to_main": false,
+    "delete_files": false,
+    "hardware_authorized": false
+  },
+  "limits": {
+    "max_product_diff_lines_per_unit": 800,
+    "stop_on_exception": true
+  },
+  "units": [
+    {
+      "id": "B0-U1",
+      "kind": "INFRA",
+      "risk": "R3",
+      "repo": "pressbrake-docs",
+      "branch": "b0/u1-repo-init",
+      "module_ids": ["M-DOC"],
+      "human_review_required_before_merge": true
+    },
+    {
+      "id": "B0-U2",
+      "kind": "GOVERNANCE",
+      "risk": "R3",
+      "repo": "pressbrake-docs",
+      "branch": "b0/u2-governance-v4",
+      "module_ids": ["M-DOC"],
+      "human_review_required_before_merge": true
+    },
+    {
+      "id": "B0-U3",
+      "kind": "FEATURE",
+      "risk": "R2",
+      "repo": "repo-contracts",
+      "branch": "b0/u3-contracts-v1",
+      "module_ids": ["M-CON"],
+      "human_review_required_before_merge": false
+    },
+    {
+      "id": "B0-U4",
+      "kind": "INFRA",
+      "risk": "R2",
+      "repo": "multi-skeleton",
+      "branch": "b0/u4-skeleton",
+      "module_ids": ["M-DOM", "M-HMI-SHELL", "M-HW-SIM"],
+      "human_review_required_before_merge": false
+    }
+  ],
+  "scope_out": [
+    "docs/approved/** (5675 immutable files)",
+    "docs/APPROVALS.md",
+    "docs/MANUAL_GAP_TASKS.json",
+    "Product algorithms (Calculation, Domain logic, SQLite, Avalonia Views, FakeTransport logic)",
+    "Live hardware, Leadshine DLLs, excluded E:/DEV_CONTEXT_PROJECTs/dmc_motion/606bas/docs"
+  ],
+  "exit_criteria": [
+    "verify_approvals.py returns PASS (29/29 active baselines, 0 errors)",
+    "5 independent Git repos cleanly initialized",
+    "13/13 protected governance checksums sealed and verified PASS",
+    "Pressbrake.Contracts.1.0.0.nupkg passes round-trip and 4 fail-closed negative version checks",
+    "repo-hmi and repo-hardware compile and test standalone without repo-core checkout",
+    "scripts/gate_local.ps1 --strict PASS"
+  ]
+}

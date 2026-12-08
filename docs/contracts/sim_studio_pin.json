@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.1",
+  "unit_id": "M4-U4",
+  "repo": "https://github.com/truyentu/grinding_system.git",
+  "branch": "feat/pressbrake-machine-sim-v1.3.5",
+  "commit": "9d6463e69aa5987ccc1a0cca4bf44356117a8afd",
+  "studio_subdir": "machine_sim_studio",
+  "sidecar_asgi_entry": "machine_sim.pressbrake_sidecar_app:app",
+  "sidecar_bind": "127.0.0.1:8000",
+  "pressbrake_contracts_version": "1.3.0",
+  "register_map_crc32": "0xE7FE7A80",
+  "hardware_authorized": false
+}

@@ -1,0 +1,18 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Pressbrake.Domain/Pressbrake.Domain.csproj" />
+    <Project Path="src/Pressbrake.Calculation/Pressbrake.Calculation.csproj" />
+    <Project Path="src/Pressbrake.Simulation.Geometry/Pressbrake.Simulation.Geometry.csproj" />
+    <Project Path="src/Pressbrake.Storage.Sqlite/Pressbrake.Storage.Sqlite.csproj" />
+    <Project Path="src/Pressbrake.Application/Pressbrake.Application.csproj" />
+    <Project Path="src/Pressbrake.Core/Pressbrake.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Pressbrake.Domain.Tests/Pressbrake.Domain.Tests.csproj" />
+    <Project Path="tests/Pressbrake.Calculation.Tests/Pressbrake.Calculation.Tests.csproj" />
+    <Project Path="tests/Pressbrake.Simulation.Tests/Pressbrake.Simulation.Tests.csproj" />
+    <Project Path="tests/Pressbrake.Storage.Tests/Pressbrake.Storage.Tests.csproj" />
+    <Project Path="tests/Pressbrake.Application.Tests/Pressbrake.Application.Tests.csproj" />
+    <Project Path="tests/Pressbrake.Core.Tests/Pressbrake.Core.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Pressbrake.Contracts" Version="1.3.5" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Pressbrake.Domain\Pressbrake.Domain.csproj" />
+    <ProjectReference Include="..\Pressbrake.Calculation\Pressbrake.Calculation.csproj" />
+    <ProjectReference Include="..\Pressbrake.Simulation.Geometry\Pressbrake.Simulation.Geometry.csproj" />
+    <ProjectReference Include="..\Pressbrake.Storage.Sqlite\Pressbrake.Storage.Sqlite.csproj" />
+  </ItemGroup>
+</Project>

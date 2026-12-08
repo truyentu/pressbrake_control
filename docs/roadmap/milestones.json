@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "project": "pressbrake",
+  "updated_at": "2026-11-22",
+  "authority": {
+    "spec": "docs/superpowers/specs/2026-11-22-offline-hmi-mvp-design.md",
+    "approvals": "docs/APPROVALS.md",
+    "gap_tasks": "docs/MANUAL_GAP_TASKS.json",
+    "modules": "docs/structure/modules.json"
+  },
+  "invariants": {
+    "approved_dir_immutable": true,
+    "approved_baselines_count": 29,
+    "ui_service_baselines_count": 28,
+    "hardware_authorized": false,
+    "implementation_started": false,
+    "max_unit_diff_lines": 800
+  },
+  "milestones": [
+    {
+      "id": "PHASE-0",
+      "branch": "INSPIRE",
+      "title": "Inspire & Design Baselines C46",
+      "status": "DONE",
+      "prerequisites": [],
+      "gap_ids": [
+        "PB-GAP-01", "PB-GAP-02", "PB-GAP-03", "PB-GAP-04", "PB-GAP-05", "PB-GAP-06",
+        "PB-GAP-07", "PB-GAP-08", "PB-GAP-09", "PB-GAP-10", "PB-GAP-11", "PB-GAP-12",
+        "PB-GAP-13", "PB-GAP-14", "PB-GAP-15", "PB-GAP-16", "PB-GAP-17", "PB-GAP-18",
+        "PB-GAP-19", "PB-GAP-20", "PB-GAP-21", "PB-GAP-22", "PB-GAP-24", "PB-GAP-28"
+      ],
+      "baselines": [
+        "PB01", "PB02", "PB02-PART-MENU", "PB03", "PB04", "PB05", "PB06", "PB07", "PB07-CUSTOM",
+        "PB08", "PB09", "PB10", "PB11", "PB11-P1", "PB11-P2", "PB11-P3", "PB11-P4", "PB11-P5",
+        "PB11-P6", "PB11-CLOCK", "PB12", "NAV-MENU", "TRANSFER", "BACKUP-RESTORE",
+        "INFORMATION", "STATISTICS", "SERVICE-LOGS", "PARAMETERS-QUIT", "GAP18-42-BATCH"
+      ],
+      "exit_criteria": [
+        "verify_approvals.py returns PASS for 29/29 active baselines with 0 errors",
+        "0 pending entries in docs/APPROVALS.md and docs/drafts/INDEX.html"
+      ]
+    },
+    {
+      "id": "E0",
+      "batch_id": "B0",
+      "branch": "BRANCH-1-OFFLINE-MVP",
+      "title": "Foundation 5 Repos, Governance V4 & Contracts v1.0",
+      "status": "PLANNED",
+      "prerequisites": ["PHASE-0"],
+      "grant_file": "docs/plans/BATCH-B0-grant.json",
+      "gap_ids": ["PB-GAP-24", "PB-GAP-25"],
+      "baselines": ["GAP18-42-BATCH"],
+      "units": [
+        {
+          "id": "B0-U1",
+          "kind": "INFRA",
+          "risk": "R3",
+          "repo": "pressbrake-docs",
+          "module_ids": ["M-DOC"],
+          "title": "Toolchain setup (Git + .NET 10 SDK), initialize 5 independent Git repos & update PROJECT_LOCATION.md"
+        },
+        {
+          "id": "B0-U2",
+          "kind": "GOVERNANCE",
+          "risk": "R3",
+          "repo": "pressbrake-docs",
+          "module_ids": ["M-DOC"],
+          "title": "Create DEBT.md, CURRENT_STATE.md, ADR-001..005, scripts/lock_rules.py, scripts/gate_local.ps1/.sh and seal governance checksums"
+        },
+        {
+          "id": "B0-U3",
+          "kind": "FEATURE",
+          "risk": "R2",
+          "repo": "repo-contracts",
+          "module_ids": ["M-CON"],
+          "title": "Implement Pressbrake.Contracts v1.0.0 DTOs/IPC/ITransport, pack relocatable NuGet, round-trip & fail-closed negative version tests"
+        },
+        {
+          "id": "B0-U4",
+          "kind": "INFRA",
+          "risk": "R2",
+          "repo": "multi-skeleton",
+          "module_ids": ["M-DOM", "M-HMI-SHELL", "M-HW-SIM"],
+          "title": "Create buildable skeletons for repo-core, repo-hmi, repo-hardware consuming Pressbrake.Contracts.1.0.0.nupkg & pass gate_local --strict"
+        }
+      ],
+      "exit_criteria": [
+        "5 independent Git repos cleanly initialized without modifying any byte in docs/approved/",
+        "verify_approvals.py PASS (29/29) and governance checksum manifest sealed PASS",
+        "Pressbrake.Contracts.1.0.0.nupkg passes round-trip and 4 negative version fail-closed checks",
+        "repo-hmi and repo-hardware compile and test standalone without repo-core checkout",
+        "scripts/gate_local.ps1 --strict PASS"
+      ]
+    },
+    {
+      "id": "E1",
+      "batch_id": "B1",
+      "branch": "BRANCH-1-OFFLINE-MVP",
+      "title": "Core Engine, FakeTransport (SMC606) & 2D/3D Simulation Geometry",
+      "status": "PLANNED",
+      "prerequisites": ["E0"],
+      "gap_ids": ["PB-GAP-18", "PB-GAP-19", "PB-GAP-20", "PB-GAP-21", "PB-GAP-22", "PB-GAP-25", "PB-GAP-26", "PB-GAP-28"],
+      "baselines": ["GAP18-42-BATCH"],
+      "units": [
+        {
+          "id": "B1-U1",
+          "kind": "FEATURE",
+          "risk": "R2",
+          "repo": "repo-hardware",
+          "module_ids": ["M-HW-SIM"],
+          "title": "Implement deterministic Pressbrake.Transport.Fake simulating SMC606 (CMD_SEQ/ACK_SEQ, BOOT_COUNTER, 6 encoders, heartbeat, Y1-Y2 skew, pedal; 0 socket/DLL)"
+        },
+        {
+          "id": "B1-U2",
+          "kind": "FEATURE",
+          "risk": "R2",
+          "repo": "repo-core",
+          "module_ids": ["M-DOM"],
+          "title": "Implement Pressbrake.Domain aggregates, immutable snapshots, Binding/RequestKey/Receipt, revision & invalidation laws"
+        },
+        {
+          "id": "B1-U3",
+          "kind": "FEATURE",
+          "risk": "R3",
+          "repo": "repo-core",
+          "module_ids": ["M-CALC"],
+          "title": "Implement Pressbrake.Calculation (monotone depth-angle, DEMO_CALIBRATION, 5 golden cases, Y_i datum, Correction, Step/Expand, Force Advisory, Crowning=null)"
+        },
+        {
+          "id": "B1-U4",
+          "kind": "FEATURE",
+          "risk": "R2",
+          "repo": "repo-core",
+          "module_ids": ["M-GEO"],
+          "title": "Implement pure C# Pressbrake.Simulation.Geometry (2D cross-section, 3D extrusion meshes, 2D polygon collision SIM_2D_COLLISION_ADVISORY -> RenderSceneDto)"
+        },
+        {
+          "id": "B1-U5",
+          "kind": "FEATURE",
+          "risk": "R2",
+          "repo": "repo-core",
+          "module_ids": ["M-STOR"],
+          "title": "Implement Pressbrake.Storage.Sqlite (BEGIN IMMEDIATE CAS, idempotency, audit ledger, bend_observations Data Flywheel, migration recovery & crash tests)"
+        },
+        {
+          "id": "B1-U6",
+          "kind": "FEATURE",
+          "risk": "R3",
+          "repo": "repo-core",
+          "module_ids": ["M-APP", "M-CORE"],
+          "title": "Implement core OwnerRegistry/CommandRouter/OperationJournal & Pressbrake.Core Local IPC server (version negotiation, Single Lease, Handshake, 1s/3s Heartbeat, 0 path leaks)"
+        }
+      ],
+      "exit_criteria": [
+        "gate_local --strict PASS across repo-contracts, repo-hardware and repo-core",
+        "100% xUnit TDD tests PASS including 5 golden math cases, crash recovery and SMC606 fake fault scenarios",
+        "Published Pressbrake.Core binary passes 0 source/path leaks audit",
+        "All R3 commits tagged COMMITTED_LOCAL_PENDING_HUMAN_SAFETY_REVIEW"
+      ]
+    },
+    {
+      "id": "E2",
+      "batch_id": "B2",
+      "branch": "BRANCH-1-OFFLINE-MVP",
+      "title": "Operational Avalonia HMI (13 Baselines) + Level-1 2D/3D Renderer",
+      "status": "PLANNED",
+      "prerequisites": ["E1"],
+      "gap_ids": ["PB-GAP-01", "PB-GAP-02", "PB-GAP-03", "PB-GAP-04", "PB-GAP-07", "PB-GAP-08", "PB-GAP-09", "PB-GAP-10", "PB-GAP-25", "PB-GAP-26"],
+      "baselines": [
+        "PB01", "PB02", "PB02-PART-MENU", "PB03", "PB04", "PB05", "PB06",
+        "PB07", "PB07-CUSTOM", "PB08", "PB09", "PB10", "PB12"
+      ],
+      "units": [
+        {
+          "id": "B2-U1",
+          "kind": "FEATURE",
+          "risk": "R2",
+          "repo": "repo-hmi",
+          "module_ids": ["M-HMI-SHELL"],
+          "title": "Implement Pressbrake.IpcMockServer, Local IPC Client (CORE_DISCONNECTED/UNKNOWN reconcile), 1280x800 VI/EN Shell & Custom Touch Keypad (C37)"
+        },
+        {
+          "id": "B2-U2",
+          "kind": "FEATURE",
+          "risk": "R2",
+          "repo": "repo-hmi",
+          "module_ids": ["M-HMI-OPS"],
+          "title": "Implement PB01, PB02, PB02-PART-MENU, PB03, PB04 views & headless Avalonia tests"
+        },
+        {
+          "id": "B2-U3",
+          "kind": "FEATURE",
+          "risk": "R2",
+          "repo": "repo-hmi",
+          "module_ids": ["M-HMI-OPS"],
+          "title": "Implement PB05, PB06, PB07, PB07-CUSTOM, PB08 views & headless Avalonia tests"
+        },
+        {
+          "id": "B2-U4",
+          "kind": "FEATURE",
+          "risk": "R2",
+          "repo": "repo-hmi",
+          "module_ids": ["M-HMI-OPS"],
+          "title": "Implement PB09, PB10, PB12 views & headless Avalonia tests"
+        },
+        {
+          "id": "B2-U5",
+          "kind": "FEATURE",
+          "risk": "R2",
+          "repo": "repo-hmi",
+          "module_ids": ["M-HMI-SVC"],
+          "title": "Implement Skia 2D & OpenGL 3D on-demand RenderSceneDto viewer (128 MB GPU cache cap, 2D-only fallback, PB01-B03 delta D2 overlay)"
+        },
+        {
+          "id": "B2-U6",
+          "kind": "INTEGRATION",
+          "risk": "R2",
+          "repo": "repo-hmi",
+          "module_ids": ["M-HMI-SHELL", "M-HMI-OPS", "M-HMI-SVC"],
+          "title": "End-to-end integration tests Pressbrake.Hmi.Avalonia <-> Pressbrake.Core (--transport=fake) covering Part -> 2D/3D -> Cycle -> Correction -> Flywheel -> Restart"
+        }
+      ],
+      "exit_criteria": [
+        "repo-hmi builds and passes unit/headless tests standalone without repo-core or repo-hardware",
+        "All 13 operational baselines render cleanly at 1280x800 in VI/EN for Y and Y1-Y2 profiles",
+        "End-to-end loop persists to SQLite and appends SIM_DEMO record to bend_observations",
+        "gate_local --strict PASS"
+      ]
+    },
+    {
+      "id": "E3",
+      "batch_id": "B3",
+      "branch": "BRANCH-1-OFFLINE-MVP",
+      "title": "Remaining 15 System/Service Baselines, USB/SMB/DXF, Offline Acceptance & Ubuntu Soak Test",
+      "status": "PLANNED",
+      "prerequisites": ["E2"],
+      "gap_ids": ["PB-GAP-05", "PB-GAP-06", "PB-GAP-11", "PB-GAP-12", "PB-GAP-13", "PB-GAP-14", "PB-GAP-15", "PB-GAP-16", "PB-GAP-17", "PB-GAP-25", "PB-GAP-26", "PB-GAP-27", "PB-GAP-41"],
+      "baselines": [
+        "NAV-MENU", "PB11", "PB11-P1", "PB11-P2", "PB11-P3", "PB11-P4", "PB11-P5", "PB11-P6", "PB11-CLOCK",
+        "TRANSFER", "BACKUP-RESTORE", "INFORMATION", "STATISTICS", "SERVICE-LOGS", "PARAMETERS-QUIT"
+      ],
+      "units": [
+        {
+          "id": "B3-U1",
+          "kind": "FEATURE",
+          "risk": "R2",
+          "repo": "repo-core",
+          "module_ids": ["M-FILE"],
+          "title": "Implement FileTransferService (Local/USB/SMB isolated OS mount + I/O timeout + realpath guard + staging), Config Backup/Restore & pure C# DxfProfileImporter"
+        },
+        {
+          "id": "B3-U2",
+          "kind": "FEATURE",
+          "risk": "R3",
+          "repo": "repo-core",
+          "module_ids": ["M-APP"],
+          "title": "Implement AuthService (Operator/Setup/Service + First-Boot PIN), MachineProfile switching, EventCursorService & PARAMETERS-QUIT (NO_SCHEMA + 2-phase CLOSED_SIM)"
+        },
+        {
+          "id": "B3-U3",
+          "kind": "FEATURE",
+          "risk": "R2",
+          "repo": "repo-hmi",
+          "module_ids": ["M-HMI-SHELL"],
+          "title": "Implement NAV-MENU, PB11, PB11-P1..P6, PB11-CLOCK & NI10 10s monotonic screen cleaning overlay"
+        },
+        {
+          "id": "B3-U4",
+          "kind": "FEATURE",
+          "risk": "R2",
+          "repo": "repo-hmi",
+          "module_ids": ["M-HMI-SVC"],
+          "title": "Implement TRANSFER, BACKUP-RESTORE & INFORMATION views"
+        },
+        {
+          "id": "B3-U5",
+          "kind": "FEATURE",
+          "risk": "R2",
+          "repo": "repo-hmi",
+          "module_ids": ["M-HMI-SVC"],
+          "title": "Implement STATISTICS, SERVICE-LOGS & PARAMETERS-QUIT views + visual baseline comparison across all 28 UI/Service baselines (log D2/D4 deltas)"
+        },
+        {
+          "id": "B3-U6",
+          "kind": "VALIDATION",
+          "risk": "R2",
+          "repo": "pressbrake-docs",
+          "module_ids": ["M-DOC"],
+          "title": "Execute 110 offline acceptance cases (win-x64 & linux-x64 --transport=fake), crash recovery, Ubuntu 48-72h soak test & honest GAP27/GAP41 software closure report"
+        }
+      ],
+      "exit_criteria": [
+        "100% of offline software acceptance cases PASS (CLOSED_OFFLINE_SOFTWARE) with pinned build/test/artifact hashes",
+        "Physical-data (GAP23) and physical-panel cases remain explicitly NOT_RUN (blocked_by: GAP23 / physical_panel) per G27-R05 & G41-R03",
+        "Ubuntu 48-72h soak test confirms flat RSS RAM & GPU memory without leaks",
+        "gate_local --strict PASS and hardware_authorized remains false"
+      ]
+    },
+    {
+      "id": "E4",
+      "branch": "WAVE-2-TOUCHPROFILE-2D",
+      "title": "TouchProfile 2D Editor & Basic Bend Sequence",
+      "status": "DEFERRED",
+      "prerequisites": ["E3"],
+      "gap_ids": ["PB-GAP-29", "PB-GAP-30"],
+      "baselines": [],
+      "exit_criteria": [
+        "Dedicated TouchProfile 2D UI design approved before implementation",
+        "2D profile drawing generates valid Numerical bend program with Level-1 simulation"
+      ]
+    },
+    {
+      "id": "E5",
+      "branch": "BRANCH-2-PHYSICAL-CALIBRATION",
+      "title": "Physical Bending Dataset, Holdout Verification & Full Offline Closure (GAP23)",
+      "status": "SEPARATE_BRANCH",
+      "prerequisites": ["E3"],
+      "gap_ids": ["PB-GAP-23", "PB-GAP-41"],
+      "baselines": [],
+      "exit_criteria": [
+        "Physical calibration & holdout samples collected and verified within agreed tolerances",
+        "Machine datum (y0, d0, sign) verified per side",
+        "GAP23-blocked acceptance cases re-executed and GAP41 audit updated"
+      ]
+    },
+    {
+      "id": "E6",
+      "branch": "BRANCH-3-LIVE-HARDWARE",
+      "title": "Live SMC606 v1.3 (Modbus TCP + BASIC) & Hardware Safety Acceptance H0-H5 (GAP42)",
+      "status": "SEPARATE_PHASE",
+      "prerequisites": ["E5"],
+      "gap_ids": ["PB-GAP-28", "PB-GAP-42"],
+      "baselines": [],
+      "exit_criteria": [
+        "Explicit separate hardware authorization granted",
+        "Hardwired ISO 12622 / ISO 13849-1 PL d/e safety circuit verified independently",
+        "SMC606 v1.3 bench tests, Y1-Y2 synchrony verification and H0-H5 commissioning PASS"
+      ]
+    },
+    {
+      "id": "E7",
+      "branch": "WAVE-3-SCALE-BACKLOG",
+      "title": "Multi-Controller Extensions (grblHAL/DMC3800), AI Flywheel & Deferred Options",
+      "status": "DEFERRED",
+      "prerequisites": ["E6"],
+      "gap_ids": [
+        "PB-GAP-31", "PB-GAP-32", "PB-GAP-33", "PB-GAP-34", "PB-GAP-35",
+        "PB-GAP-36", "PB-GAP-37", "PB-GAP-38", "PB-GAP-39", "PB-GAP-40"
+      ],
+      "baselines": [],
+      "exit_criteria": [
+        "Each deferred extension opened only via dedicated design spec & scope grant"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+[Unit]
+Description=Pressbrake Avalonia Kiosk HMI (1280x800 Touch Panel Client)
+After=pressbrake-core.service graphical.target
+Requires=pressbrake-core.service
+
+[Service]
+Type=simple
+User=pressbrake-hmi
+Group=pressbrake-ipc
+WorkingDirectory=/opt/pressbrake/hmi
+Environment=DISPLAY=:0
+Environment=PRESSBRAKE_IPC_SOCKET=/run/pressbrake/core.sock
+
+ExecStart=/opt/pressbrake/hmi/Pressbrake.Hmi.Avalonia \
+  --socket=/run/pressbrake/core.sock \
+  --machine-id=PB-PANEL-01 \
+  --lang=VI
+
+Restart=always
+RestartSec=2s
+MemoryMax=768M
+
+# Outsource-safe UI process isolation: zero access to SQLite DB or transfer mounts (ADR-001 & ADR-002)
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateNetwork=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX
+BindReadOnlyPaths=-/tmp/.X11-unix
+ReadWritePaths=/run/pressbrake
+
+[Install]
+WantedBy=graphical.target

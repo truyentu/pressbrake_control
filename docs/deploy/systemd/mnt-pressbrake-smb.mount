@@ -1,0 +1,13 @@
+[Unit]
+Description=Isolated Shop-Floor LAN2 SMB3 Share for Pressbrake Transfer Zone
+After=network-online.target
+Wants=network-online.target
+
+[Mount]
+What=//192.168.20.10/pressbrake-transfer
+Where=/var/lib/pressbrake/zones/smb-lan2
+Type=cifs
+Options=credentials=/etc/pressbrake/smb-lan2.cred,vers=3.1.1,iocharset=utf8,uid=pressbrake-core,gid=pressbrake-core,file_mode=0640,dir_mode=0750,nodev,nosuid,noexec,nofail,_netdev,soft,timeo=30
+
+[Install]
+WantedBy=multi-user.target

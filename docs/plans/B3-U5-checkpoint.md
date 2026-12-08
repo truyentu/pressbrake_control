@@ -1,0 +1,20 @@
+# Checkpoint `B3-U5` — `repo-hmi` (`STATISTICS` `C43`, `SERVICE-LOGS` `C44`, `PARAMETERS-QUIT` `C45` & Đối chiếu Hình ảnh `28/28` Baselines `C46`)
+
+- **Campaign / Milestone / Batch:** `CAMPAIGN-E1-E3` · `E3` · `Batch B3`
+- **Repo / Branch:** `repo-hmi` · `e3/u5-svc-stats-logs-params-visual`
+- **Risk Tier:** `R2`
+- **Trạng thái:** **`DONE_LOCAL`** (Khép kín trọn vẹn **`28/28` UI/Service Baselines** + `GAP18-42-BATCH` = `29/29`)
+- **Commits cục bộ (tách 2 sub-unit tuân thủ trần `<= 800` dòng product diff):**
+  1. **`B3-U5a`** (`3f5f01b79baf0a240d9131769a29b98ea7387765`, product diff `702 <= 800` dòng):
+     - `STATISTICS` (`STATISTICS-B01` `C43` `ST01–ST32`): Bộ đếm máy tách biệt hoàn toàn với `PB04`/`PB12` (`ST02`), hiển thị giờ cắt 2 chữ số thập phân an toàn tràn `long` (`ST04`/`ST22`), `Pump = N/A` cho máy chấn servo điện (`ST08`), `"—"` cho trường chưa có nguồn (`ST14`), cảnh báo `PARTIAL` mất điện & `STALE` `3.000 ms` khóa reset (`ST15`/`ST20`), popup chi tiết (`ST31`), và luồng `Service` `Reset Period` với `"RESET"` giữ nguyên raw buffer khi sai & ghim `SnapshotRevision`/`SessionEpoch` (`ST23–ST30`).
+     - `SERVICE-LOGS` (`SERVICE-LOGS-B01` `C44` `SL01–SL36`): Chế độ `Service`-only xóa sạch cache/filter/selection/export ngay khi hạ quyền (`SL03`/`SL31`), ghim toàn bộ snapshot `<= 256` dòng phân trang ổn định 6 dòng/trang không trượt bản ghi đến muộn (`SL08`/`SL10`), lọc kết hợp `Search` + `Severity` + `ServiceLogs_SourceBox` + khoảng UTC tường minh (`INVALID_UTC_RANGE` giữ nguyên raw input và snapshot cũ, đếm `UnkExcluded` `SL11–SL12`), proxy `PB12` chỉ đọc khớp chính xác ID (`SL15–SL16`), khóa xóa khi đầy `LOG_STORAGE_FULL` nhưng mở `Rotate` giữ bản ghi protected & `"UNKNOWN"` UTC (`SL21–SL28`), và xuất JSON RAM `DEMO_SERVICE_LOGS/1` (`0` ghi file host `SL29–SL30`).
+     - Dual Review: `brand-spec-reviewer` Round 2 **`PASS (0 BLOCKER / 0 MAJOR / 0 MINOR)`**; `brand-code-reviewer` Round 2 **`PASS (0 BLOCKER / 0 MAJOR / 1 MINOR)`**.
+  2. **`B3-U5b`** (`6bc0085`, product diff `611 <= 800` dòng):
+     - `PARAMETERS-QUIT` (`PARAMETERS-QUIT-B01` `C45` `CP01–CP24` & `QT01–QT16`): Tách biệt lối vào `NM07 -> PARAMETERS` (không đặt nút root Quit) và `NM03 -> QUIT` (`QT16`); khóa chỉ đọc `NO_SCHEMA` cho các nhóm tham số máy thật (`ParametersWriteReal -> REAL_PARAMETERS_NO_SCHEMA_LOCKED`); trình sửa thử nghiệm `DEMO_EDITOR/1` chỉ mở cho `Service` khi `STOPPED` tươi (`<= 3.000 ms`), kiểm tra nghiêm ngặt `demoLabel` (`1..24` codepoints không `.Trim()` lọt control/padding), `demoWindowMs` (`100..5000` không số `0` đầu), `demoStartToken` (`A`/`B` bật `RESTART_REQUIRED`), tách `Stored != Runtime` tới `ParametersVerifyReadback` sau reboot (`CP19–CP22`), dirty guard khi `Back`/`Escape` (`CP10`); và luồng `Quit` 2 pha (`QuitPrepare -> QuitConfirm CLOSED_SIM` nhả HMI lease mà không phát `RequestStop` hay đóng cửa sổ/OS, kèm kiểm `IsOwnerRegistryKnown` và điều hướng từng `DirtyOwner` không `SaveAll` `QT03–QT15`).
+     - Áp dụng `ThemeVariant.Dark` cho `HmiApp` và chạy [VisualBaselineAuditTests.cs](../../repo-hmi/tests/Pressbrake.Hmi.Tests/VisualBaselineAuditTests.cs) kết xuất tự động đủ **`56/56` ảnh PNG `1280×800`** (`28` baselines × `VI`/`EN`) kèm báo cáo đối chiếu [B3-U5-visual-audit.md](B3-U5-visual-audit.md).
+     - Dual Review: `brand-spec-reviewer` Round 2 **`PASS (0 BLOCKER / 0 MAJOR / 0 MINOR)`**; `brand-code-reviewer` Round 2 **`PASS (0 BLOCKER / 0 MAJOR / 0 MINOR)`**.
+
+## Bằng chứng Kiểm chứng
+- `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/gate_local.ps1 --strict`: **`PASS`** (`29/29` approvals, `13/13` checksums, `0` vi phạm ranh giới `NO_CORE_IN_HMI`, **`150/150` tests toàn workspace PASS** = `23` Contracts + `10` Hardware + `66` Core + `51` HMI, `Zero-Leak Audit: PASS`).
+- Cross-Process E2E với daemon `Pressbrake.Core.dll` thật (`PRESSBRAKE_CORE_BINARY`): **`7/7 PASS`**.
+- Standalone Outsource Proof trong `%TEMP%\pressbrake-hmi-b3u5-r2-standalone-6c404692\repo-hmi` (chỉ có `repo-hmi` + `.local-nuget`, hoàn toàn không có `repo-core` và `repo-hardware`): **`51/51 PASS`**.

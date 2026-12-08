@@ -1,0 +1,1264 @@
+{
+  "schema_version": "1.0",
+  "generated_date": "2026-12-07",
+  "base_directory": "docs/step-sheet-metal-papers",
+  "total_pdfs": 38,
+  "kb_files": [
+    "kb/00-notation-and-frames.md",
+    "kb/01-step-brep-aag.md",
+    "kb/02-unfolding-flat-pattern.md",
+    "kb/03-foil-kinematics-collision.md",
+    "kb/04-bend-sequence-backgauge.md",
+    "kb/05-tooling-segmentation-stations.md",
+    "kb/06-air-bending-mechanics-crowning.md",
+    "kb/07-bump-hemming-ml-dfm.md",
+    "kb/08-amada-tooling-holders-special-dies.md"
+  ],
+  "task_routing": {
+    "STEP-3D-U1": {
+      "name": "STEP Assembly Import, AAG Construction, Sheet/Thickness Separation & Feature Recognition",
+      "read_kb_files": [
+        "kb/00-notation-and-frames.md",
+        "kb/01-step-brep-aag.md"
+      ],
+      "primary_topics": [
+        "01_step_brep_aag"
+      ],
+      "target_layer": "Python Sidecar (OCCT LGPL-2.1) -> repo-contracts DTO"
+    },
+    "STEP-3D-U2": {
+      "name": "Border Trihedron Unfolding Tree, Cutout-Across-Bend, Self-Overlap Check, BDT/K-Factor & DXF Export",
+      "read_kb_files": [
+        "kb/00-notation-and-frames.md",
+        "kb/02-unfolding-flat-pattern.md"
+      ],
+      "primary_topics": [
+        "02_unfolding_flat_pattern"
+      ],
+      "target_layer": "Python Sidecar (OCCT unfolding/DXF) + repo-core (K/BD/BDT math)"
+    },
+    "STEP-3D-U3": {
+      "name": "Foil Mesh Kinematics, Hybrid 2D/3D Collision, 4-Level AABB-BVH, Swept-Angle + Overbend & Part Extraction",
+      "read_kb_files": [
+        "kb/00-notation-and-frames.md",
+        "kb/03-foil-kinematics-collision.md"
+      ],
+      "primary_topics": [
+        "03_foil_kinematics_collision"
+      ],
+      "target_layer": "Python Sidecar (Foil Mesh export) + repo-core (.NET 10 BVH & collision)"
+    },
+    "STEP-3D-U4": {
+      "name": "Reverse Branch-and-Bound / Weighted A* Bend Sequencing, 7 PART-S Rules, Fuzzy Cost & Tolerance Pruning",
+      "read_kb_files": [
+        "kb/04-bend-sequence-backgauge.md",
+        "kb/03-foil-kinematics-collision.md"
+      ],
+      "primary_topics": [
+        "04_bend_sequence_backgauge"
+      ],
+      "target_layer": "repo-core (.NET 10 pure Owner IP)"
+    },
+    "CAM-U5": {
+      "name": "Backgauge CPF Planning (X/R/Z1/Z2), 5 Collision Patterns, C-Feature, SCP, Tool Segmentation & Multi-Station z_i Layout",
+      "read_kb_files": [
+        "kb/05-tooling-segmentation-stations.md",
+        "kb/04-bend-sequence-backgauge.md"
+      ],
+      "primary_topics": [
+        "05_tooling_segmentation_stations",
+        "04_bend_sequence_backgauge"
+      ],
+      "target_layer": "repo-core (.NET 10 pure Owner IP) + repo-hmi Setup UI"
+    },
+    "CNC-U6": {
+      "name": "Air-Bending Physics (Y-Depth, Force, Springback, Crowning), Bump/Step Bending, 2-Stage Hemming, 1-Trial Correction & DFM Effort",
+      "read_kb_files": [
+        "kb/06-air-bending-mechanics-crowning.md",
+        "kb/07-bump-hemming-ml-dfm.md"
+      ],
+      "primary_topics": [
+        "06_air_bending_mechanics_crowning",
+        "07_bump_hemming_ml-dfm"
+      ],
+      "target_layer": "repo-core (.NET 10 pure Owner IP, hardware_authorized=false)"
+    },
+    "TOOLING-U7": {
+      "name": "Amada-Promecam / Wila SQLite Tool Catalog (28+ Tools), 2D Contour -> 3D Mesh/STL Extruder, Holder/Riser/Multi-V/TipOffsetX Collision, Special Dies, Multi-Setup & Interactive Tool Picker",
+      "read_kb_files": [
+        "kb/08-amada-tooling-holders-special-dies.md",
+        "kb/05-tooling-segmentation-stations.md"
+      ],
+      "primary_topics": [
+        "05_tooling_segmentation_stations"
+      ],
+      "target_layer": "repo-core (.NET 10 pure Owner IP, SQLite + 3D/STL extruder) + repo-hmi (DM09/DM03/DM04/DM05)"
+    }
+  },
+  "papers": [
+    {
+      "paper_id": "P01_Joshi1988",
+      "year": 1988,
+      "authors": "S. Joshi, T.-C. Chang",
+      "title": "Graph-based heuristics for recognition of machined features from a 3D solid model",
+      "doi": "10.1016/0010-4485(88)90050-4",
+      "path": "01_step_brep_aag/Graph-based heuristics for recognition of machined features from a 3D solid model.pdf",
+      "filename": "Graph-based heuristics for recognition of machined features from a 3D solid model.pdf",
+      "page_count": 9,
+      "size_bytes": 685058,
+      "sha256": "4048b2b675537ece822e0efdf9ca5524996910dd29f783af9b08b096fe46853b",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [],
+      "kb_files": [
+        "kb/01-step-brep-aag.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U1"
+      ],
+      "key_algorithms": [
+        "AAG G=(N,A,T)",
+        "Convex/Concave heuristic",
+        "Feature interaction Split/Join"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P02_Kannan2009a",
+      "year": 2009,
+      "authors": "T. R. Kannan, M. S. Shunmugam",
+      "title": "Processing of 3D sheet metal components in STEP AP-203 format. Part I: feature recognition system",
+      "doi": "10.1080/00207540701510055",
+      "path": "01_step_brep_aag/Processing of 3D sheet metal components in STEP AP-203 format. Part I feature recognition system.pdf",
+      "filename": "Processing of 3D sheet metal components in STEP AP-203 format. Part I feature recognition system.pdf",
+      "page_count": 25,
+      "size_bytes": 553601,
+      "sha256": "b90ec80f622d3f25f5a324a2ae0242ced7b3ee26d6a6bf37dc8e16c5b09062eb",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [
+        "02_unfolding_flat_pattern"
+      ],
+      "kb_files": [
+        "kb/01-step-brep-aag.md",
+        "kb/02-unfolding-flat-pattern.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U1",
+        "STEP-3D-U2"
+      ],
+      "key_algorithms": [
+        "STEP AP-203 Center Plane",
+        "Zero-radius unpaired cylinder",
+        "Hem/Teardrop/Curl Table 3",
+        "CCW co-edge bend sign"
+      ],
+      "notes": "Note: Table 3 PDF AdvPi1 font encodes < as 5; Open hem row prints td < t typo instead of td > t shown in Fig. 7a"
+    },
+    {
+      "paper_id": "P03_Gupta2013",
+      "year": 2013,
+      "authors": "R. K. Gupta, B. Gurumoorthy",
+      "title": "Classification, representation, and automatic extraction of deformation features in sheet metal parts",
+      "doi": "10.1016/j.cad.2013.06.010",
+      "path": "01_step_brep_aag/Classification, representation, and automatic extraction of deformation features in sheet metal parts (Computer-Aided Design).pdf",
+      "filename": "Classification, representation, and automatic extraction of deformation features in sheet metal parts (Computer-Aided Design).pdf",
+      "page_count": 16,
+      "size_bytes": 2230061,
+      "sha256": "f605ae0e264e4b2fa42ec7171d06a57157885fc15ac13e55e82ae5121317e06b",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [
+        "02_unfolding_flat_pattern"
+      ],
+      "kb_files": [
+        "kb/01-step-brep-aag.md",
+        "kb/02-unfolding-flat-pattern.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U1",
+        "STEP-3D-U2"
+      ],
+      "key_algorithms": [
+        "6-class face taxonomy",
+        "SimpleBend vs SBend",
+        "BDFG Bead/Dimple/Louver/Lance isolation"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P04_Gupta2014",
+      "year": 2014,
+      "authors": "R. K. Gupta, B. Gurumoorthy",
+      "title": "Process Information Model for Sheet Metal Operations",
+      "doi": "10.48550/arXiv.1605.02514",
+      "path": "01_step_brep_aag/arXiv_Process_Information_Model_Sheet_Metal_Operations.pdf",
+      "filename": "arXiv_Process_Information_Model_Sheet_Metal_Operations.pdf",
+      "page_count": 10,
+      "size_bytes": 483039,
+      "sha256": "f7327a8457b68181026621b63b37394ea0e08d1a54a35416b4b41beef488c098",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [
+        "04_bend_sequence_backgauge",
+        "05_tooling_segmentation_stations"
+      ],
+      "kb_files": [
+        "kb/01-step-brep-aag.md",
+        "kb/04-bend-sequence-backgauge.md",
+        "kb/05-tooling-segmentation-stations.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U1",
+        "STEP-3D-U4",
+        "CAM-U5"
+      ],
+      "key_algorithms": [
+        "Reference face edge types CEE/IEE/CIE/IIE",
+        "Shearing/Drawing/Holding force formulas"
+      ],
+      "notes": "arXiv 2016 deposit of 2014 work"
+    },
+    {
+      "paper_id": "P05_Slyadnev2020",
+      "year": 2020,
+      "authors": "S. Slyadnev, A. Malyshev, A. Voevodin, V. Turlapov",
+      "title": "On the Role of Graph Theory Apparatus in a CAD Modeling Kernel",
+      "doi": "CEUR-WS Vol-2744 paper70",
+      "path": "01_step_brep_aag/2020_Slyadnev_Turlapov_Role_of_Graph_Theory_Apparatus_in_CAD_Kernel.pdf",
+      "filename": "2020_Slyadnev_Turlapov_Role_of_Graph_Theory_Apparatus_in_CAD_Kernel.pdf",
+      "page_count": 18,
+      "size_bytes": 536120,
+      "sha256": "4af417ee97ffdff1a39a26de3616b61badc76a5c1722c41c4fc93b6cf2b50d23",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [],
+      "kb_files": [
+        "kb/01-step-brep-aag.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U1"
+      ],
+      "key_algorithms": [
+        "OCCT/AnalysisSitus AAG",
+        "Ullmann subgraph + convex exclusion (280x speedup)",
+        "cc(G\\tau)=2 & FTG closed-tube circuit"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P06_Ghaffarishahri2020",
+      "year": 2020,
+      "authors": "S. Ghaffarishahri, L. Rivest",
+      "title": "Feature Recognition for Structural Aerospace Sheet Metal Parts",
+      "doi": "10.14733/cadaps.2020.16-43",
+      "path": "01_step_brep_aag/2020_Ghaffarishahri_Rivest_Feature_Recognition_Aerospace_Sheet_Metal_Parts.pdf",
+      "filename": "2020_Ghaffarishahri_Rivest_Feature_Recognition_Aerospace_Sheet_Metal_Parts.pdf",
+      "page_count": 28,
+      "size_bytes": 1144767,
+      "sha256": "6638cf0d073b3b2129ec50e91738e219f97c7caf690c3a923c206d24965685c4",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [
+        "02_unfolding_flat_pattern"
+      ],
+      "kb_files": [
+        "kb/01-step-brep-aag.md",
+        "kb/02-unfolding-flat-pattern.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U1",
+        "STEP-3D-U2"
+      ],
+      "key_algorithms": [
+        "G1 codirectional sheet_faces vs trim_faces",
+        "6 sheet subtypes",
+        "Joggle {2 connect, 3 bend, 1 wall}",
+        "4 bound subtypes"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P07_Ghaffarishahri2021",
+      "year": 2021,
+      "authors": "S. Ghaffarishahri, L. Rivest",
+      "title": "Feature-Based Model Difference Identification for Aerospace Sheet Metal Parts",
+      "doi": "10.14733/cadaps.2021.443-467",
+      "path": "01_step_brep_aag/2021_Ghaffarishahri_Rivest_Feature_Based_Model_Difference_Sheet_Metal.pdf",
+      "filename": "2021_Ghaffarishahri_Rivest_Feature_Based_Model_Difference_Sheet_Metal.pdf",
+      "page_count": 25,
+      "size_bytes": 3115213,
+      "sha256": "62f391a47ec401ebaa541f27121bd970ecd118f61ec149ee25196282fb54e18f",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [
+        "07_bump_hemming_ml_dfm"
+      ],
+      "kb_files": [
+        "kb/01-step-brep-aag.md",
+        "kb/07-bump-hemming-ml-dfm.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U1",
+        "CNC-U6"
+      ],
+      "key_algorithms": [
+        "10-step semantic rigid pose registration",
+        "10-step feature-based MDI",
+        "Mirrored/similar part comparison"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P08_Ghaffarishahri2022",
+      "year": 2022,
+      "authors": "S. Ghaffarishahri, L. Rivest",
+      "title": "A Prototype of an Automated Feature Recognition Algorithm for Aerospace Sheet Metal Parts",
+      "doi": "10.14733/cadaps.2022.624-661",
+      "path": "01_step_brep_aag/2022_Ghaffarishahri_Rivest_Prototype_Automated_Feature_Recognition_Sheet_Metal.pdf",
+      "filename": "2022_Ghaffarishahri_Rivest_Prototype_Automated_Feature_Recognition_Sheet_Metal.pdf",
+      "page_count": 38,
+      "size_bytes": 2047850,
+      "sha256": "6d59c2a6a68a4637109d65afa3b7aa5b4e1ab09efdbe28690c4ea32c38380bde",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [
+        "02_unfolding_flat_pattern"
+      ],
+      "kb_files": [
+        "kb/01-step-brep-aag.md",
+        "kb/02-unfolding-flat-pattern.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U1",
+        "STEP-3D-U2"
+      ],
+      "key_algorithms": [
+        "Full STEP AP242 prototype",
+        "Appendix B & D bugfixes to P06",
+        "100% validation on 26 DHC-8-102 parts"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P09_Yang2021",
+      "year": 2021,
+      "authors": "Y. Yang, S. Hinduja, O. O. Owodunni, R. Heinemann",
+      "title": "Recognition of features in sheet metal parts manufactured using progressive dies",
+      "doi": "10.1016/j.cad.2021.102991",
+      "path": "01_step_brep_aag/Recognition of features in sheet metal parts manufactured using progressive die.pdf",
+      "filename": "Recognition of features in sheet metal parts manufactured using progressive die.pdf",
+      "page_count": 14,
+      "size_bytes": 3545949,
+      "sha256": "9b6da283cb763412e9c4948b92a2374941ac487d4ae40dd3923348b7e7a2952f",
+      "primary_topic": "01_step_brep_aag",
+      "secondary_topics": [
+        "02_unfolding_flat_pattern"
+      ],
+      "kb_files": [
+        "kb/01-step-brep-aag.md",
+        "kb/02-unfolding-flat-pattern.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U1",
+        "STEP-3D-U2"
+      ],
+      "key_algorithms": [
+        "Edge-length histogram + TFC thickness",
+        "Fan-shaped thickness face FsTF across cutouts",
+        "Characteristics Matrices"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P10_LiuTai2007",
+      "year": 2007,
+      "authors": "W. Liu, K. Tai",
+      "title": "Optimal design of flat patterns for 3D folded structures by unfolding with topological validation",
+      "doi": "10.1016/j.cad.2007.05.015",
+      "path": "02_unfolding_flat_pattern/Optimal design of flat patterns for 3D folded structures by unfolding with topological validation.pdf",
+      "filename": "Optimal design of flat patterns for 3D folded structures by unfolding with topological validation.pdf",
+      "page_count": 16,
+      "size_bytes": 2529084,
+      "sha256": "e20f5480ad3cf405681cf1a298ae99f2e50d17aa832a5ec60afe1dbf8ee9d5df",
+      "primary_topic": "02_unfolding_flat_pattern",
+      "secondary_topics": [
+        "01_step_brep_aag"
+      ],
+      "kb_files": [
+        "kb/02-unfolding-flat-pattern.md",
+        "kb/01-step-brep-aag.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U2",
+        "STEP-3D-U1"
+      ],
+      "key_algorithms": [
+        "Seam equation Es=Ec-F+1",
+        "Inadmissible/Exclusive link pruning",
+        "Hyper-common edge LIFO validation"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P11_Kannan2009b",
+      "year": 2009,
+      "authors": "T. R. Kannan, M. S. Shunmugam",
+      "title": "Processing of 3D sheet metal components in STEP AP-203 format. Part II: feature reasoning system",
+      "doi": "10.1080/00207540701510063",
+      "path": "02_unfolding_flat_pattern/Processing of 3D sheet metal components in STEP AP-203 format. Part II feature reasoning syst.pdf",
+      "filename": "Processing of 3D sheet metal components in STEP AP-203 format. Part II feature reasoning syst.pdf",
+      "page_count": 23,
+      "size_bytes": 472441,
+      "sha256": "a35d6e4f8d5d52b27116e6b6bbc6f273a30dc2f5161f57c24cc273037e95031d",
+      "primary_topic": "02_unfolding_flat_pattern",
+      "secondary_topics": [
+        "01_step_brep_aag",
+        "04_bend_sequence_backgauge"
+      ],
+      "kb_files": [
+        "kb/02-unfolding-flat-pattern.md",
+        "kb/01-step-brep-aag.md",
+        "kb/04-bend-sequence-backgauge.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U2",
+        "STEP-3D-U1",
+        "STEP-3D-U4",
+        "CAM-U5"
+      ],
+      "key_algorithms": [
+        "La=(r_mid-k*t)*theta (K_ISO=0.5-k)",
+        "Pappus curved flange unfolding",
+        "Tangent smoothing & lance overlap trim"
+      ],
+      "notes": "Notation warning: Kannan k=0.17 equals ISO K=0.33"
+    },
+    {
+      "paper_id": "P12_LiuXiWu2013",
+      "year": 2013,
+      "authors": "Q. Liu, J. Xi, Z. Wu",
+      "title": "An energy-based surface flattening method for flat pattern development of sheet metal components",
+      "doi": "10.1007/s00170-013-4908-y",
+      "path": "02_unfolding_flat_pattern/An energy-based surface flattening method for flat pattern development of sheet metal components.pdf",
+      "filename": "An energy-based surface flattening method for flat pattern development of sheet metal components.pdf",
+      "page_count": 12,
+      "size_bytes": 610831,
+      "sha256": "4cf3ce3bda3d9d682ed19d1a5666b6044109a34f0c876d072d9c403471cb07ed",
+      "primary_topic": "02_unfolding_flat_pattern",
+      "secondary_topics": [],
+      "kb_files": [
+        "kb/02-unfolding-flat-pattern.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U2"
+      ],
+      "key_algorithms": [
+        "Unit-stiffness spring-mass mesh flattening",
+        "Wavefront central seed",
+        "2-case local overlap correction"
+      ],
+      "notes": "Fallback for non-developable freeform surfaces only"
+    },
+    {
+      "paper_id": "P13_Schmid2026",
+      "year": 2026,
+      "authors": "D. Schmid, H. Hagenah",
+      "title": "Calculation of bend deduction in air bending",
+      "doi": "10.1007/s11740-026-01457-z",
+      "path": "02_unfolding_flat_pattern/2026_Schmid_Hagenah_Calculation_Bend_Deduction_Air_Bending.pdf",
+      "filename": "2026_Schmid_Hagenah_Calculation_Bend_Deduction_Air_Bending.pdf",
+      "page_count": 11,
+      "size_bytes": 1728565,
+      "sha256": "ad665db7d07f77c3d1a840c4915ff691458750823e4c8db22ae09ef0f6c845a9",
+      "primary_topic": "02_unfolding_flat_pattern",
+      "secondary_topics": [
+        "06_air_bending_mechanics_crowning"
+      ],
+      "kb_files": [
+        "kb/02-unfolding-flat-pattern.md",
+        "kb/06-air-bending-mechanics-crowning.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U2",
+        "CNC-U6"
+      ],
+      "key_algorithms": [
+        "Empirical Bend Deduction Table (BDT) 45-135 deg",
+        "Exponential BDT fit R^2=0.9985",
+        "Beats DIN 6935 by 0.20-0.38 mm"
+      ],
+      "notes": "Type-1 & Type-2 MSA validated on EN AW-6082 T6"
+    },
+    {
+      "paper_id": "P14_Salem2017",
+      "year": 2017,
+      "authors": "A. A. Salem, T. F. Abdelmaguid, A. S. Wifi, A. Elmokadem",
+      "title": "Automatic tool selection for V-bending with collision detection",
+      "doi": "10.1088/1757-899X/239/1/012002",
+      "path": "03_foil_kinematics_collision/2017_Salem_Automatic_Tool_Selection_V_Bending_Collision_Detection.pdf",
+      "filename": "2017_Salem_Automatic_Tool_Selection_V_Bending_Collision_Detection.pdf",
+      "page_count": 6,
+      "size_bytes": 830489,
+      "sha256": "c1b9d04c2d296ab6852f3f4b171fce60e331dd4d0481a2a1ce75d816590bba0a",
+      "primary_topic": "03_foil_kinematics_collision",
+      "secondary_topics": [
+        "05_tooling_segmentation_stations"
+      ],
+      "kb_files": [
+        "kb/03-foil-kinematics-collision.md",
+        "kb/05-tooling-segmentation-stations.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U3",
+        "STEP-3D-U4",
+        "CAM-U5"
+      ],
+      "key_algorithms": [
+        "2D parallel-bend vs 3D multi-axis router",
+        "Parametric line-plane/cylinder intersection",
+        "Triangle area sum test D+H+G=A"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P15_Prasanth2018",
+      "year": 2018,
+      "authors": "D. Raj Prasanth, M. S. Shunmugam",
+      "title": "Collision detection during planning for sheet metal bending by bounding volume hierarchy approaches",
+      "doi": "10.1080/0951192X.2018.1466394",
+      "path": "03_foil_kinematics_collision/Collision detection during planning for sheet metal bending by bounding volume hierarchy approaches.pdf",
+      "filename": "Collision detection during planning for sheet metal bending by bounding volume hierarchy approaches.pdf",
+      "page_count": 15,
+      "size_bytes": 2579249,
+      "sha256": "3a061731ed8a745d87090ab29f8a6c8dfa657059c518c45f7ccd6b2704aead9f",
+      "primary_topic": "03_foil_kinematics_collision",
+      "secondary_topics": [
+        "04_bend_sequence_backgauge"
+      ],
+      "kb_files": [
+        "kb/03-foil-kinematics-collision.md",
+        "kb/04-bend-sequence-backgauge.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U3",
+        "STEP-3D-U4",
+        "CAM-U5"
+      ],
+      "key_algorithms": [
+        "4-level sheet-metal BVH",
+        "AABB-BVH vs RAPID(OBB) vs MOB benchmark",
+        "AABB 5x faster than OBB, 50x faster than MOB"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P16_Slyadnev2026",
+      "year": 2026,
+      "authors": "S. E. Slyadnev",
+      "title": "Bending Simulation Framework for Rapid Feasibility Checks of Sheet Metal Parts",
+      "doi": "10.14733/cadaps.2026.85-100",
+      "path": "03_foil_kinematics_collision/2026_Slyadnev_Bending_Simulation_Framework_Sheet_Metal_Parts.pdf",
+      "filename": "2026_Slyadnev_Bending_Simulation_Framework_Sheet_Metal_Parts.pdf",
+      "page_count": 16,
+      "size_bytes": 3518692,
+      "sha256": "3794bacd64033d3eebeee2ad3145e3d1e57b0ec637c4d5a9a29498026f699830",
+      "primary_topic": "03_foil_kinematics_collision",
+      "secondary_topics": [
+        "01_step_brep_aag",
+        "02_unfolding_flat_pattern",
+        "04_bend_sequence_backgauge"
+      ],
+      "kb_files": [
+        "kb/03-foil-kinematics-collision.md",
+        "kb/01-step-brep-aag.md",
+        "kb/02-unfolding-flat-pattern.md",
+        "kb/04-bend-sequence-backgauge.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U3",
+        "STEP-3D-U4",
+        "STEP-3D-U1",
+        "STEP-3D-U2",
+        "CAM-U5"
+      ],
+      "key_algorithms": [
+        "Alg.1 AAG seed+mate raycast & slanted cut",
+        "Border Trihedron T=T_BA*R*T_R",
+        "Alg.2 O(n^2) reverse sequence",
+        "Sparse Foil Mesh + SAH AABB-BVH (950 parts)"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P17_DeVin1994",
+      "year": 1994,
+      "authors": "L. J. de Vin, J. de Vries, A. H. Streppel, E. J. W. Klaassen, H. J. J. Kals",
+      "title": "The generation of bending sequences in a CAPP system for sheet metal components",
+      "doi": "10.1016/0924-0136(94)90169-4",
+      "path": "04_bend_sequence_backgauge/1994_DeVin_Generation_Bending_Sequences_CAPP.pdf",
+      "filename": "1994_DeVin_Generation_Bending_Sequences_CAPP.pdf",
+      "page_count": 9,
+      "size_bytes": 488253,
+      "sha256": "b03d8750d695491999c92d9bfb206f0403b67b3064361a18bfe943c6a6107ab1",
+      "primary_topic": "04_bend_sequence_backgauge",
+      "secondary_topics": [
+        "03_foil_kinematics_collision",
+        "05_tooling_segmentation_stations"
+      ],
+      "kb_files": [
+        "kb/04-bend-sequence-backgauge.md",
+        "kb/03-foil-kinematics-collision.md",
+        "kb/05-tooling-segmentation-stations.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U4",
+        "CAM-U5",
+        "STEP-3D-U3"
+      ],
+      "key_algorithms": [
+        "Reverse search N!*M^N",
+        "Worst-case Tolerance Conversion",
+        "7 PART-S rules",
+        "FTU-rule analytical punch collision"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P18_Ong1997",
+      "year": 1997,
+      "authors": "S. K. Ong, L. J. de Vin, A. Y. C. Nee, H. J. J. Kals",
+      "title": "Fuzzy set theory applied to bend sequencing for sheet metal bending",
+      "doi": "10.1016/S0924-0136(96)00035-0",
+      "path": "04_bend_sequence_backgauge/1997_Ong_DeVin_Nee_Kals_Fuzzy_Set_Bend_Sequencing.pdf",
+      "filename": "1997_Ong_DeVin_Nee_Kals_Fuzzy_Set_Bend_Sequencing.pdf",
+      "page_count": 8,
+      "size_bytes": 2096907,
+      "sha256": "13764d2724ad673a455b85d46e57272573e3b143e9284677556c72da44d60029",
+      "primary_topic": "04_bend_sequence_backgauge",
+      "secondary_topics": [],
+      "kb_files": [
+        "kb/04-bend-sequence-backgauge.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U4",
+        "CAM-U5"
+      ],
+      "key_algorithms": [
+        "Central face variance balance",
+        "Fuzzy Handling Cost HC(B) & Klaassen weights",
+        "Accuracy/Positioning apc_m = SV*M (>=33% operator side)"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P19_WangBourne1997",
+      "year": 1997,
+      "authors": "C.-H. Wang, D. A. Bourne",
+      "title": "Design and Manufacturing of Sheet-Metal Parts: Using Features to Aid Process Planning and Resolve Manufacturability Problems",
+      "doi": "10.1016/S0736-5845(97)00009-4",
+      "path": "04_bend_sequence_backgauge/1997_Wang_Bourne_Design_and_Manufacturing_of_Sheet_Metal_Parts.pdf",
+      "filename": "1997_Wang_Bourne_Design_and_Manufacturing_of_Sheet_Metal_Parts.pdf",
+      "page_count": 33,
+      "size_bytes": 227529,
+      "sha256": "ef46f7ac0c077652cf25bacc9cf783540244214853d999f99555c1cb4ee8fa04",
+      "primary_topic": "04_bend_sequence_backgauge",
+      "secondary_topics": [
+        "01_step_brep_aag",
+        "05_tooling_segmentation_stations",
+        "07_bump_hemming_ml_dfm"
+      ],
+      "kb_files": [
+        "kb/04-bend-sequence-backgauge.md",
+        "kb/01-step-brep-aag.md",
+        "kb/05-tooling-segmentation-stations.md",
+        "kb/07-bump-hemming-ml-dfm.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U4",
+        "CAM-U5",
+        "STEP-3D-U1",
+        "CNC-U6"
+      ],
+      "key_algorithms": [
+        "CMU BendCad A* forward planner",
+        "Feature taxonomy & precedence (* b1 * b2 *)",
+        "Channel (-,+,+) -> (2,1,3) override",
+        "2-step hemming"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P20_Gupta1998",
+      "year": 1998,
+      "authors": "S. K. Gupta, D. A. Bourne, K. H. Kim, S. S. Krishnan",
+      "title": "Automated Process Planning for Robotic Sheet Metal Bending Operations",
+      "doi": "10.1016/S0278-6125(98)80002-2",
+      "path": "04_bend_sequence_backgauge/Automated Process Planning for Sheet Metal Bending Operations.pdf",
+      "filename": "Automated Process Planning for Sheet Metal Bending Operations.pdf",
+      "page_count": 23,
+      "size_bytes": 1960438,
+      "sha256": "092877ea4371a2e2b31f89089cee207488779c957d8ce29a2203014fe30a2bc8",
+      "primary_topic": "04_bend_sequence_backgauge",
+      "secondary_topics": [
+        "03_foil_kinematics_collision",
+        "05_tooling_segmentation_stations"
+      ],
+      "kb_files": [
+        "kb/04-bend-sequence-backgauge.md",
+        "kb/03-foil-kinematics-collision.md",
+        "kb/05-tooling-segmentation-stations.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U4",
+        "CAM-U5",
+        "STEP-3D-U3"
+      ],
+      "key_algorithms": [
+        "CMU distributed CAPP architecture",
+        "3-tier fine motion unloading (Punch vs Die contact)",
+        "9-step backgauge Y/X gaging planner",
+        "Setup length bounds"
+      ],
+      "notes": "Axis note: CMU Y-gage = Pressbrake X, CMU X-gage = Z"
+    },
+    {
+      "paper_id": "P21_Duflou2005SotA",
+      "year": 2005,
+      "authors": "J. R. Duflou, J. Vancza, R. Aerens",
+      "title": "Computer aided process planning for sheet metal bending: A state of the art",
+      "doi": "10.1016/j.compind.2005.04.001",
+      "path": "04_bend_sequence_backgauge/Computer aided process planning for sheet metal bending A state of the art.pdf",
+      "filename": "Computer aided process planning for sheet metal bending A state of the art.pdf",
+      "page_count": 25,
+      "size_bytes": 741692,
+      "sha256": "e4432c7fcd31be3fae1c9828d539b15667de01884b0cf766c7f57e83e7f490a2",
+      "primary_topic": "04_bend_sequence_backgauge",
+      "secondary_topics": [
+        "05_tooling_segmentation_stations",
+        "06_air_bending_mechanics_crowning"
+      ],
+      "kb_files": [
+        "kb/04-bend-sequence-backgauge.md",
+        "kb/05-tooling-segmentation-stations.md",
+        "kb/06-air-bending-mechanics-crowning.md"
+      ],
+      "task_routing": [
+        "STEP-3D-U4",
+        "CAM-U5",
+        "CNC-U6"
+      ],
+      "key_algorithms": [
+        "Comprehensive CAPP SotA",
+        "Foil model (20% size, 100x faster)",
+        "Weighted A* & TSP B&B t~1.6*n^1.42",
+        "3-stage cascade collision",
+        "Radin/Duflou ergonomics"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P22_AlvaGupta2001",
+      "year": 2001,
+      "authors": "U. Alva, S. K. Gupta",
+      "title": "Automated design of sheet metal punches for bending multiple parts in a single setup",
+      "doi": "10.1016/S0736-5845(00)00035-1",
+      "path": "05_tooling_segmentation_stations/Automated design of sheet metal punches for bending multiple parts in a single setup.pdf",
+      "filename": "Automated design of sheet metal punches for bending multiple parts in a single setup.pdf",
+      "page_count": 15,
+      "size_bytes": 433052,
+      "sha256": "fb51f9894cadb051aba7fd6e0997bfb9945f9f1f3e6db1ab7e68100536ed5eeb",
+      "primary_topic": "05_tooling_segmentation_stations",
+      "secondary_topics": [
+        "03_foil_kinematics_collision"
+      ],
+      "kb_files": [
+        "kb/05-tooling-segmentation-stations.md",
+        "kb/03-foil-kinematics-collision.md"
+      ],
+      "task_routing": [
+        "CAM-U5",
+        "STEP-3D-U3",
+        "STEP-3D-U4"
+      ],
+      "key_algorithms": [
+        "Parametric gooseneck punch design",
+        "Disjunctive/conditional non-intersection Big-M MILP",
+        "75% constraint pruning",
+        "FEA punch strength verification"
+      ],
+      "notes": "PDF OCR drops ^2 on t in F=1.33*S*t^2/L"
+    },
+    {
+      "paper_id": "P23_Duflou2005CIRP",
+      "year": 2005,
+      "authors": "J. R. Duflou, T. H. M. Nguyen, J.-P. Kruth, D. Cattrysse",
+      "title": "Automated Tool Selection for Computer-Aided Process Planning in Sheet Metal Bending",
+      "doi": "10.1016/S0007-8506(07)60142-5",
+      "path": "05_tooling_segmentation_stations/2005_Duflou_Nguyen_Kruth_Cattrysse_Automated_Tool_Selection_CAPP_CIRP.pdf",
+      "filename": "2005_Duflou_Nguyen_Kruth_Cattrysse_Automated_Tool_Selection_CAPP_CIRP.pdf",
+      "page_count": 4,
+      "size_bytes": 190483,
+      "sha256": "70547a185a1cb58e200ad588db659fedab37a9bf4a93f9ee92b915a0c733025c",
+      "primary_topic": "05_tooling_segmentation_stations",
+      "secondary_topics": [
+        "04_bend_sequence_backgauge"
+      ],
+      "kb_files": [
+        "kb/05-tooling-segmentation-stations.md",
+        "kb/04-bend-sequence-backgauge.md"
+      ],
+      "task_routing": [
+        "CAM-U5",
+        "STEP-3D-U4"
+      ],
+      "key_algorithms": [
+        "5 Local collision patterns (Z, U, Inner, Omega, Hidden corner)",
+        "Gooseneck C-Feature query",
+        "Set Covering Problem (SCP)",
+        "2-phase Preselection + Refined Selection"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P24_Nguyen2005",
+      "year": 2005,
+      "authors": "T. H. M. Nguyen, J. R. Duflou, J.-P. Kruth",
+      "title": "A Framework for Automatic Tool Selection in Integrated CAPP for Sheet Metal Bending",
+      "doi": "10.4028/www.scientific.net/AMR.6-8.287",
+      "path": "05_tooling_segmentation_stations/2005_Nguyen_Duflou_Kruth_Framework_Automatic_Tool_Selection_CAPP.pdf",
+      "filename": "2005_Nguyen_Duflou_Kruth_Framework_Automatic_Tool_Selection_CAPP.pdf",
+      "page_count": 9,
+      "size_bytes": 407744,
+      "sha256": "14fda5780ea60cf6f9a846b4ca7df6993bbac99201dad3854834c143a12cdb5a",
+      "primary_topic": "05_tooling_segmentation_stations",
+      "secondary_topics": [
+        "03_foil_kinematics_collision",
+        "04_bend_sequence_backgauge"
+      ],
+      "kb_files": [
+        "kb/05-tooling-segmentation-stations.md",
+        "kb/03-foil-kinematics-collision.md",
+        "kb/04-bend-sequence-backgauge.md"
+      ],
+      "task_routing": [
+        "CAM-U5",
+        "STEP-3D-U3",
+        "STEP-3D-U4"
+      ],
+      "key_algorithms": [
+        "6-module integrated CAPP architecture",
+        "Constraint concatenation B'=B*P",
+        "Euclidean tool similarity merging",
+        "Integrated B&B penalty update"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P25_Verlinden2007",
+      "year": 2007,
+      "authors": "B. Verlinden, D. Cattrysse, H. Crauwels, J. R. Duflou, D. Van Oudheusden",
+      "title": "Sequencing and scheduling in the sheet metal shop",
+      "doi": "10.5772/5231",
+      "path": "05_tooling_segmentation_stations/2007_Verlinden_Cattrysse_Duflou_Sequencing_Scheduling_Sheet_Metal.pdf",
+      "filename": "2007_Verlinden_Cattrysse_Duflou_Sequencing_Scheduling_Sheet_Metal.pdf",
+      "page_count": 38,
+      "size_bytes": 473075,
+      "sha256": "d6dff687fa5408895a67ceed4986be1d11623e309e10bcbbb5a86e258ab2ebc5",
+      "primary_topic": "05_tooling_segmentation_stations",
+      "secondary_topics": [
+        "04_bend_sequence_backgauge"
+      ],
+      "kb_files": [
+        "kb/05-tooling-segmentation-stations.md",
+        "kb/04-bend-sequence-backgauge.md"
+      ],
+      "task_routing": [
+        "CAM-U5",
+        "STEP-3D-U4"
+      ],
+      "key_algorithms": [
+        "Sec.3 Multi-station z_i layout inequalities",
+        "EnumT/EnumP/EnumC center-deflection balance",
+        "Multi-start INS (47/48 optimal, ARD 0.02%)",
+        "TPP/GTSP/CVRP/VNS scheduling"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P26_DeVin1996",
+      "year": 1996,
+      "authors": "L. J. de Vin, A. H. Streppel, U. P. Singh, H. J. J. Kals",
+      "title": "A process model for air bending",
+      "doi": "10.1016/0924-0136(95)02043-8",
+      "path": "06_air_bending_mechanics_crowning/1996_DeVin_Streppel_Singh_Kals_Process_Model_Air_Bending.pdf",
+      "filename": "1996_DeVin_Streppel_Singh_Kals_Process_Model_Air_Bending.pdf",
+      "page_count": 7,
+      "size_bytes": 496477,
+      "sha256": "93e59feb9d8414b20a28123b4672374d874cd6f9d17f8e24438e64bf577afff6",
+      "primary_topic": "06_air_bending_mechanics_crowning",
+      "secondary_topics": [
+        "07_bump_hemming_ml_dfm"
+      ],
+      "kb_files": [
+        "kb/06-air-bending-mechanics-crowning.md",
+        "kb/07-bump-hemming-ml-dfm.md"
+      ],
+      "task_routing": [
+        "CNC-U6"
+      ],
+      "key_algorithms": [
+        "Three-Section air bending model",
+        "Plane strain Swift hardening",
+        "16% Young's modulus E' degradation integral",
+        "Die-width H effect on blank length"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P27_Wang2005",
+      "year": 2005,
+      "authors": "J. Wang, S. Verma, R. Alexander",
+      "title": "Springback Control of Sheet Metal Air Bending Process (JSME Abstract PLF-18)",
+      "doi": "10.1299/jsmeintmp.2005.40_5",
+      "path": "06_air_bending_mechanics_crowning/2005_Wang_Verma_Alexander_Springback_Control_Air_Bending_JSME.pdf",
+      "filename": "2005_Wang_Verma_Alexander_Springback_Control_Air_Bending_JSME.pdf",
+      "page_count": 1,
+      "size_bytes": 203952,
+      "sha256": "3430e8c8b74c6b385f39019244537251f628f1c6cea59ed9784e9b2ecbebcf2a",
+      "primary_topic": "06_air_bending_mechanics_crowning",
+      "secondary_topics": [
+        "07_bump_hemming_ml_dfm"
+      ],
+      "kb_files": [
+        "kb/06-air-bending-mechanics-crowning.md",
+        "kb/07-bump-hemming-ml-dfm.md"
+      ],
+      "task_routing": [
+        "CNC-U6"
+      ],
+      "key_algorithms": [
+        "Incremental loaded/unloaded angle measurement",
+        "Online material characterization concept"
+      ],
+      "notes": "1-page JSME conference abstract only; full equations in closed-access 2008 paper 10.1016/j.manpro.2007.09.001"
+    },
+    {
+      "paper_id": "P28_Alhammadi2018",
+      "year": 2018,
+      "authors": "A. Alhammadi, H. Rafique, M. Alkaabi, J. Abu Qudeiri",
+      "title": "Experimental investigation of springback in air bending process",
+      "doi": "10.1088/1757-899X/323/1/012021",
+      "path": "06_air_bending_mechanics_crowning/2018_Alhammadi_Experimental_Springback_Air_Bending.pdf",
+      "filename": "2018_Alhammadi_Experimental_Springback_Air_Bending.pdf",
+      "page_count": 10,
+      "size_bytes": 448722,
+      "sha256": "c038c1764dcc7513b110986c9dd6cc3d3e95d87f526c9d74bba9f0edc8168c44",
+      "primary_topic": "06_air_bending_mechanics_crowning",
+      "secondary_topics": [],
+      "kb_files": [
+        "kb/06-air-bending-mechanics-crowning.md"
+      ],
+      "task_routing": [
+        "CNC-U6"
+      ],
+      "key_algorithms": [
+        "Experimental springback sensitivity (E, t, V)",
+        "BDC dwell time & Multistage Bending (MBT)",
+        "Shallow ANN metamodel"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P29_Domitner2018",
+      "year": 2018,
+      "authors": "J. Domitner, R. Eckhard, D. Schweinzer, H. Leumuller, B. Heller, C. Sommitsch",
+      "title": "Modeling of contact zones in air bending of sheet metals",
+      "doi": "10.1088/1742-6596/1063/1/012141",
+      "path": "06_air_bending_mechanics_crowning/2018_Domitner_Modeling_Contact_Zones_Air_Bending.pdf",
+      "filename": "2018_Domitner_Modeling_Contact_Zones_Air_Bending.pdf",
+      "page_count": 7,
+      "size_bytes": 6761482,
+      "sha256": "0f701f4828dfa3674a1dc07a9c41215a134b510c46cf011b0e2ffbf42e8934d7",
+      "primary_topic": "06_air_bending_mechanics_crowning",
+      "secondary_topics": [],
+      "kb_files": [
+        "kb/06-air-bending-mechanics-crowning.md"
+      ],
+      "task_routing": [
+        "CNC-U6"
+      ],
+      "key_algorithms": [
+        "Bending mark formation physics (PEEQ/CPRESS)",
+        "Steel die (mu=0.30) vs thermoplastic inserts (5x lower peak pressure)",
+        "TRUMPF TruBend 7036 validation"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P30_Zhang2018",
+      "year": 2018,
+      "authors": "M. Zhang, X. Tian, W. Li, X. Shi",
+      "title": "An Equivalent Calculation Method for Press-Braking Bending Analysis of Integral Panels",
+      "doi": "10.3390/met8050364",
+      "path": "06_air_bending_mechanics_crowning/2018_Zhang_Tian_Equivalent_Calculation_Press_Braking_Integral_Panels.pdf",
+      "filename": "2018_Zhang_Tian_Equivalent_Calculation_Press_Braking_Integral_Panels.pdf",
+      "page_count": 18,
+      "size_bytes": 6772839,
+      "sha256": "a3d4206995e64e5af5be568c3192d9a8af87e83eb2100f49b8a53a4a993a9348",
+      "primary_topic": "06_air_bending_mechanics_crowning",
+      "secondary_topics": [
+        "07_bump_hemming_ml_dfm"
+      ],
+      "kb_files": [
+        "kb/06-air-bending-mechanics-crowning.md",
+        "kb/07-bump-hemming-ml-dfm.md"
+      ],
+      "task_routing": [
+        "CNC-U6"
+      ],
+      "key_algorithms": [
+        "ORM ribbed panel -> SPM equivalent plate",
+        "3 equivalence principles Eqs. 22-24",
+        "48% FEM speedup, <13.17% contour error"
+      ],
+      "notes": "Erratum: Eq.4 prints ts=2*rho*sigma_s/E (correct is rho*sigma_s/E)"
+    },
+    {
+      "paper_id": "P31_Vorkov2018Circ",
+      "year": 2018,
+      "authors": "V. Vorkov, R. Aerens, D. Vandepitte, J. R. Duflou",
+      "title": "Analytical Prediction of Large Radius Bending by Circular Approximation",
+      "doi": "10.1115/1.4041496",
+      "path": "06_air_bending_mechanics_crowning/Analytical Prediction of Large Radius Bending by Circular Approximation.pdf",
+      "filename": "Analytical Prediction of Large Radius Bending by Circular Approximation.pdf",
+      "page_count": 12,
+      "size_bytes": 2324169,
+      "sha256": "3c8eb8b8a10b14cf437a992f013063f4066a4505ebf5ecac895e6ea24343082b",
+      "primary_topic": "06_air_bending_mechanics_crowning",
+      "secondary_topics": [
+        "02_unfolding_flat_pattern",
+        "07_bump_hemming_ml_dfm"
+      ],
+      "kb_files": [
+        "kb/06-air-bending-mechanics-crowning.md",
+        "kb/02-unfolding-flat-pattern.md",
+        "kb/07-bump-hemming-ml-dfm.md"
+      ],
+      "task_routing": [
+        "CNC-U6",
+        "STEP-3D-U2"
+      ],
+      "key_algorithms": [
+        "Complete closed-form circular model Eqs. 1-30",
+        "Linear/Swift/Aerens unit moment",
+        "Friction bending force Eq.25",
+        "Secant E'_sec springback Eq.28",
+        "515-test dataset"
+      ],
+      "notes": "Notation warning: theta = half bend angle; BA Eq.30 is negative DIN v = -BD!"
+    },
+    {
+      "paper_id": "P32_Vorkov2018Reg",
+      "year": 2018,
+      "authors": "V. Vorkov, R. Aerens, D. Vandepitte, J. R. Duflou",
+      "title": "Two regression approaches for prediction of large radius air bending",
+      "doi": "10.1007/s12289-018-1422-7",
+      "path": "06_air_bending_mechanics_crowning/Two regression approaches for prediction of large radius air bending.pdf",
+      "filename": "Two regression approaches for prediction of large radius air bending.pdf",
+      "page_count": 12,
+      "size_bytes": 1378655,
+      "sha256": "ede4d5e644efe3328d4dac442cde98d9b578608ee1dbd6128d1096fb455dc7d1",
+      "primary_topic": "06_air_bending_mechanics_crowning",
+      "secondary_topics": [
+        "07_bump_hemming_ml_dfm"
+      ],
+      "kb_files": [
+        "kb/06-air-bending-mechanics-crowning.md",
+        "kb/07-bump-hemming-ml-dfm.md"
+      ],
+      "task_routing": [
+        "CNC-U6"
+      ],
+      "key_algorithms": [
+        "Multi-breakage 3pt->4pt regime (Rp/w0 > 1/4)",
+        "Effective die opening w_ef Eq.3",
+        "Hybrid phenomenological + circular regression"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P33_Swillo2013",
+      "year": 2013,
+      "authors": "S. Swillo",
+      "title": "Experimental apparatus for sheet metal hemming analysis",
+      "doi": "10.7494/cmms.2013.2.0449",
+      "path": "07_bump_hemming_ml_dfm/2013_Swillo_Experimental_Apparatus_Sheet_Metal_Hemming.pdf",
+      "filename": "2013_Swillo_Experimental_Apparatus_Sheet_Metal_Hemming.pdf",
+      "page_count": 7,
+      "size_bytes": 4634753,
+      "sha256": "cbd49dabcf70fb16abde46789b61181ebc74fe0746d11eb274c37aa7226d3286",
+      "primary_topic": "07_bump_hemming_ml_dfm",
+      "secondary_topics": [
+        "06_air_bending_mechanics_crowning"
+      ],
+      "kb_files": [
+        "kb/07-bump-hemming-ml-dfm.md",
+        "kb/06-air-bending-mechanics-crowning.md"
+      ],
+      "task_routing": [
+        "CNC-U6"
+      ],
+      "key_algorithms": [
+        "3-step hemming (Flanging->Pre-hem->Flat hem)",
+        "Angled Line Method (ALM) strain <50 um localization",
+        "Micro-crack fusion surface quality index"
+      ],
+      "notes": ""
+    },
+    {
+      "paper_id": "P34_Cruz2021",
+      "year": 2021,
+      "authors": "D. J. Cruz, M. R. Barbosa, A. D. Santos, S. S. Miranda, R. L. Amaral",
+      "title": "Application of Machine Learning to Bending Processes and Material Identification",
+      "doi": "10.3390/met11091418",
+      "path": "07_bump_hemming_ml_dfm/2021_Cruz_Barbosa_Santos_Miranda_ML_Bending_Material_Identification.pdf",
+      "filename": "2021_Cruz_Barbosa_Santos_Miranda_ML_Bending_Material_Identification.pdf",
+      "page_count": 24,
+      "size_bytes": 4135170,
+      "sha256": "bec1e4ee9250be25e4ee997e3a973bb5fa57b12f3991fc38896cb255895ce45b",
+      "primary_topic": "07_bump_hemming_ml_dfm",
+      "secondary_topics": [
+        "06_air_bending_mechanics_crowning"
+      ],
+      "kb_files": [
+        "kb/07-bump-hemming-ml-dfm.md",
+        "kb/06-air-bending-mechanics-crowning.md"
+      ],
+      "task_routing": [
+        "CNC-U6"
+      ],
+      "key_algorithms": [
+        "5-point force-displacement ANN -> Swift (K, n)",
+        "Multi-task ANN (V, t, alpha -> yp, springback)",
+        "V/t in [6, 10] safe window"
+      ],
+      "notes": "CRITICAL ERRATUM: Eq.2 Y_JBP prints '+' instead of '-' before (ri+t+rm)*(1-sin)/sin -> +5mm crash bug if copied verbatim!"
+    },
+    {
+      "paper_id": "P35_YuGuan2021",
+      "year": 2021,
+      "authors": "Y. Yu, Z. Guan, M. Ren, J. Song, P. Ma, H. Jia",
+      "title": "A Versatile Punch Stroke Correction Model for Trial V-Bending of Sheet Metals Based on Data-Driven Method",
+      "doi": "10.3390/ma14174790",
+      "path": "07_bump_hemming_ml_dfm/2021_Yu_Guan_Punch_Stroke_Correction_Model_V_Bending.pdf",
+      "filename": "2021_Yu_Guan_Punch_Stroke_Correction_Model_V_Bending.pdf",
+      "page_count": 16,
+      "size_bytes": 4073445,
+      "sha256": "ef86233d784bdaf74c3e26b8d56512ac7779c1d0f931193dcbd4121bd5a54f2a",
+      "primary_topic": "07_bump_hemming_ml_dfm",
+      "secondary_topics": [
+        "06_air_bending_mechanics_crowning"
+      ],
+      "kb_files": [
+        "kb/07-bump-hemming-ml-dfm.md",
+        "kb/06-air-bending-mechanics-crowning.md"
+      ],
+      "task_routing": [
+        "CNC-U6"
+      ],
+      "key_algorithms": [
+        "1732-sample FEM dataset + 20 CNC tests",
+        "GA-BPNN stroke prediction (<=0.16mm) & correction (<=0.05mm)",
+        "Table 10 1-trial correction dataset (<0.5 deg)"
+      ],
+      "notes": "CRITICAL ERRATUM: Eq.15 Buckingham-pi omits variable normalization -> blows up to inf at d_alpha->0 and NaN for d_alpha<0; use analytical Jacobian!"
+    },
+    {
+      "paper_id": "P36_Molitor2023",
+      "year": 2023,
+      "authors": "D. A. Molitor, V. Arne, C. Kubik, G. Noemark, P. Groche",
+      "title": "Inline closed-loop control of bending angles with machine learning supported springback compensation",
+      "doi": "10.1007/s12289-023-01802-y",
+      "path": "07_bump_hemming_ml_dfm/2023_Molitor_Inline_ClosedLoop_Bending_Angle_Springback_Compensation.pdf",
+      "filename": "2023_Molitor_Inline_ClosedLoop_Bending_Angle_Springback_Compensation.pdf",
+      "page_count": 16,
+      "size_bytes": 1885436,
+      "sha256": "7a20be3dae8cb7f5c9f1f0a3bd0a9bb0777eee4794700bcc049d824ff4582434",
+      "primary_topic": "07_bump_hemming_ml_dfm",
+      "secondary_topics": [
+        "06_air_bending_mechanics_crowning"
+      ],
+      "kb_files": [
+        "kb/07-bump-hemming-ml-dfm.md",
+        "kb/06-air-bending-mechanics-crowning.md"
+      ],
+      "task_routing": [
+        "CNC-U6"
+      ],
+      "key_algorithms": [
+        "10kHz force + 40Hz CCD camera + 1D-CNN (203ms)",
+        "Nonlinear P-controller with inverse Jacobian",
+        "Sub-0.5 deg inline accuracy on single material"
+      ],
+      "notes": "Warning: cross-material force ambiguity degrades R^2 from 0.52 to 0.34 if material class unknown"
+    },
+    {
+      "paper_id": "P37_BenDFM2025",
+      "year": 2026,
+      "authors": "M. Ballegeer, D. F. Benoit",
+      "title": "BenDFM: A taxonomy and synthetic CAD dataset for manufacturability assessment in sheet metal bending",
+      "doi": "10.48550/arXiv.2603.13102",
+      "path": "07_bump_hemming_ml_dfm/2025_BenDFM_Taxonomy_and_Synthetic_CAD_Dataset_Sheet_Metal_Bending.pdf",
+      "filename": "2025_BenDFM_Taxonomy_and_Synthetic_CAD_Dataset_Sheet_Metal_Bending.pdf",
+      "page_count": 25,
+      "size_bytes": 5050440,
+      "sha256": "02eec6e33a6cca7b97bbf4dbe91e61c0845d7eaf9bd3ba99b0c6b2ead6ddeef7",
+      "primary_topic": "07_bump_hemming_ml_dfm",
+      "secondary_topics": [
+        "01_step_brep_aag",
+        "02_unfolding_flat_pattern"
+      ],
+      "kb_files": [
+        "kb/07-bump-hemming-ml-dfm.md",
+        "kb/01-step-brep-aag.md",
+        "kb/02-unfolding-flat-pattern.md"
+      ],
+      "task_routing": [
+        "CNC-U6",
+        "STEP-3D-U1",
+        "STEP-3D-U2"
+      ],
+      "key_algorithms": [
+        "4-quadrant DFM taxonomy (Geo/Config x Feas/Comp)",
+        "20,000 synthetic STEP 3D<->2D PythonOCC dataset",
+        "Post-hoc dynamic collision + Z-alignment",
+        "UV-Net vs PointNext benchmark"
+      ],
+      "notes": "Filename carries 2025 prefix; arXiv v1 dated Mar 2026"
+    },
+    {
+      "paper_id": "P38_Ballegeer2026",
+      "year": 2026,
+      "authors": "M. Ballegeer, T. Van Camp, W. Jaspers, A. Bayar, A. N. Soe, M. Roelfs, D. F. Benoit, B. Decraemer, J. R. Duflou",
+      "title": "CAD-feature enhanced machine learning for manufacturing effort estimation on sheet metal bending parts",
+      "doi": "10.48550/arXiv.2605.12266",
+      "path": "07_bump_hemming_ml_dfm/2026_Ballegeer_CAD_Feature_Enhanced_ML_Sheet_Metal_Bending_Effort_Estimation.pdf",
+      "filename": "2026_Ballegeer_CAD_Feature_Enhanced_ML_Sheet_Metal_Bending_Effort_Estimation.pdf",
+      "page_count": 6,
+      "size_bytes": 680572,
+      "sha256": "b59035a2229ab98248cf40212ee3839f0af356c2095083b32c17cb5703236062",
+      "primary_topic": "07_bump_hemming_ml_dfm",
+      "secondary_topics": [
+        "04_bend_sequence_backgauge"
+      ],
+      "kb_files": [
+        "kb/07-bump-hemming-ml-dfm.md",
+        "kb/04-bend-sequence-backgauge.md"
+      ],
+      "task_routing": [
+        "CNC-U6",
+        "STEP-3D-U4",
+        "CAM-U5"
+      ],
+      "key_algorithms": [
+        "Hybrid 28D rule-recognized features + 64D FoV-Net/UV-Net",
+        "KUL-bend 503 real shop parts (MAE=20.38s)",
+        "BenDFM collision accuracy 81.26%"
+      ],
+      "notes": ""
+    }
+  ]
+}

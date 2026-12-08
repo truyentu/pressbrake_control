@@ -1,0 +1,2056 @@
+{
+  "scope": "PB01-R2 action audit; layout approved, behavior pending",
+  "date": "2026-11-08",
+  "product_tests_run": false,
+  "vendor_app_tests_run": false,
+  "approved_layout_changed": false,
+  "action_cases": [
+    {
+      "id": "A01",
+      "element": "system-mark",
+      "label": "Biểu tượng tròn trên trái / dấu PB",
+      "gesture": "Chạm",
+      "action_kind": "Lệnh máy nguồn",
+      "manual_effect": "PDF61 minh họa nút motor bơm: có thể bật bơm thủy lực, icon đổi màu theo trạng thái. Hình đỏ khớp icon góc trên của Numerical.",
+      "manual_destination": "Không phải trang; điều khiển bơm nguồn",
+      "conditions": "Nếu nút được cấu hình; chỉ áp dụng hệ máy nguồn.",
+      "source_pages": [
+        61,
+        29
+      ],
+      "source_image": "../../ui-reference/assets/pages/R01/pdf-061.png",
+      "source_xref": null,
+      "source_level": "manual-text + image-cross-check",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "system-mark",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": false,
+        "label": "PB",
+        "bbox": [
+          14,
+          22,
+          72,
+          72
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        14,
+        22,
+        72,
+        72
+      ],
+      "comparison_status": "SOURCE_ONLY",
+      "proposed_target": "Giữ dấu PB đã duyệt cho máy servo điện; không đưa chức năng bơm vào máy đích."
+    },
+    {
+      "id": "A02",
+      "element": "part-name",
+      "label": "Tên chương trình",
+      "gesture": "Chạm",
+      "action_kind": "Mở menu",
+      "manual_effect": "Mở menu Save / Save as / New / Load / Delete; Group và Batch là nhánh nâng cao.",
+      "manual_destination": "Menu Part → màn/hộp thoại tương ứng",
+      "conditions": "Part name có trên các trang; chính sách dữ liệu chưa lưu nguồn chưa đầy đủ.",
+      "source_pages": [
+        29,
+        65,
+        66
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00756.png",
+      "source_xref": 756,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "part-name",
+        "tag": "BUTTON",
+        "go": "programs",
+        "panel": null,
+        "disabled": false,
+        "label": "Chương trình",
+        "bbox": [
+          114,
+          38,
+          143,
+          30
+        ]
+      },
+      "current_behavior": "Mở view programs của bộ xem. Không thực hiện nghiệp vụ sản phẩm.",
+      "field": null,
+      "bbox": [
+        114,
+        38,
+        143,
+        30
+      ],
+      "comparison_status": "DIFFERENT_ROUTE",
+      "proposed_target": "Nối tên part tới menu Part trước; New/Load/Save as theo flow nguồn, áp dụng chính sách Lưu/Bỏ thay đổi/Hủy đã chốt."
+    },
+    {
+      "id": "A03",
+      "element": "next-step",
+      "label": "Tam giác lớn Next / Add",
+      "gesture": "Chạm",
+      "action_kind": "Đổi/thêm bước",
+      "manual_effect": "Tới bước tiếp theo hoặc thêm bend kế; không phải nút mở menu Insert/Delete.",
+      "manual_destination": "Vẫn tại Numerical, đổi/tạo step",
+      "conditions": "Tùy bước hiện tại; nguồn chưa đủ chính sách copy defaults/giới hạn số bước.",
+      "source_pages": [
+        12,
+        29,
+        60
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00246.png",
+      "source_xref": 246,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "next-step",
+        "tag": "BUTTON",
+        "go": null,
+        "panel": "step",
+        "disabled": false,
+        "label": "Bước kế / thêm bước",
+        "bbox": [
+          16,
+          142,
+          68,
+          68
+        ]
+      },
+      "current_behavior": "Mở panel thiết kế tĩnh step. Không thực hiện nghiệp vụ sản phẩm.",
+      "field": null,
+      "bbox": [
+        16,
+        142,
+        68,
+        68
+      ],
+      "comparison_status": "DIFFERENT_ROUTE",
+      "proposed_target": "Tách Next/Add khỏi menu bước. Spec đích cần quy tắc cuối chương trình và dirty state; chỉ mô phỏng khi triển khai."
+    },
+    {
+      "id": "A04",
+      "element": "previous-step",
+      "label": "Previous trên thanh trái",
+      "gesture": "Chạm",
+      "action_kind": "Đổi bước",
+      "manual_effect": "Về bước trước; xuất hiện trong ảnh đang bước 2 của PDF12, không có trong ảnh bước 1 PDF29.",
+      "manual_destination": "Numerical ở bước trước",
+      "conditions": "Có bước trước; không tự suy quy tắc loop ở bước đầu.",
+      "source_pages": [
+        12,
+        29
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00043.png",
+      "source_xref": 43,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": null,
+      "current_behavior": "Không có thành phần/hành động tương ứng trong view hiện tại.",
+      "field": null,
+      "bbox": null,
+      "comparison_status": "CONDITIONAL",
+      "proposed_target": "Giữ bố cục bước 1 đã duyệt; khi đặc tả bước >1 cần hiện Previous và bảo toàn work copy."
+    },
+    {
+      "id": "A05",
+      "element": "step-number",
+      "label": "Số bước 1/3",
+      "gesture": "Chạm",
+      "action_kind": "Mở popup",
+      "manual_effect": "Mở Insert / Delete / Go to / Skip. Insert sau bước hiện tại; Delete xóa bước; Go to chọn chỉ số; Skip bỏ bước khi chạy.",
+      "manual_destination": "Popup thao tác bước",
+      "conditions": "Nguồn ghi 3 actions nhưng liệt kê 4; Insert/Delete bị hạn chế ở TouchProfile thường.",
+      "source_pages": [
+        29,
+        57
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00249.png",
+      "source_xref": 249,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "step-number",
+        "tag": "BUTTON",
+        "go": null,
+        "panel": "step",
+        "disabled": false,
+        "label": "Bước hiện tại",
+        "bbox": [
+          141,
+          85,
+          61,
+          80.59375
+        ]
+      },
+      "current_behavior": "Mở panel thiết kế tĩnh step. Không thực hiện nghiệp vụ sản phẩm.",
+      "field": null,
+      "bbox": [
+        141,
+        85,
+        61,
+        80.59375
+      ],
+      "comparison_status": "MATCHED_DESTINATION",
+      "proposed_target": "Giữ popup bước; 4 mục hiện đang tĩnh. Thiết kế dữ liệu/mất chọn/bước cuối trước khi bật nghiệp vụ."
+    },
+    {
+      "id": "A06",
+      "element": "main-menu",
+      "label": "Menu dưới trái",
+      "gesture": "Chạm",
+      "action_kind": "Mở menu",
+      "manual_effect": "Mở menu chọn trang theo ngữ cảnh. Menu → Manual movement được xác nhận rõ.",
+      "manual_destination": "Menu ngữ cảnh → Manual hoặc trang được chọn",
+      "conditions": "Danh sách thay theo trang; không coi mọi mục menu đích hiện nay là mục vendor.",
+      "source_pages": [
+        12,
+        22
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00045.png",
+      "source_xref": 45,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "main-menu",
+        "tag": "BUTTON",
+        "go": null,
+        "panel": "menu",
+        "disabled": false,
+        "label": "Menu",
+        "bbox": [
+          12,
+          673,
+          75,
+          82
+        ]
+      },
+      "current_behavior": "Mở panel thiết kế tĩnh menu. Không thực hiện nghiệp vụ sản phẩm.",
+      "field": null,
+      "bbox": [
+        12,
+        673,
+        75,
+        82
+      ],
+      "comparison_status": "MATCHED_DESTINATION",
+      "proposed_target": "Giữ vị trí và popup đã duyệt; Manual → PB09. Các mục Programs/Preferences/Messages cần ghi là điều hướng đích đề xuất."
+    },
+    {
+      "id": "A07",
+      "element": "status-zone",
+      "label": "Vùng Status giữa thanh trái",
+      "gesture": "Chạm ngắn",
+      "action_kind": "Mở trang",
+      "manual_effect": "Mở Status page từ các trang.",
+      "manual_destination": "Machine status / I-O / axis positions",
+      "conditions": "Zone được nguồn mô tả hoạt động từ mọi trang.",
+      "source_pages": [
+        12,
+        13
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00064.png",
+      "source_xref": 64,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "status-zone",
+        "tag": "BUTTON",
+        "go": "status",
+        "panel": null,
+        "disabled": false,
+        "label": "Trạng thái máy",
+        "bbox": [
+          14,
+          316,
+          72,
+          133
+        ]
+      },
+      "current_behavior": "Mở view status của bộ xem. Không thực hiện nghiệp vụ sản phẩm.",
+      "field": null,
+      "bbox": [
+        14,
+        316,
+        72,
+        133
+      ],
+      "comparison_status": "MATCHED_DESTINATION",
+      "proposed_target": "PB10 đang là đúng nhóm đích; trang đích dùng dữ liệu mô phỏng và tên tín hiệu ứng dụng."
+    },
+    {
+      "id": "A08",
+      "element": "status-zone",
+      "label": "Vùng Status / Semi-auto",
+      "gesture": "Giữ lâu",
+      "action_kind": "Đổi chế độ",
+      "manual_effect": "PDF12 nói giữ >2 s vùng Status để bật Semi; PDF32 nói >1 s trên nút minh họa để bật/tắt Semi, lặp cùng sequence rồi Next bằng tay.",
+      "manual_destination": "Vẫn ở Numerical; đổi cách chạy/lặp bước",
+      "conditions": "Hai chỉ dẫn thời gian/vùng cần phân biệt; không khẳng định cùng hit-area hoặc một ngưỡng duy nhất.",
+      "source_pages": [
+        12,
+        32
+      ],
+      "source_image": "../../ui-reference/assets/pages/R01/pdf-012.png",
+      "source_xref": null,
+      "source_level": "manual-text",
+      "uncertainty": "Thời gian và vùng tác động Semi chưa thống nhất từ tài liệu.",
+      "current_binding": {
+        "element": "status-zone",
+        "tag": "BUTTON",
+        "go": "status",
+        "panel": null,
+        "disabled": false,
+        "label": "Trạng thái máy",
+        "bbox": [
+          14,
+          316,
+          72,
+          133
+        ]
+      },
+      "current_behavior": "Mở view status của bộ xem. Không thực hiện nghiệp vụ sản phẩm. Không có xử lý nhấn giữ trong bản phác hiện tại.",
+      "field": null,
+      "bbox": [
+        14,
+        316,
+        72,
+        133
+      ],
+      "comparison_status": "UNRESOLVED",
+      "proposed_target": "P08 đề xuất nút đổi chế độ rõ ràng khi dừng. Chưa xem phê duyệt bố cục là duyệt cách nhấn giữ."
+    },
+    {
+      "id": "A09",
+      "element": "repeat-sequence",
+      "label": "Icon vòng lặp cạnh số bước",
+      "gesture": "Chạm / giữ chưa rõ",
+      "action_kind": "Chế độ chưa đủ nguồn",
+      "manual_effect": "PDF29 đặt nhãn Repeat sequence button và ghi inactive. Không mô tả đầy đủ sự kiện riêng của icon vòng lặp.",
+      "manual_destination": "Chưa xác minh hit-action cụ thể",
+      "conditions": "Không đồng nhất tự động với nút/vùng Semi ở PDF32 chỉ từ hình.",
+      "source_pages": [
+        29,
+        32
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00246.png",
+      "source_xref": 246,
+      "source_level": "manual-text",
+      "uncertainty": "Đã biết tên/ý nghĩa lặp, chưa đủ gesture của đúng icon.",
+      "current_binding": {
+        "element": "repeat-sequence",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": true,
+        "label": "Lặp bước · AUTO (đề xuất đổi khi dừng)",
+        "bbox": [
+          292,
+          86,
+          48,
+          47
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị / inactive; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        292,
+        86,
+        48,
+        47
+      ],
+      "comparison_status": "UNRESOLVED",
+      "proposed_target": "Giữ icon AUTO đã duyệt nhưng inactive tới khi chốt mode; không gán tap/hold giả."
+    },
+    {
+      "id": "A10",
+      "element": "material",
+      "label": "Tên vật liệu",
+      "gesture": "Chạm",
+      "action_kind": "Đổi dữ liệu tại chỗ",
+      "manual_effect": "Mỗi lần chạm tên chọn vật liệu kế tiếp trong danh sách đã lập. Default thickness/sigma đi theo vật liệu trong nguồn.",
+      "manual_destination": "Vẫn tại Numerical/Attributes; cập nhật material",
+      "conditions": "Material thuộc part, không riêng sequence. Trang chỉnh thư viện nằm ở Preferences và cần level 2 theo PDF15.",
+      "source_pages": [
+        33,
+        60,
+        15,
+        16
+      ],
+      "source_image": "../../ui-reference/assets/pages/R01/pdf-033.png",
+      "source_xref": null,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "material",
+        "tag": "BUTTON",
+        "go": "materials",
+        "panel": null,
+        "disabled": false,
+        "label": "Vật liệu",
+        "bbox": [
+          490,
+          34,
+          114,
+          36
+        ]
+      },
+      "current_behavior": "Mở view materials của bộ xem. Không thực hiện nghiệp vụ sản phẩm.",
+      "field": null,
+      "bbox": [
+        490,
+        34,
+        114,
+        36
+      ],
+      "comparison_status": "DIFFERENT_ROUTE",
+      "proposed_target": "Đề xuất bám thao tác chọn vật liệu tại main; chỉnh thư viện qua mục riêng. Chính sách đích vẫn cần duyệt."
+    },
+    {
+      "id": "A11",
+      "element": "thickness",
+      "label": "Chiều dày 3.00 mm",
+      "gesture": "Chạm",
+      "action_kind": "Nhập số / chọn preset",
+      "manual_effect": "Chạm để chọn/nhập chiều dày; khi Predefined thickness bật thì có danh sách giá trị và mục nhập tay.",
+      "manual_destination": "Popup chiều dày / keypad",
+      "conditions": "Tùy cài đặt vật liệu; không phải mở nguyên trang Attributes như bản phác.",
+      "source_pages": [
+        16,
+        33,
+        60
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00328.png",
+      "source_xref": 328,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "thickness",
+        "tag": "BUTTON",
+        "go": "attributes",
+        "panel": null,
+        "disabled": false,
+        "label": "Chiều dày",
+        "bbox": [
+          657,
+          41,
+          75,
+          29.890625
+        ]
+      },
+      "current_behavior": "Mở view attributes của bộ xem. Không thực hiện nghiệp vụ sản phẩm.",
+      "field": null,
+      "bbox": [
+        657,
+        41,
+        75,
+        29.890625
+      ],
+      "comparison_status": "DIFFERENT_ROUTE",
+      "proposed_target": "Nối đúng popup chiều dày, tách khỏi keypad góc. Commit làm stale kết quả theo spec, chưa thực thi."
+    },
+    {
+      "id": "A12",
+      "element": "station-management",
+      "label": "Icon các khối Station",
+      "gesture": "Chạm",
+      "action_kind": "Mở trang có điều kiện",
+      "manual_effect": "Mở Station management: cấu hình các cặp dao/cối, vị trí, chiều dài, thêm/bỏ/di chuyển/copy station.",
+      "manual_destination": "Station table → Advanced khi cần",
+      "conditions": "Manual ghi chức năng này không có trên CybTouch; là nhánh VisiTouch. Khi active có thể chặn đổi tool trực tiếp tại main.",
+      "source_pages": [
+        73,
+        74
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00825.png",
+      "source_xref": 825,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "station-management",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": true,
+        "label": "Quản lý trạm dao · chưa thuộc bản đầu",
+        "bbox": [
+          564,
+          83,
+          50,
+          46
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị / inactive; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        564,
+        83,
+        50,
+        46
+      ],
+      "comparison_status": "CONDITIONAL",
+      "proposed_target": "Giữ vị trí xám đã duyệt. Station chưa thuộc phạm vi numerical đầu đã chốt; không tự thêm vào sản phẩm."
+    },
+    {
+      "id": "A13",
+      "element": "punch",
+      "label": "Dao BIU-013",
+      "gesture": "Chạm",
+      "action_kind": "Mở trang",
+      "manual_effect": "Mở Punches, duyệt thư viện bằng mũi tên rồi trở lại Numerical. Chạm tên → Edit tool để sửa thông số theo quyền.",
+      "manual_destination": "Punches → basic/more/edit",
+      "conditions": "Cần tool tồn tại; station active có hạn chế đổi trực tiếp.",
+      "source_pages": [
+        31,
+        38,
+        39,
+        74
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00401.png",
+      "source_xref": 401,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "punch",
+        "tag": "BUTTON",
+        "go": "punches",
+        "panel": null,
+        "disabled": false,
+        "label": "Dao chấn",
+        "bbox": [
+          803,
+          76,
+          196,
+          62
+        ]
+      },
+      "current_behavior": "Mở view punches của bộ xem. Không thực hiện nghiệp vụ sản phẩm.",
+      "field": null,
+      "bbox": [
+        803,
+        76,
+        196,
+        62
+      ],
+      "comparison_status": "MATCHED_DESTINATION",
+      "proposed_target": "PB05 đúng nhóm đích; thao tác chọn/lưu snapshot và quyền edit là policy đích, chưa được test."
+    },
+    {
+      "id": "A14",
+      "element": "punch",
+      "label": "Dao BIU-013",
+      "gesture": "Giữ ≥2 s",
+      "action_kind": "Đổi dữ liệu tại chỗ",
+      "manual_effect": "Đảo hướng lắp punch trên Numerical. Không phải jog/move dao.",
+      "manual_destination": "Numerical với mounting orientation đổi",
+      "conditions": "Nguồn Numerical PDF31 dùng ≥2 s; tool trong Station PDF73 có annotation >1 s, là ngữ cảnh khác.",
+      "source_pages": [
+        31,
+        73
+      ],
+      "source_image": "../../ui-reference/assets/pages/R01/pdf-031.png",
+      "source_xref": null,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "punch",
+        "tag": "BUTTON",
+        "go": "punches",
+        "panel": null,
+        "disabled": false,
+        "label": "Dao chấn",
+        "bbox": [
+          803,
+          76,
+          196,
+          62
+        ]
+      },
+      "current_behavior": "Mở view punches của bộ xem. Không thực hiện nghiệp vụ sản phẩm. Không có xử lý nhấn giữ trong bản phác hiện tại.",
+      "field": null,
+      "bbox": [
+        803,
+        76,
+        196,
+        62
+      ],
+      "comparison_status": "NOT_WIRED",
+      "proposed_target": "Chưa gán nhấn giữ trong phác. Cần dữ liệu hướng/tool và policy trước khi áp dụng."
+    },
+    {
+      "id": "A15",
+      "element": "die",
+      "label": "Cối OZU-013",
+      "gesture": "Chạm",
+      "action_kind": "Mở trang",
+      "manual_effect": "Mở Dies, duyệt các tool rồi trở về Numerical; có basic/more và menu sửa theo quyền.",
+      "manual_destination": "Dies → basic/more/edit",
+      "conditions": "Station active có thể chặn đổi tool trực tiếp; không dùng các custom output của nguồn làm I/O đích.",
+      "source_pages": [
+        31,
+        42,
+        43,
+        74
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00449.png",
+      "source_xref": 449,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "die",
+        "tag": "BUTTON",
+        "go": "dies",
+        "panel": null,
+        "disabled": false,
+        "label": "Cối chấn",
+        "bbox": [
+          1030,
+          76,
+          214,
+          62
+        ]
+      },
+      "current_behavior": "Mở view dies của bộ xem. Không thực hiện nghiệp vụ sản phẩm.",
+      "field": null,
+      "bbox": [
+        1030,
+        76,
+        214,
+        62
+      ],
+      "comparison_status": "MATCHED_DESTINATION",
+      "proposed_target": "PB06 đúng nhóm đích; giữ bộ hình học tham chiếu riêng với dữ liệu máy."
+    },
+    {
+      "id": "A16",
+      "element": "die",
+      "label": "Cối OZU-013",
+      "gesture": "Giữ ≥2 s",
+      "action_kind": "Đổi dữ liệu tại chỗ",
+      "manual_effect": "Đảo hướng lắp die trên Numerical.",
+      "manual_destination": "Numerical với mounting orientation đổi",
+      "conditions": "Ngữ cảnh Numerical, không suy cùng timing cho Station.",
+      "source_pages": [
+        31,
+        73
+      ],
+      "source_image": "../../ui-reference/assets/pages/R01/pdf-031.png",
+      "source_xref": null,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "die",
+        "tag": "BUTTON",
+        "go": "dies",
+        "panel": null,
+        "disabled": false,
+        "label": "Cối chấn",
+        "bbox": [
+          1030,
+          76,
+          214,
+          62
+        ]
+      },
+      "current_behavior": "Mở view dies của bộ xem. Không thực hiện nghiệp vụ sản phẩm. Không có xử lý nhấn giữ trong bản phác hiện tại.",
+      "field": null,
+      "bbox": [
+        1030,
+        76,
+        214,
+        62
+      ],
+      "comparison_status": "NOT_WIRED",
+      "proposed_target": "Chưa xử lý nhấn giữ; sẽ cần policy orientation trước khi bật."
+    },
+    {
+      "id": "A17",
+      "element": "beam-mode",
+      "label": "Icon góc / beam mode",
+      "gesture": "Chạm",
+      "action_kind": "Đổi ngữ nghĩa dữ liệu",
+      "manual_effect": "Chuyển Angle / Y target BDC / Bottoming / No beam. Đây là đổi mode, không chỉ đổi nhãn hoặc trang.",
+      "manual_destination": "Numerical với beam mode khác",
+      "conditions": "Bottoming cần cả tool cho phép; No beam chỉ chạy trục điện theo nguồn.",
+      "source_pages": [
+        30
+      ],
+      "source_image": "../../ui-reference/assets/pages/R01/pdf-030.png",
+      "source_xref": null,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "beam-mode",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": true,
+        "label": "Chế độ góc · air bending",
+        "bbox": [
+          165,
+          184,
+          93,
+          74
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị / inactive; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        165,
+        184,
+        93,
+        74
+      ],
+      "comparison_status": "SCOPE_LIMITED",
+      "proposed_target": "Bản đầu air bending theo góc; P05 read-only Y đang đề xuất. Giữ icon nhưng chưa bật các mode ngoài phạm vi."
+    },
+    {
+      "id": "A18",
+      "element": "angle-target",
+      "label": "Giá trị góc 90.0°",
+      "gesture": "Chạm số",
+      "action_kind": "Nhập số",
+      "manual_effect": "Nhập góc mong muốn trong Angle mode; hệ nguồn tính BDC.",
+      "manual_destination": "Ô nhập / keypad góc → Numerical",
+      "conditions": "Đúng beam mode; nguồn không công bố thuật toán angle-depth trong user manual.",
+      "source_pages": [
+        30,
+        37,
+        60
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00392.png",
+      "source_xref": 392,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "angle-target",
+        "tag": "BUTTON",
+        "go": "keypad",
+        "panel": null,
+        "disabled": false,
+        "label": "90.0°",
+        "bbox": [
+          373,
+          185,
+          144,
+          80.59375
+        ]
+      },
+      "current_behavior": "Mở view keypad của bộ xem. Không thực hiện nghiệp vụ sản phẩm.",
+      "field": null,
+      "bbox": [
+        373,
+        185,
+        144,
+        80.59375
+      ],
+      "comparison_status": "MATCHED_DESTINATION",
+      "proposed_target": "View keypad góc đã nối đúng loại ô nhưng chỉ là ảnh nhập tĩnh; engine thật và validation chưa triển khai."
+    },
+    {
+      "id": "A19",
+      "element": "beam-y",
+      "label": "Các giá trị Y / Y1–Y2",
+      "gesture": "Đọc; sửa chỉ ở mode phù hợp",
+      "action_kind": "Hiển thị / nhập có điều kiện",
+      "manual_effect": "Y-target mode cho đọc/sửa target tính từ góc; đổi mode có thể tính lại. Nguồn khuyên dùng Corrections thay vì sửa trực tiếp. Actual có chế độ hiển thị riêng.",
+      "manual_destination": "Vùng Numerical; không có trang mới bắt buộc",
+      "conditions": "Không gán mọi số Y đều editable. Cần phân biệt target, correction và actual.",
+      "source_pages": [
+        15,
+        29,
+        30
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00246.png",
+      "source_xref": 246,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "beam-y",
+        "tag": "DIV",
+        "go": null,
+        "panel": null,
+        "disabled": false,
+        "label": "Y1—0.00Y2—0.00",
+        "bbox": [
+          638,
+          192,
+          178,
+          70
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        638,
+        192,
+        178,
+        70
+      ],
+      "comparison_status": "SCOPE_LIMITED",
+      "proposed_target": "P05 đề xuất Y read-only; hiện — do thiếu model/mapping. Approval bố cục không là duyệt Y edit."
+    },
+    {
+      "id": "A20",
+      "element": "corrections",
+      "label": "Icon phôi uốn cạnh Y · Corrections",
+      "gesture": "Chạm",
+      "action_kind": "Mở trang",
+      "manual_effect": "Mở Bending Corrections. Nhập góc thực đo để nguồn tính bù Y; các mode bù chung/riêng phụ thuộc máy. Bù lưu riêng với nominal.",
+      "manual_destination": "Bending Corrections → ô nhập góc đo / bù trục",
+      "conditions": "Nguồn yêu cầu có bending length để dùng correction; không nhập góc đo vào ô góc nominal.",
+      "source_pages": [
+        10,
+        29,
+        62,
+        63,
+        64
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00715.png",
+      "source_xref": 715,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "corrections",
+        "tag": "BUTTON",
+        "go": "corrections",
+        "panel": null,
+        "disabled": false,
+        "label": "Bù góc",
+        "bbox": [
+          846,
+          188,
+          98,
+          69
+        ]
+      },
+      "current_behavior": "Mở view corrections của bộ xem. Không thực hiện nghiệp vụ sản phẩm.",
+      "field": null,
+      "bbox": [
+        846,
+        188,
+        98,
+        69
+      ],
+      "comparison_status": "MATCHED_DESTINATION",
+      "proposed_target": "PB08 đã đúng nhóm đích. Preview/Apply và common-angle P06 là thiết kế đích, còn bộ tính thật chưa được triển khai."
+    },
+    {
+      "id": "A21",
+      "element": "x-mode",
+      "label": "Mode X: REL / ABS / flange",
+      "gesture": "Chạm icon mode",
+      "action_kind": "Đổi ngữ nghĩa dữ liệu",
+      "manual_effect": "Chọn flange ngoài / absolute / relative. Relative cần một bước absolute trước và không dùng cho sequence đầu.",
+      "manual_destination": "Numerical, thay nghĩa số X",
+      "conditions": "Flange source dùng công nghệ angle/V/thickness; không đồng nhất với X tuyệt đối.",
+      "source_pages": [
+        19,
+        30
+      ],
+      "source_image": "../../ui-reference/assets/pages/R01/pdf-019.png",
+      "source_xref": null,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "x-mode",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": true,
+        "label": "Chế độ cữ · tọa độ tuyệt đối",
+        "bbox": [
+          426,
+          97,
+          31,
+          20.796875
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị / inactive; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        426,
+        97,
+        31,
+        20.796875
+      ],
+      "comparison_status": "SCOPE_LIMITED",
+      "proposed_target": "P03 absolute-first đang đề xuất; REL inactive trong bản phác, chưa bật công thức flange/relative."
+    },
+    {
+      "id": "A22",
+      "element": "axis-X",
+      "label": "Icon kiểu ngón cữ X",
+      "gesture": "Chạm",
+      "action_kind": "Đổi lựa chọn",
+      "manual_effect": "Duyệt các vị trí support/stop của ngón cữ, kích thước được OEM định nghĩa trong machine parameters.",
+      "manual_destination": "Numerical, đổi finger type",
+      "conditions": "Tùy cấu hình máy; không phải trường tọa độ X.",
+      "source_pages": [
+        31
+      ],
+      "source_image": "../../ui-reference/assets/pages/R01/pdf-031.png",
+      "source_xref": null,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "axis-X",
+        "tag": "DIV",
+        "go": null,
+        "panel": null,
+        "disabled": false,
+        "label": "X100.000.00—",
+        "bbox": [
+          130,
+          280,
+          350,
+          83
+        ]
+      },
+      "current_behavior": "Không có thao tác nhập/đổi trạng thái; vùng số/icon chỉ là hình tĩnh.",
+      "field": "mp-axis-icon",
+      "bbox": [
+        130,
+        282,
+        84,
+        62
+      ],
+      "comparison_status": "CONDITIONAL",
+      "proposed_target": "Icon hiện tĩnh; cần cơ cấu ngón cữ thật trước khi thêm lựa chọn."
+    },
+    {
+      "id": "A23",
+      "element": "axis-X",
+      "label": "Target X",
+      "gesture": "Chạm số",
+      "action_kind": "Nhập số",
+      "manual_effect": "Nhập target X theo ngữ nghĩa trục/mode. Với trục tự tính có thể override và Reset về giá trị tự tính theo nguồn.",
+      "manual_destination": "Ô nhập X → Numerical",
+      "conditions": "Phải đúng đơn vị/mode; không dùng giá trị hoặc min/max của ảnh nguồn làm giới hạn máy.",
+      "source_pages": [
+        30,
+        37,
+        60
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00392.png",
+      "source_xref": 392,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "axis-X",
+        "tag": "DIV",
+        "go": null,
+        "panel": null,
+        "disabled": false,
+        "label": "X100.000.00—",
+        "bbox": [
+          130,
+          280,
+          350,
+          83
+        ]
+      },
+      "current_behavior": "Không có thao tác nhập/đổi trạng thái; vùng số/icon chỉ là hình tĩnh.",
+      "field": "mp-axis-target",
+      "bbox": [
+        252,
+        280,
+        132,
+        55.890625
+      ],
+      "comparison_status": "NOT_WIRED",
+      "proposed_target": "Nối keypad đúng trục và đơn vị; commit/cancel/limits/stale theo spec, không dùng keypad góc cho mọi trục."
+    },
+    {
+      "id": "A24",
+      "element": "axis-R",
+      "label": "Target R",
+      "gesture": "Chạm số",
+      "action_kind": "Nhập số",
+      "manual_effect": "Nhập target R theo ngữ nghĩa trục/mode. Với trục tự tính có thể override và Reset về giá trị tự tính theo nguồn.",
+      "manual_destination": "Ô nhập R → Numerical",
+      "conditions": "Phải đúng đơn vị/mode; không dùng giá trị hoặc min/max của ảnh nguồn làm giới hạn máy.",
+      "source_pages": [
+        31,
+        37,
+        60
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00392.png",
+      "source_xref": 392,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "axis-R",
+        "tag": "DIV",
+        "go": null,
+        "panel": null,
+        "disabled": false,
+        "label": "R20.000.00—",
+        "bbox": [
+          130,
+          370,
+          350,
+          83
+        ]
+      },
+      "current_behavior": "Không có thao tác nhập/đổi trạng thái; vùng số/icon chỉ là hình tĩnh.",
+      "field": "mp-axis-target",
+      "bbox": [
+        252,
+        370,
+        108,
+        55.890625
+      ],
+      "comparison_status": "NOT_WIRED",
+      "proposed_target": "Nối keypad đúng trục và đơn vị; commit/cancel/limits/stale theo spec, không dùng keypad góc cho mọi trục."
+    },
+    {
+      "id": "A25",
+      "element": "axis-Z1",
+      "label": "Target Z1",
+      "gesture": "Chạm số",
+      "action_kind": "Nhập số",
+      "manual_effect": "Nhập target Z1 theo ngữ nghĩa trục/mode. Với trục tự tính có thể override và Reset về giá trị tự tính theo nguồn.",
+      "manual_destination": "Ô nhập Z1 → Numerical",
+      "conditions": "Phải đúng đơn vị/mode; không dùng giá trị hoặc min/max của ảnh nguồn làm giới hạn máy.",
+      "source_pages": [
+        31,
+        37,
+        60
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00392.png",
+      "source_xref": 392,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "axis-Z1",
+        "tag": "DIV",
+        "go": null,
+        "panel": null,
+        "disabled": false,
+        "label": "Z140.000.00—",
+        "bbox": [
+          548,
+          280,
+          350,
+          83
+        ]
+      },
+      "current_behavior": "Không có thao tác nhập/đổi trạng thái; vùng số/icon chỉ là hình tĩnh.",
+      "field": "mp-axis-target",
+      "bbox": [
+        670,
+        280,
+        108,
+        55.890625
+      ],
+      "comparison_status": "NOT_WIRED",
+      "proposed_target": "Nối keypad đúng trục và đơn vị; commit/cancel/limits/stale theo spec, không dùng keypad góc cho mọi trục."
+    },
+    {
+      "id": "A26",
+      "element": "axis-Z2",
+      "label": "Target Z2",
+      "gesture": "Chạm số",
+      "action_kind": "Nhập số",
+      "manual_effect": "Nhập target Z2 theo ngữ nghĩa trục/mode. Với trục tự tính có thể override và Reset về giá trị tự tính theo nguồn.",
+      "manual_destination": "Ô nhập Z2 → Numerical",
+      "conditions": "Phải đúng đơn vị/mode; không dùng giá trị hoặc min/max của ảnh nguồn làm giới hạn máy.",
+      "source_pages": [
+        31,
+        37,
+        60
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00392.png",
+      "source_xref": 392,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "axis-Z2",
+        "tag": "DIV",
+        "go": null,
+        "panel": null,
+        "disabled": false,
+        "label": "Z2160.000.00—",
+        "bbox": [
+          548,
+          370,
+          350,
+          83
+        ]
+      },
+      "current_behavior": "Không có thao tác nhập/đổi trạng thái; vùng số/icon chỉ là hình tĩnh.",
+      "field": "mp-axis-target",
+      "bbox": [
+        670,
+        370,
+        132,
+        55.890625
+      ],
+      "comparison_status": "NOT_WIRED",
+      "proposed_target": "Nối keypad đúng trục và đơn vị; commit/cancel/limits/stale theo spec, không dùng keypad góc cho mọi trục."
+    },
+    {
+      "id": "A27",
+      "element": "axis-X",
+      "label": "Correction X",
+      "gesture": "Chạm số bù",
+      "action_kind": "Nhập số bù",
+      "manual_effect": "Nhập bù vị trí trục; có thể dương/âm, cộng vào vị trí. Back-gauge corrections có thể nhập ngay trên Numerical.",
+      "manual_destination": "Ô bù X tại Numerical hoặc Corrections",
+      "conditions": "Giữ nominal và correction riêng. Nguồn có nhiều trục tùy cấu hình.",
+      "source_pages": [
+        62,
+        64
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00715.png",
+      "source_xref": 715,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "axis-X",
+        "tag": "DIV",
+        "go": null,
+        "panel": null,
+        "disabled": false,
+        "label": "X100.000.00—",
+        "bbox": [
+          130,
+          280,
+          350,
+          83
+        ]
+      },
+      "current_behavior": "Không có thao tác nhập/đổi trạng thái; vùng số/icon chỉ là hình tĩnh.",
+      "field": "mp-axis-corr",
+      "bbox": [
+        442,
+        299,
+        35,
+        23.390625
+      ],
+      "comparison_status": "NOT_WIRED",
+      "proposed_target": "Nối ô bù mm riêng, không ghi đè target nominal; hiện 0.00 chỉ là fixture."
+    },
+    {
+      "id": "A28",
+      "element": "axis-R",
+      "label": "Correction R",
+      "gesture": "Chạm số bù",
+      "action_kind": "Nhập số bù",
+      "manual_effect": "Nhập bù vị trí trục; có thể dương/âm, cộng vào vị trí. Back-gauge corrections có thể nhập ngay trên Numerical.",
+      "manual_destination": "Ô bù R tại Numerical hoặc Corrections",
+      "conditions": "Giữ nominal và correction riêng. Nguồn có nhiều trục tùy cấu hình.",
+      "source_pages": [
+        62,
+        64
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00715.png",
+      "source_xref": 715,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "axis-R",
+        "tag": "DIV",
+        "go": null,
+        "panel": null,
+        "disabled": false,
+        "label": "R20.000.00—",
+        "bbox": [
+          130,
+          370,
+          350,
+          83
+        ]
+      },
+      "current_behavior": "Không có thao tác nhập/đổi trạng thái; vùng số/icon chỉ là hình tĩnh.",
+      "field": "mp-axis-corr",
+      "bbox": [
+        442,
+        389,
+        35,
+        23.390625
+      ],
+      "comparison_status": "NOT_WIRED",
+      "proposed_target": "Nối ô bù mm riêng, không ghi đè target nominal; hiện 0.00 chỉ là fixture."
+    },
+    {
+      "id": "A29",
+      "element": "axis-Z1",
+      "label": "Correction Z1",
+      "gesture": "Chạm số bù",
+      "action_kind": "Nhập số bù",
+      "manual_effect": "Nhập bù vị trí trục; có thể dương/âm, cộng vào vị trí. Back-gauge corrections có thể nhập ngay trên Numerical.",
+      "manual_destination": "Ô bù Z1 tại Numerical hoặc Corrections",
+      "conditions": "Giữ nominal và correction riêng. Nguồn có nhiều trục tùy cấu hình.",
+      "source_pages": [
+        62,
+        64
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00715.png",
+      "source_xref": 715,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "axis-Z1",
+        "tag": "DIV",
+        "go": null,
+        "panel": null,
+        "disabled": false,
+        "label": "Z140.000.00—",
+        "bbox": [
+          548,
+          280,
+          350,
+          83
+        ]
+      },
+      "current_behavior": "Không có thao tác nhập/đổi trạng thái; vùng số/icon chỉ là hình tĩnh.",
+      "field": "mp-axis-corr",
+      "bbox": [
+        860,
+        299,
+        35,
+        23.390625
+      ],
+      "comparison_status": "NOT_WIRED",
+      "proposed_target": "Nối ô bù mm riêng, không ghi đè target nominal; hiện 0.00 chỉ là fixture."
+    },
+    {
+      "id": "A30",
+      "element": "axis-Z2",
+      "label": "Correction Z2",
+      "gesture": "Chạm số bù",
+      "action_kind": "Nhập số bù",
+      "manual_effect": "Nhập bù vị trí trục; có thể dương/âm, cộng vào vị trí. Back-gauge corrections có thể nhập ngay trên Numerical.",
+      "manual_destination": "Ô bù Z2 tại Numerical hoặc Corrections",
+      "conditions": "Giữ nominal và correction riêng. Nguồn có nhiều trục tùy cấu hình.",
+      "source_pages": [
+        62,
+        64
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00715.png",
+      "source_xref": 715,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "axis-Z2",
+        "tag": "DIV",
+        "go": null,
+        "panel": null,
+        "disabled": false,
+        "label": "Z2160.000.00—",
+        "bbox": [
+          548,
+          370,
+          350,
+          83
+        ]
+      },
+      "current_behavior": "Không có thao tác nhập/đổi trạng thái; vùng số/icon chỉ là hình tĩnh.",
+      "field": "mp-axis-corr",
+      "bbox": [
+        860,
+        389,
+        35,
+        23.390625
+      ],
+      "comparison_status": "NOT_WIRED",
+      "proposed_target": "Nối ô bù mm riêng, không ghi đè target nominal; hiện 0.00 chỉ là fixture."
+    },
+    {
+      "id": "A31",
+      "element": "quick-tab",
+      "label": "Tab phải phía trên · Quick access",
+      "gesture": "Chạm; vuốt vùng trục nếu có",
+      "action_kind": "Mở panel",
+      "manual_effect": "Mở All in One chứa hầu hết settings của bend: trục và attributes; có vuốt để xem thêm trục.",
+      "manual_destination": "Quick access / All in One",
+      "conditions": "Nội dung theo cấu hình; không chứng minh animation/hit-area/dismiss đầy đủ từ ảnh tĩnh.",
+      "source_pages": [
+        29,
+        31
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00285.png",
+      "source_xref": 285,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "quick-tab",
+        "tag": "BUTTON",
+        "go": null,
+        "panel": "quick",
+        "disabled": false,
+        "label": "Truy cập nhanh",
+        "bbox": [
+          1250,
+          363,
+          30,
+          84
+        ]
+      },
+      "current_behavior": "Mở panel thiết kế tĩnh quick. Không thực hiện nghiệp vụ sản phẩm.",
+      "field": null,
+      "bbox": [
+        1250,
+        363,
+        30,
+        84
+      ],
+      "comparison_status": "MATCHED_DESTINATION",
+      "proposed_target": "Panel quick đang đúng nhóm thông tin nhưng khác mẫu nguồn; chiều sâu nhập/scroll và trường còn cần thiết kế."
+    },
+    {
+      "id": "A32",
+      "element": "user-tab",
+      "label": "Tab phải phía dưới · User buttons",
+      "gesture": "Chạm",
+      "action_kind": "Mở panel có điều kiện",
+      "manual_effect": "Các chức năng máy theo OEM, ví dụ clamping/pump/up. Tab chỉ xuất hiện nếu hãng cấu hình.",
+      "manual_destination": "User buttons",
+      "conditions": "Manual ghi tùy biến này không có trên CybTouch; nhánh VisiTouch/OEM. Không có mapping từng nút cho máy đích.",
+      "source_pages": [
+        32
+      ],
+      "source_image": "../../ui-reference/assets/pages/R01/pdf-032.png",
+      "source_xref": null,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "user-tab",
+        "tag": "BUTTON",
+        "go": null,
+        "panel": "user",
+        "disabled": false,
+        "label": "Nút người dùng · chưa cấu hình",
+        "bbox": [
+          1250,
+          516,
+          30,
+          84
+        ]
+      },
+      "current_behavior": "Mở panel thiết kế tĩnh user. Không thực hiện nghiệp vụ sản phẩm.",
+      "field": null,
+      "bbox": [
+        1250,
+        516,
+        30,
+        84
+      ],
+      "comparison_status": "CONDITIONAL",
+      "proposed_target": "Hiện panel chưa cấu hình để duyệt vị trí; sản phẩm sẽ xét capability. Không tự thêm bơm hoặc chức năng kẹp."
+    },
+    {
+      "id": "A33",
+      "element": "beam-up",
+      "label": "Mũi tên lên ở dải dưới",
+      "gesture": "Giữ hoặc lệnh theo mode",
+      "action_kind": "Lệnh máy nguồn",
+      "manual_effect": "Có Upward command khi giữ; Go to TDC max và Go to next TDC là biến thể cấu hình.",
+      "manual_destination": "Không nhất thiết mở trang; yêu cầu dầm đi lên",
+      "conditions": "Show button up bật và dầm chưa ở TDC theo nguồn; không kết luận mọi nút Up đều có một gesture giống nhau.",
+      "source_pages": [
+        18,
+        22
+      ],
+      "source_image": "../../ui-reference/assets/pages/R01/pdf-018.png",
+      "source_xref": null,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "beam-up",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": true,
+        "label": "Nâng dầm · chưa hoạt động trong bản phác",
+        "bbox": [
+          130,
+          644,
+          132,
+          114
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị / inactive; không gắn điều hướng hoặc hành động. Không có xử lý nhấn giữ trong bản phác hiện tại.",
+      "field": null,
+      "bbox": [
+        130,
+        644,
+        132,
+        114
+      ],
+      "comparison_status": "NOT_WIRED",
+      "proposed_target": "Hiện inactive. Khi đặc tả mô phỏng cần chọn rõ kiểu Up; điều khiển thật là task motion riêng."
+    },
+    {
+      "id": "A34",
+      "element": "bend-list",
+      "label": "Nút tờ danh sách · List toggle",
+      "gesture": "Chạm",
+      "action_kind": "Mở/đổi trang",
+      "manual_effect": "Đổi giữa Numerical và Bend List để xem tổng quan các bước.",
+      "manual_destination": "Bend List ↔ Numerical",
+      "conditions": "Tùy biến cột là nhánh riêng, không có trên CybTouch theo nguồn.",
+      "source_pages": [
+        10,
+        20,
+        21
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00152.png",
+      "source_xref": 152,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "bend-list",
+        "tag": "BUTTON",
+        "go": "bends",
+        "panel": null,
+        "disabled": false,
+        "label": "Các bước",
+        "bbox": [
+          264,
+          644,
+          132,
+          114
+        ]
+      },
+      "current_behavior": "Mở view bends của bộ xem. Không thực hiện nghiệp vụ sản phẩm.",
+      "field": null,
+      "bbox": [
+        264,
+        644,
+        132,
+        114
+      ],
+      "comparison_status": "MATCHED_DESTINATION",
+      "proposed_target": "Đã nối PB03 và có đường về main. Chưa có nghiệp vụ chọn/sửa bảng thật."
+    },
+    {
+      "id": "A35",
+      "element": "backgauge-settings",
+      "label": "Nút thứ ba · Back gauge setting",
+      "gesture": "Chạm chưa đủ mô tả",
+      "action_kind": "Chưa đủ bằng chứng",
+      "manual_effect": "Ảnh cấu hình X00155 ghi tên Back gauge setting. Không tìm thấy workflow/đích đầy đủ trong text R01.",
+      "manual_destination": "Chưa xác minh trang/popup/tác động",
+      "conditions": "Không đồng nhất nút này với Manual hoặc Corrections chỉ vì hình giống chuyển động.",
+      "source_pages": [
+        21,
+        29
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00155.png",
+      "source_xref": 155,
+      "source_level": "image-label only",
+      "uncertainty": "Đã biết tên, chưa đủ nghĩa hành động và destination.",
+      "current_binding": {
+        "element": "backgauge-settings",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": true,
+        "label": "Cài đặt cữ · chức năng đích chưa chốt",
+        "bbox": [
+          398,
+          644,
+          132,
+          114
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị / inactive; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        398,
+        644,
+        132,
+        114
+      ],
+      "comparison_status": "UNRESOLVED",
+      "proposed_target": "Giữ inactive; cần tài liệu OEM hoặc demo phần mềm nguồn để xác minh trước khi nối."
+    },
+    {
+      "id": "A36",
+      "element": "function-1",
+      "label": "F1 · Auxiliary function",
+      "gesture": "Theo cấu hình OEM",
+      "action_kind": "Chức năng tùy máy",
+      "manual_effect": "Ảnh cấu hình đặt cụm F1–F4 là Auxiliary functions; R01 không cung cấp mapping riêng F1.",
+      "manual_destination": "Chưa xác minh",
+      "conditions": "Phụ thuộc cấu hình/hãng máy; không gán pump/clamp/Teach giả.",
+      "source_pages": [
+        21,
+        29,
+        32
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00155.png",
+      "source_xref": 155,
+      "source_level": "image-label / OEM-open",
+      "uncertainty": "Không có function map F1.",
+      "current_binding": {
+        "element": "function-1",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": true,
+        "label": "F1 · chưa cấu hình",
+        "bbox": [
+          800,
+          644,
+          64,
+          55
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị / inactive; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        800,
+        644,
+        64,
+        55
+      ],
+      "comparison_status": "UNRESOLVED",
+      "proposed_target": "Giữ F1 inactive đến khi có function map OEM."
+    },
+    {
+      "id": "A37",
+      "element": "function-2",
+      "label": "F2 · Auxiliary function",
+      "gesture": "Theo cấu hình OEM",
+      "action_kind": "Chức năng tùy máy",
+      "manual_effect": "Ảnh cấu hình đặt cụm F1–F4 là Auxiliary functions; R01 không cung cấp mapping riêng F2.",
+      "manual_destination": "Chưa xác minh",
+      "conditions": "Phụ thuộc cấu hình/hãng máy; không gán pump/clamp/Teach giả.",
+      "source_pages": [
+        21,
+        29,
+        32
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00155.png",
+      "source_xref": 155,
+      "source_level": "image-label / OEM-open",
+      "uncertainty": "Không có function map F2.",
+      "current_binding": {
+        "element": "function-2",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": true,
+        "label": "F2 · chưa cấu hình",
+        "bbox": [
+          867,
+          644,
+          64,
+          55
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị / inactive; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        867,
+        644,
+        64,
+        55
+      ],
+      "comparison_status": "UNRESOLVED",
+      "proposed_target": "Giữ F2 inactive đến khi có function map OEM."
+    },
+    {
+      "id": "A38",
+      "element": "function-3",
+      "label": "F3 · Auxiliary function",
+      "gesture": "Theo cấu hình OEM",
+      "action_kind": "Chức năng tùy máy",
+      "manual_effect": "Ảnh cấu hình đặt cụm F1–F4 là Auxiliary functions; R01 không cung cấp mapping riêng F3.",
+      "manual_destination": "Chưa xác minh",
+      "conditions": "Phụ thuộc cấu hình/hãng máy; không gán pump/clamp/Teach giả.",
+      "source_pages": [
+        21,
+        29,
+        32
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00155.png",
+      "source_xref": 155,
+      "source_level": "image-label / OEM-open",
+      "uncertainty": "Không có function map F3.",
+      "current_binding": {
+        "element": "function-3",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": true,
+        "label": "F3 · chưa cấu hình",
+        "bbox": [
+          800,
+          702,
+          64,
+          55
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị / inactive; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        800,
+        702,
+        64,
+        55
+      ],
+      "comparison_status": "UNRESOLVED",
+      "proposed_target": "Giữ F3 inactive đến khi có function map OEM."
+    },
+    {
+      "id": "A39",
+      "element": "function-4",
+      "label": "F4 · Auxiliary function",
+      "gesture": "Theo cấu hình OEM",
+      "action_kind": "Chức năng tùy máy",
+      "manual_effect": "Ảnh cấu hình đặt cụm F1–F4 là Auxiliary functions; R01 không cung cấp mapping riêng F4.",
+      "manual_destination": "Chưa xác minh",
+      "conditions": "Phụ thuộc cấu hình/hãng máy; không gán pump/clamp/Teach giả.",
+      "source_pages": [
+        21,
+        29,
+        32
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00155.png",
+      "source_xref": 155,
+      "source_level": "image-label / OEM-open",
+      "uncertainty": "Không có function map F4.",
+      "current_binding": {
+        "element": "function-4",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": true,
+        "label": "F4 · chưa cấu hình",
+        "bbox": [
+          867,
+          702,
+          64,
+          55
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị / inactive; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        867,
+        702,
+        64,
+        55
+      ],
+      "comparison_status": "UNRESOLVED",
+      "proposed_target": "Giữ F4 inactive đến khi có function map OEM."
+    },
+    {
+      "id": "A40",
+      "element": "attributes",
+      "label": "Nút chồng trang · Bending Attributes",
+      "gesture": "Chạm",
+      "action_kind": "Mở trang",
+      "manual_effect": "Mở Bending Attributes của part/bend; phần lớn thông số cũng có trong Quick access.",
+      "manual_destination": "Bending Attributes",
+      "conditions": "Trường hiện theo cấu hình; material là part-level, length và các thuộc tính bend theo nguồn.",
+      "source_pages": [
+        10,
+        29,
+        33,
+        60
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00328.png",
+      "source_xref": 328,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "attributes",
+        "tag": "BUTTON",
+        "go": "attributes",
+        "panel": null,
+        "disabled": false,
+        "label": "Thuộc tính",
+        "bbox": [
+          934,
+          644,
+          132,
+          114
+        ]
+      },
+      "current_behavior": "Mở view attributes của bộ xem. Không thực hiện nghiệp vụ sản phẩm.",
+      "field": null,
+      "bbox": [
+        934,
+        644,
+        132,
+        114
+      ],
+      "comparison_status": "MATCHED_DESTINATION",
+      "proposed_target": "Đã nối PB04 đúng nhóm đích; cách áp dụng và trường nâng cao vẫn theo phạm vi đề xuất."
+    },
+    {
+      "id": "A41",
+      "element": "button-next",
+      "label": "Mũi tên nhỏ phải cạnh Run",
+      "gesture": "Chạm chưa đủ mô tả",
+      "action_kind": "Chưa đủ bằng chứng",
+      "manual_effect": "Ảnh nền cho thấy mũi tên thuộc vùng dải nút; text chưa định nghĩa đầy đủ tác dụng đúng nút này.",
+      "manual_destination": "Chưa xác minh paging hay tác vụ khác",
+      "conditions": "Không nhầm với Next/Add lớn ở thanh trái.",
+      "source_pages": [
+        12,
+        21,
+        29
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00155.png",
+      "source_xref": 155,
+      "source_level": "image-observed only",
+      "uncertainty": "Chưa đủ mô tả chức năng của đúng mũi tên nhỏ.",
+      "current_binding": {
+        "element": "button-next",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": true,
+        "label": "Mũi tên dải nút · chưa xác minh hành vi",
+        "bbox": [
+          1071,
+          645,
+          49,
+          54
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị / inactive; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        1071,
+        645,
+        49,
+        54
+      ],
+      "comparison_status": "UNRESOLVED",
+      "proposed_target": "Giữ inactive tới khi có bằng chứng, không nối nhầm sang next bend."
+    },
+    {
+      "id": "A42",
+      "element": "button-prev",
+      "label": "Mũi tên nhỏ trái cạnh Run",
+      "gesture": "Chạm chưa đủ mô tả",
+      "action_kind": "Chưa đủ bằng chứng",
+      "manual_effect": "Cặp mũi tên với nút phải ở dải dưới; không có mô tả đủ để kết luận previous bend.",
+      "manual_destination": "Chưa xác minh",
+      "conditions": "Phân biệt Previous bước ở thanh trái.",
+      "source_pages": [
+        12,
+        21,
+        29
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00155.png",
+      "source_xref": 155,
+      "source_level": "image-observed only",
+      "uncertainty": "Chưa đủ mô tả chức năng của đúng mũi tên nhỏ.",
+      "current_binding": {
+        "element": "button-prev",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": true,
+        "label": "Mũi tên dải nút · chưa xác minh hành vi",
+        "bbox": [
+          1071,
+          699,
+          49,
+          54
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị / inactive; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        1071,
+        699,
+        49,
+        54
+      ],
+      "comparison_status": "UNRESOLVED",
+      "proposed_target": "Giữ inactive, không suy destination."
+    },
+    {
+      "id": "A43",
+      "element": "run-action",
+      "label": "Run slot · INDEX",
+      "gesture": "Chạm theo state nguồn",
+      "action_kind": "Lệnh chu trình nguồn",
+      "manual_effect": "Index dầm và các trục theo thứ tự OEM. Đây là bước reference, không phải mở trang.",
+      "manual_destination": "Vẫn ở Numerical, đổi runtime state",
+      "conditions": "Source hydraulic và thứ tự OEM; không áp nguyên quy trình vào hai vít me.",
+      "source_pages": [
+        29,
+        61
+      ],
+      "source_image": "../../ui-reference/assets/pages/R01/pdf-029.png",
+      "source_xref": null,
+      "source_level": "manual-text + source icon",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "run-action",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": true,
+        "label": "Chuẩn mô phỏng · cùng vị trí Start/Stop/Index nguồn",
+        "bbox": [
+          1138,
+          644,
+          138,
+          114
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị / inactive; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        1138,
+        644,
+        138,
+        114
+      ],
+      "comparison_status": "NOT_WIRED",
+      "proposed_target": "INDEX trong phác là reference mô phỏng tương lai; hiện inactive. Thực thi motion SMC606 chưa thuộc task."
+    },
+    {
+      "id": "A44",
+      "element": "run-action",
+      "label": "Run slot · START",
+      "gesture": "Chạm sau khi index",
+      "action_kind": "Lệnh chu trình nguồn",
+      "manual_effect": "START định vị các trục điện theo dữ liệu chương trình.",
+      "manual_destination": "Numerical trong pha định vị",
+      "conditions": "Cần part/index/điều kiện nguồn hợp lệ; không hiểu START là bấm để chấn xuống.",
+      "source_pages": [
+        61
+      ],
+      "source_image": "../../ui-reference/assets/pages/R01/pdf-061.png",
+      "source_xref": null,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "run-action",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": true,
+        "label": "Chuẩn mô phỏng · cùng vị trí Start/Stop/Index nguồn",
+        "bbox": [
+          1138,
+          644,
+          138,
+          114
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị / inactive; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        1138,
+        644,
+        138,
+        114
+      ],
+      "comparison_status": "NOT_WIRED",
+      "proposed_target": "Khi mô phỏng: PositionSimulation theo spec; chỉ bật sau kết quả tính/mapping hợp lệ."
+    },
+    {
+      "id": "A45",
+      "element": "run-action",
+      "label": "Run slot · OK / Ready",
+      "gesture": "Đọc trạng thái; pedal là lệnh khác",
+      "action_kind": "Hiển thị runtime",
+      "manual_effect": "Khi sẵn sàng nguồn hiển thị OK; pedal down mới thực hiện bend theo quy trình nguồn.",
+      "manual_destination": "Numerical ready; sự kiện pedal tách riêng",
+      "conditions": "OK xuất hiện không tự chứng minh các điều kiện an toàn của máy đích.",
+      "source_pages": [
+        61
+      ],
+      "source_image": "../../ui-reference/assets/pages/R01/pdf-061.png",
+      "source_xref": null,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "run-action",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": true,
+        "label": "Chuẩn mô phỏng · cùng vị trí Start/Stop/Index nguồn",
+        "bbox": [
+          1138,
+          644,
+          138,
+          114
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị / inactive; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        1138,
+        644,
+        138,
+        114
+      ],
+      "comparison_status": "CONDITIONAL",
+      "proposed_target": "Giữ riêng Ready và BeginBendSimulation. Không giả UI nút OK thay hardware interlock."
+    },
+    {
+      "id": "A46",
+      "element": "run-action",
+      "label": "Run slot · STOP",
+      "gesture": "Chạm khi state cho phép",
+      "action_kind": "Dừng chu trình nguồn",
+      "manual_effect": "PDF29 gắn nhãn Start–Stop–Index; chưa đủ đặc tả state chuyển STOP, độ trễ hoặc recovery trong R01.",
+      "manual_destination": "Numerical stopped / trạng thái theo OEM",
+      "conditions": "Không suy stop latency hoặc chức năng safety từ nút HMI.",
+      "source_pages": [
+        29,
+        61
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00246.png",
+      "source_xref": 246,
+      "source_level": "manual-text",
+      "uncertainty": "Mô tả STOP trong nguồn chưa đủ cho implementation hardware.",
+      "current_binding": {
+        "element": "run-action",
+        "tag": "SPAN",
+        "go": null,
+        "panel": null,
+        "disabled": true,
+        "label": "Chuẩn mô phỏng · cùng vị trí Start/Stop/Index nguồn",
+        "bbox": [
+          1138,
+          644,
+          138,
+          114
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị / inactive; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        1138,
+        644,
+        138,
+        114
+      ],
+      "comparison_status": "NOT_WIRED",
+      "proposed_target": "Bản đầu StopSimulation theo SIMULATION; yêu cầu dừng thật cần thiết kế motion riêng."
+    },
+    {
+      "id": "A47",
+      "element": "message-line",
+      "label": "Dòng thông báo trên cùng",
+      "gesture": "Đọc; thao tác chưa rõ",
+      "action_kind": "Hiển thị / nguồn chưa đủ",
+      "manual_effect": "PDF29 chỉ vị trí Interactive message line; chưa đủ bằng chứng rằng chạm sẽ mở history/ack center.",
+      "manual_destination": "Đích chạm chưa xác minh",
+      "conditions": "Không tái dùng mã lỗi vendor hoặc suy alarm center từ một dòng message.",
+      "source_pages": [
+        29
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00246.png",
+      "source_xref": 246,
+      "source_level": "manual-text",
+      "uncertainty": "Nguồn chưa xác minh tap → Messages page.",
+      "current_binding": {
+        "element": "message-line",
+        "tag": "BUTTON",
+        "go": "messages",
+        "panel": null,
+        "disabled": false,
+        "label": "Thông báo",
+        "bbox": [
+          100,
+          0,
+          1180,
+          30
+        ]
+      },
+      "current_behavior": "Mở view messages của bộ xem. Không thực hiện nghiệp vụ sản phẩm.",
+      "field": null,
+      "bbox": [
+        100,
+        0,
+        1180,
+        30
+      ],
+      "comparison_status": "UNRESOLVED",
+      "proposed_target": "Hiện phác nối PB12 là thiết kế đích mới; cần duyệt như lựa chọn sản phẩm."
+    },
+    {
+      "id": "A48",
+      "element": "screen-capture",
+      "label": "Vùng phía trên đồng hồ · Screen capture",
+      "gesture": "Giữ ≥2 s",
+      "action_kind": "Tạo file nguồn",
+      "manual_effect": "Chụp trang hiện tại ra USB theo nguồn; icon camera hiện ở Maintenance level.",
+      "manual_destination": "Không mở trang; tạo ảnh trên USB",
+      "conditions": "Cần USB ở NC và điều kiện nguồn; vùng gesture nằm phía trên giờ, không phải nút Menu tap.",
+      "source_pages": [
+        32
+      ],
+      "source_image": "../../ui-reference/assets/pages/R01/pdf-032.png",
+      "source_xref": null,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": null,
+      "current_behavior": "Không có thành phần/hành động tương ứng trong view hiện tại. Không có xử lý nhấn giữ trong bản phác hiện tại.",
+      "field": null,
+      "bbox": null,
+      "comparison_status": "NOT_WIRED",
+      "proposed_target": "Chụp ảnh thiết kế hiện dùng PNG có sẵn. Chức năng screenshot trong sản phẩm là task sau, không bật USB/ghi file từ phác."
+    },
+    {
+      "id": "A49",
+      "element": "activity-line",
+      "label": "Dòng activity / vị trí actual",
+      "gesture": "Đọc",
+      "action_kind": "Chỉ hiển thị",
+      "manual_effect": "Theo dõi hoạt động/trạng thái và vị trí actual theo preference. Không có mô tả đây là nút nhập dữ liệu.",
+      "manual_destination": "Không điều hướng",
+      "conditions": "Actual hiển thị theo mode/preference nguồn; actual khác target và correction.",
+      "source_pages": [
+        15,
+        29
+      ],
+      "source_image": "../../ui-reference/assets/embedded/R01/xref-00246.png",
+      "source_xref": 246,
+      "source_level": "manual-text",
+      "uncertainty": "",
+      "current_binding": {
+        "element": "activity-line",
+        "tag": "DIV",
+        "go": null,
+        "panel": null,
+        "disabled": false,
+        "label": "Chưa chuẩn mô phỏngVị trí chưa có mẫu",
+        "bbox": [
+          191,
+          776.109375,
+          750,
+          16.890625
+        ]
+      },
+      "current_behavior": "Chỉ hiển thị; không gắn điều hướng hoặc hành động.",
+      "field": null,
+      "bbox": [
+        191,
+        776.109375,
+        750,
+        16.890625
+      ],
+      "comparison_status": "DISPLAY_ONLY",
+      "proposed_target": "Giữ read-only và nhãn mô phỏng; không thay actual chưa có bằng 0."
+    }
+  ],
+  "current_binding_checks": {
+    "clicks": 16,
+    "all_pass": true,
+    "approved_frame_unchanged": true
+  }
+}
